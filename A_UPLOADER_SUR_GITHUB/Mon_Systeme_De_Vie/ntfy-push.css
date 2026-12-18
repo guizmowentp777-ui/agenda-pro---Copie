@@ -1,0 +1,871 @@
+/* ==========================================================================
+   NOTIFICATIONS PUSH NTFY.SH — INTERFACE DÉBUTANT, CASES AGENDA & AIDE 4 ÉTAPES
+   ========================================================================== */
+
+/* Boutons dans la barre supérieure de l'agenda */
+.gcal-ntfy-topbtn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    background: rgba(12, 20, 38, 0.88);
+    color: #e2e8f0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+}
+
+.gcal-ntfy-topbtn:hover {
+    background: rgba(37, 99, 235, 0.28);
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.gcal-ntfy-topbtn.is-help {
+    border-color: rgba(251, 191, 36, 0.42);
+    background: rgba(217, 119, 6, 0.16);
+    color: #fde68a;
+}
+
+.gcal-ntfy-topbtn.is-help:hover {
+    background: rgba(217, 119, 6, 0.32);
+    color: #ffffff;
+}
+
+.gcal-ntfy-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
+    flex-shrink: 0;
+}
+
+.gcal-ntfy-dot.is-ready {
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+}
+
+/* Bandeau d'activation ultra-simple dès l'arrivée dans l'Agenda */
+.ntfy-onb-banner-wrap {
+    width: 100%;
+    padding: 6px 10px 4px;
+    background: #140029 !important;
+    background-color: #140029 !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.ntfy-onb-banner-wrap[hidden] {
+    display: none !important;
+}
+
+.ntfy-onb-banner {
+    margin: 0 !important;
+    padding: 12px 16px;
+    border-radius: 0 !important;
+    background: linear-gradient(135deg, rgba(10, 18, 36, 0.96) 0%, rgba(17, 28, 56, 0.96) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: #f8fafc;
+}
+
+.ntfy-onb-banner[hidden] {
+    display: none !important;
+}
+
+.ntfy-onb-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.ntfy-onb-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.ntfy-onb-copy h4 {
+    margin: 0 0 3px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ntfy-onb-copy p {
+    margin: 0;
+    font-size: 0.77rem;
+    color: #cbd5e1;
+    line-height: 1.42;
+}
+
+.ntfy-srv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+}
+
+.ntfy-srv-pill.is-offline {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+}
+
+.ntfy-topic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(2, 6, 18, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    font-size: 0.73rem;
+    color: #93c5fd;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.ntfy-onb-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.ntfy-btn {
+    height: 33px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f8fafc;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.ntfy-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+}
+
+.ntfy-btn.is-primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #60a5fa;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+}
+
+.ntfy-btn.is-primary:hover {
+    filter: brightness(1.1);
+}
+
+.ntfy-btn.is-test {
+    background: linear-gradient(135deg, #059669, #047857);
+    border-color: #34d399;
+    color: #ffffff;
+}
+
+.ntfy-btn.is-test:hover {
+    filter: brightness(1.1);
+}
+
+.ntfy-btn.is-done {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+}
+
+/* Petit bouton + Alarme discret au survol de chaque case mensuelle */
+.gcal-cell-ntfy-add {
+    opacity: 0;
+    height: 19px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    background: rgba(37, 99, 235, 0.25);
+    color: #e0f2fe;
+    font-size: 0.63rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.14s ease, background-color 0.14s ease;
+}
+
+.gcal-month-cell:hover .gcal-cell-ntfy-add {
+    opacity: 1;
+}
+
+.gcal-cell-ntfy-add:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   MODALES DÉDIÉES : 1) CASE AGENDA (TÂCHE + ALARME) · 2) COMMENT ÇA MARCHE ?
+   ========================================================================== */
+.ntfy-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    background: rgba(3, 6, 15, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.ntfy-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.ntfy-modal-card {
+    width: min(560px, 95vw);
+    max-height: 90vh;
+    background: #0b1020;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ntfy-modal-card.is-wide {
+    width: min(760px, 95vw);
+}
+
+.ntfy-modal-head {
+    padding: 16px 20px;
+    background: #11172b;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ntfy-modal-head h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.ntfy-modal-sub {
+    font-size: 0.76rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.ntfy-modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ntfy-modal-foot {
+    padding: 13px 20px;
+    background: #0e1426;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Liste des tâches déjà présentes dans la case cliquée */
+.ntfy-cell-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ntfy-cell-task-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.ntfy-cell-task-row.is-done {
+    opacity: 0.58;
+}
+
+.ntfy-cell-task-row.is-editing {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, 0.14);
+}
+
+.ntfy-cell-task-main {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ntfy-cell-time-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(37, 99, 235, 0.24);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    color: #93c5fd;
+    font-size: 0.74rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ntfy-cell-task-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ntfy-cell-alarm-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #6ee7b7;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ntfy-cell-task-acts {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.ntfy-mini-btn {
+    height: 27px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ntfy-mini-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.ntfy-mini-btn.is-del:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+}
+
+/* Formulaire simple de création / modification d'alarme sur une case */
+.ntfy-form-box {
+    padding: 14px 15px;
+    border-radius: 11px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(96, 165, 250, 0.26);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ntfy-field-lbl {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+}
+
+.ntfy-text-in {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: #070b16;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.ntfy-text-in:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+.ntfy-alarm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(37, 99, 235, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    flex-wrap: wrap;
+}
+
+.ntfy-switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.ntfy-switch-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.ntfy-time-picker-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ntfy-time-in {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    background: #070b16;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+}
+
+.ntfy-time-in:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+}
+
+/* ==========================================================================
+   PAGE D'AIDE VISUELLE "COMMENT ÇA MARCHE ?" EN 4 ÉTAPES SIMPLES
+   ========================================================================== */
+.ntfy-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .ntfy-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ntfy-step-card {
+    padding: 15px 16px;
+    border-radius: 11px;
+    background: #11182d;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ntfy-step-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ntfy-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ntfy-step-card h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.ntfy-step-card p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: #cbd5e1;
+}
+
+.ntfy-store-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.ntfy-store-tag {
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #bae6fd;
+    text-decoration: none;
+}
+
+.ntfy-store-tag:hover {
+    background: rgba(37, 99, 235, 0.28);
+    color: #ffffff;
+}
+
+/* Toast retour visuel rapide (copie, test ntfy envoyé, sauvegarde) */
+.ntfy-toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 100090;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ntfy-toast.is-ok {
+    border-color: #34d399;
+    background: #06281e;
+}
+
+.ntfy-toast.is-err {
+    border-color: #f87171;
+    background: #311016;
+}
+
+/* Alerte visuelle dans l'interface de l'agenda à l'heure exacte */
+.ntfy-inapp-alert {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 100095;
+    width: min(410px, 92vw);
+    padding: 16px 18px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border: 2px solid #38bdf8;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 24px rgba(56, 189, 248, 0.35);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ntfy-inapp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #7dd3fc;
+    text-transform: uppercase;
+}
+
+.ntfy-inapp-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+.ntfy-inapp-acts {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SECTION PARAMÈTRES — CONNEXION & INSTRUCTIONS NTFY
+   ========================================================================== */
+.ntfy-ps-shield {
+    font-size: 1.55rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(16, 185, 129, 0.22));
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+.ntfy-ps-compact-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.ntfy-ps-compact-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.ntfy-ps-compact-sub {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: #cbd5e1;
+    max-width: 720px;
+}
+
+.ntfy-ps-stat-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    flex-shrink: 0;
+}
+
+.ntfy-ps-stat-pill span {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #a7f3d0;
+    font-weight: 700;
+}
+
+.ntfy-ps-stat-pill strong {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.ntfy-ps-topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+}
+
+.ntfy-ps-topic-code {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+}
+
+.ntfy-ps-topic-lbl {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+}
+
+.ntfy-ps-topic-code code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #93c5fd;
+    background: transparent;
+    padding: 0;
+}
+
+.ntfy-ps-btn-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ntfy-ps-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 820px) {
+    .ntfy-ps-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ntfy-ps-step-card {
+    padding: 16px;
+    border-radius: 11px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ntfy-ps-step-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.ntfy-ps-step-card code {
+    background: rgba(37, 99, 235, 0.2);
+    color: #93c5fd;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+}
+
+.ntfy-ps-tip {
+    margin-top: 4px !important;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #fde68a !important;
+    font-size: 0.76rem !important;
+}
+
+.ntfy-ps-empty-alarms {
+    font-size: 0.84rem;
+    color: #94a3b8;
+    padding: 8px 4px;
+    line-height: 1.5;
+}
+
+.ntfy-ps-alarms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ntfy-ps-alarm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.ntfy-ps-alarm-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ntfy-ps-alarm-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ntfy-ps-alarm-copy strong {
+    font-size: 0.86rem;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ntfy-ps-alarm-copy span {
+    font-size: 0.74rem;
+    color: #94a3b8;
+}

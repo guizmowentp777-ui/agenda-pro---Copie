@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reality · Empires — L'Odyssée de 5 Ans</title>
+  <style>
+    :root {
+      --stone-dark: #1c1813;
+      --stone-mid: #2d261e;
+      --stone-rim: #5c4d3c;
+      --gold-bright: #fae09e;
+      --gold-main: #d4a64a;
+      --gold-deep: #8c6520;
+      --emerald-glow: #65e638;
+      --text-cream: #fdf8ec;
+      --text-muted: #bfb6a4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #131c10;
+      color: var(--text-cream);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .game-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #1a2916;
+    }
+
+    #empireCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #empireCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* ---------- HUD SUPÉRIEUR STYLE FORGE OF EMPIRES / ELVENAR ---------- */
+    .hud-topbar {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+
+    .hud-topbar>* {
+      pointer-events: auto;
+    }
+
+    .hud-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .foe-pill {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 17px;
+      background: linear-gradient(180deg, rgba(46, 38, 28, 0.94) 0%, rgba(24, 19, 14, 0.96) 100%);
+      border: 1.5px solid #786246;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 200, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-cream);
+    }
+
+    .foe-pill .ico {
+      font-size: 0.95rem;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+    }
+
+    .foe-pill .sub-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .foe-pill.is-clickable {
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .foe-pill.is-clickable:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Jauge centrale de Niveau / Ère (style exact capture 1 : icône + niveau + barrettes dorées) */
+    .foe-level-center {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 19px;
+      background: linear-gradient(180deg, rgba(54, 43, 30, 0.96) 0%, rgba(25, 20, 14, 0.98) 100%);
+      border: 2px solid #b58d47;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 244, 214, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .foe-lvl-num {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      white-space: nowrap;
+    }
+
+    .foe-seg-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 4px;
+      border-radius: 5px;
+      background: rgba(10, 8, 5, 0.75);
+      border: 1px solid rgba(181, 141, 71, 0.4);
+    }
+
+    .foe-seg {
+      width: 6px;
+      height: 12px;
+      border-radius: 1.5px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .foe-seg.is-on {
+      background: linear-gradient(180deg, #fde68a 0%, #d97706 100%);
+      box-shadow: 0 0 5px rgba(251, 191, 36, 0.55);
+    }
+
+    .foe-age-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e7dec8;
+      white-space: nowrap;
+    }
+
+    /* ---------- CONTRÔLEUR FLÈCHES : PASSER LES NIVEAUX TEMPORAIREMENT ---------- */
+    .preview-stepper-bar {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(38, 31, 22, 0.94) 0%, rgba(19, 15, 11, 0.96) 100%);
+      border: 1.5px solid #a68142;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .preview-stepper-bar.is-previewing {
+      border-color: #65e638;
+      box-shadow: 0 0 18px rgba(101, 230, 56, 0.35), 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .step-arrow-btn {
+      height: 27px;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: 13px;
+      border: 1px solid #8c6d38;
+      background: linear-gradient(180deg, #473826 0%, #261e14 100%);
+      color: var(--gold-bright);
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.13s ease;
+    }
+
+    .step-arrow-btn:hover {
+      background: linear-gradient(180deg, #634d33 0%, #382b1c 100%);
+      border-color: var(--gold-bright);
+      color: #ffffff;
+    }
+
+    .step-label {
+      padding: 0 8px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-cream);
+      white-space: nowrap;
+    }
+
+    .step-label em {
+      font-style: normal;
+      color: #7ef255;
+    }
+
+    .step-reset-btn {
+      height: 25px;
+      padding: 0 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(101, 230, 56, 0.65);
+      background: rgba(54, 140, 26, 0.32);
+      color: #bef264;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .step-reset-btn:hover {
+      background: rgba(72, 176, 38, 0.5);
+      color: #ffffff;
+    }
+
+    /* ---------- BOUTONS MÉDAILLONS BAS D'ÉCRAN (STYLE CAPTURE 1) ---------- */
+    .bottom-left-dock {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 28;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .bottom-right-dock {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 28;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      transition: right 0.24s ease;
+    }
+
+    body.drawer-open .bottom-right-dock {
+      right: 368px;
+    }
+
+    .medallion-btn {
+      min-width: 64px;
+      height: 60px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 2px solid #8a6f47;
+      background: linear-gradient(180deg, #4b3d2b 0%, #292117 65%, #1c160f 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 240, 204, 0.28);
+      color: var(--text-cream);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .medallion-btn:hover,
+    .medallion-btn.is-active {
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #5e4c35 0%, #362a1d 65%, #231b12 100%);
+    }
+
+    .medallion-ico {
+      font-size: 1.32rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    .medallion-txt {
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ebdcb9;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .medallion-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #dc2626;
+      border: 1.5px solid #fecaca;
+      color: #ffffff;
+      font-size: 0.63rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-mini-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .zoom-mini-btn {
+      width: 32px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid #786246;
+      background: rgba(32, 25, 18, 0.92);
+      color: var(--gold-bright);
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .zoom-mini-btn:hover {
+      border-color: var(--gold-bright);
+      color: #ffffff;
+    }
+
+    /* ---------- TIROIR LATÉRAL DE GESTION (BÂTIR / ADVERSAIRES / ANNALES) ---------- */
+    .side-drawer {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      bottom: 0;
+      width: 354px;
+      z-index: 29;
+      background: linear-gradient(180deg, rgba(35, 29, 21, 0.96) 0%, rgba(19, 15, 11, 0.98) 100%);
+      border-left: 2px solid #8a6f47;
+      border-top: 2px solid #8a6f47;
+      border-top-left-radius: 14px;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.drawer-open .side-drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 235, 190, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .d-tab {
+      flex: 1;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 235, 190, 0.12);
+      background: rgba(0, 0, 0, 0.26);
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .d-tab.is-active {
+      background: linear-gradient(180deg, rgba(212, 166, 74, 0.32), rgba(140, 101, 32, 0.2));
+      border-color: var(--gold-main);
+      color: var(--gold-bright);
+    }
+
+    .drawer-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text-cream);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .drawer-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .drawer-body::-webkit-scrollbar-thumb {
+      background: rgba(212, 166, 74, 0.35);
+      border-radius: 4px;
+    }
+
+    .law-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(212, 166, 74, 0.32);
+      font-size: 0.69rem;
+      color: #dfd6c3;
+      line-height: 1.4;
+    }
+
+    .law-box strong {
+      color: var(--gold-bright);
+    }
+
+    .b-card {
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: rgba(14, 11, 8, 0.72);
+      border: 1px solid rgba(255, 235, 190, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .b-card.is-hero {
+      background: linear-gradient(180deg, rgba(92, 69, 30, 0.38) 0%, rgba(20, 15, 10, 0.88) 100%);
+      border-color: rgba(250, 224, 158, 0.48);
+    }
+
+    .b-card:hover {
+      border-color: rgba(250, 224, 158, 0.42);
+    }
+
+    .b-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .b-title {
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: var(--text-cream);
+    }
+
+    .b-lvl {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: rgba(212, 166, 74, 0.18);
+      border: 1px solid rgba(212, 166, 74, 0.4);
+      color: var(--gold-bright);
+    }
+
+    .b-desc {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .b-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .cost-chip {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cost-chip.ok {
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.4);
+      background: rgba(22, 163, 74, 0.14);
+    }
+
+    .cost-chip.miss {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.42);
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    .act-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid #93c441;
+      background: linear-gradient(180deg, #5da322 0%, #3b7012 100%);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .act-btn:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    .act-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #555;
+      background: #2b2722;
+    }
+
+    .act-btn.is-war {
+      border-color: #f87171;
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+    }
+
+    .emp-toast {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 45;
+      padding: 8px 16px;
+      border-radius: 18px;
+      background: rgba(26, 20, 14, 0.95);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--text-cream);
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .emp-toast.is-on {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modale Frise 5 Ans */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 7, 5, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-bg.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(860px, 95vw);
+      max-height: 85vh;
+      background: linear-gradient(180deg, #2a2218 0%, #17120c 100%);
+      border: 2px solid #b58d47;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 235, 190, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-grid {
+      padding: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body class="drawer-open">
+  <div class="game-viewport">
+    <canvas id="empireCanvas"></canvas>
+
+    <!-- BARRE SUPÉRIEURE STYLE CAPTURE 1 (PILLS PIERRE & OR + JAUGE CENTRALE À SEGMENTS) -->
+    <header class="hud-topbar">
+      <div class="hud-cluster">
+        <div class="foe-pill is-clickable" id="pillRename" title="Cliquer pour renommer votre Cité">
+          <span class="ico">👑</span>
+          <span id="hudEmpireName">Empire Souverain</span>
+        </div>
+        <div class="foe-pill" title="Population de la cité">
+          <span class="ico">👥</span>
+          <span id="hudPop">6</span>
+        </div>
+        <div class="foe-pill" title="Puissance de la garnison">
+          <span class="ico">⚔️</span>
+          <span id="hudPower">10</span>
+        </div>
+      </div>
+
+      <div class="foe-level-center" title="Progression de votre Citadelle (Odyssée sur 5 Ans : Base 1 à Base 100)">
+        <span class="ico">🏛️</span>
+        <span class="foe-lvl-num" id="hudBaseNum">1</span>
+        <div class="foe-seg-bar" id="hudSegBar"></div>
+        <span class="foe-age-tag" id="hudAgeShort">Campement</span>
+      </div>
+
+      <div class="hud-cluster">
+        <div class="foe-pill" title="Pièces d'Or gagnées silencieusement via le Deep Work (1 min écoulée = 1 Pièce)">
+          <span class="ico">🪙</span>
+          <span id="hudCoins">0</span>
+          <span class="sub-lbl">Or</span>
+        </div>
+        <div class="foe-pill"
+          title="Sceaux gagnés en vainquant les Adversaires nés de vos axes d'amélioration Gratitude">
+          <span class="ico">⚜️</span>
+          <span id="hudSeals">0</span>
+          <span class="sub-lbl">Sceaux</span>
+        </div>
+        <div class="foe-pill is-clickable" id="pillWarJump"
+          title="Adversaires aux frontières (captés depuis vos Gratitudes)">
+          <span class="ico">🚩</span>
+          <span id="hudThreats">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- BOUTONS FLÈCHES : PASSER LES NIVEAUX TEMPORAIREMENT POUR VISUALISER L'ÉVOLUTION SUR 5 ANS -->
+    <div class="preview-stepper-bar" id="previewBar">
+      <button type="button" class="step-arrow-btn" id="btnPrev10" title="Reculer de 10 niveaux (aperçu)">◀◀ -10</button>
+      <button type="button" class="step-arrow-btn" id="btnPrev1" title="Niveau précédent (aperçu temporaire)">◀</button>
+      <span class="step-label" id="previewLabel">Base 1 / 100 · Tester l’évolution</span>
+      <button type="button" class="step-arrow-btn" id="btnNext1"
+        title="Passer au niveau suivant (aperçu temporaire)">▶</button>
+      <button type="button" class="step-arrow-btn" id="btnNext10" title="Avancer de 10 niveaux (aperçu)">+10 ▶▶</button>
+      <button type="button" class="step-reset-btn" id="btnExitPreview" style="display:none;">↺ Mon vrai niveau</button>
+    </div>
+
+    <div class="emp-toast" id="empToast"></div>
+
+    <!-- MÉDAILLONS BAS GAUCHE -->
+    <div class="bottom-left-dock">
+      <button type="button" class="medallion-btn" id="btnCenter" title="Recentrer sur votre Citadelle">
+        <span class="medallion-ico">🌍</span>
+        <span class="medallion-txt">Citadelle</span>
+      </button>
+      <button type="button" class="medallion-btn" id="btnTimeline" title="Voir les 12 Ères sur 5 Ans">
+        <span class="medallion-ico">📖</span>
+        <span class="medallion-txt">5 Ans</span>
+      </button>
+      <div class="zoom-mini-group">
+        <button type="button" class="zoom-mini-btn" id="btnZoomIn" title="Zoomer">+</button>
+        <button type="button" class="zoom-mini-btn" id="btnZoomOut" title="Dézoomer">−</button>
+      </div>
+    </div>
+
+    <!-- MÉDAILLONS BAS DROITE (STYLE CAPTURE 1 : COMBAT & CONSTRUIRE) -->
+    <div class="bottom-right-dock">
+      <button type="button" class="medallion-btn" id="btnOpenWar"
+        title="Affronter les Adversaires issus de vos Gratitudes">
+        <span class="medallion-ico">⚔️</span>
+        <span class="medallion-txt">Frontières</span>
+        <span class="medallion-badge" id="medallionWarBadge" style="display:none;">0</span>
+      </button>
+      <button type="button" class="medallion-btn is-active" id="btnOpenBuild"
+        title="Construire & Améliorer votre Empire">
+        <span class="medallion-ico">🔨</span>
+        <span class="medallion-txt">Bâtir</span>
+      </button>
+    </div>
+
+    <!-- TIROIR DE CONSTRUCTION & CONQUÊTE -->
+    <aside class="side-drawer" id="sideDrawer">
+      <div class="drawer-head">
+        <div class="drawer-tabs">
+          <button type="button" class="d-tab is-active" data-tab="build">🔨 Bâtir</button>
+          <button type="button" class="d-tab" data-tab="war">⚔️ Adversaires (<span id="tabWarCount">0</span>)</button>
+          <button type="button" class="d-tab" data-tab="annals">🏆 Annales</button>
+        </div>
+        <button type="button" class="drawer-close" id="btnCloseDrawer"
+          title="Masquer le panneau pour admirer la cité">✕</button>
+      </div>
+      <div class="drawer-body" id="sidebarContent"></div>
+    </aside>
+  </div>
+
+  <!-- MODALE FRISE 5 ANS -->
+  <div class="modal-bg" id="timelineModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.92rem; font-weight:900; color:var(--gold-bright);">LES 12 ÈRES DE L’ODYSSÉE SUR 5 ANS
+            (BASE 1 → BASE 100)</div>
+          <div style="font-size:0.71rem; color:var(--text-muted);">Cliquez sur n’importe quelle Ère pour prévisualiser
+            temporairement la cité à ce stade d’évolution.</div>
+        </div>
+        <button type="button" class="step-arrow-btn" id="btnCloseModal">Fermer ✕</button>
+      </div>
+      <div class="modal-grid" id="timelineGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONFIGURATION DES 12 ÈRES SUR 5 ANS & QUARTIERS MONUMENTAUX
+      // =========================================================================
+      const SAVE_KEY = 'my_reality_empire_save_v1';
+      const LEDGER_KEY = 'my_reality_empire_ledger_v1';
+      const GRATITUDE_KEY = 'my_reality_gratitude_journal_v1';
+      const DEVPERSO_KEY = 'my_reality_devperso_v1';
+      const LIFEOS_KEY = 'my_life_os_data';
+
+      const AGES = [
+        { id: 1, minBase: 1, maxBase: 4, short: 'Pionniers', name: 'Ère I · Clairière des Pionniers', horizon: 'Semaine 1–2', desc: 'Pavillon de bois et chaume dans la vallée sauvage, sentier de terre et feu de camp.' },
+        { id: 2, minBase: 5, maxBase: 9, short: 'Hameau', name: 'Ère II · Hameau du Vallon', horizon: 'Mois 1', desc: 'Première tourelle ronde, champs dorés près de la cascade et passerelle de bois.' },
+        { id: 3, minBase: 10, maxBase: 16, short: 'Bourgade', name: 'Ère III · Bourgade Fortifiée', horizon: 'Mois 2–3', desc: 'Manoir à colombages et toit de tuiles rouges, moulin hydraulique et forge.' },
+        { id: 4, minBase: 17, maxBase: 25, short: 'Manoir Royal', name: 'Ère IV · Château d’Ivoire & Tuiles', horizon: 'Mois 4–6', desc: 'Architecture élancée en pierre claire, grand escalier courbé, flèche vermeille et jardins.' },
+        { id: 5, minBase: 26, maxBase: 35, short: 'Cité Noble', name: 'Ère V · Cité des Flèches Vermeilles', horizon: 'Mois 7–10', desc: 'Terrasse surélevée en pierre, ponts à arches sur le torrent et tours multiples.' },
+        { id: 6, minBase: 36, maxBase: 46, short: 'Acropole', name: 'Ère VI · Acropole des Châteaux', horizon: 'Année 1', desc: 'Citadelle haute à escaliers monumentaux, remparts courbes et domaine céréalier.' },
+        { id: 7, minBase: 47, maxBase: 58, short: 'Haut-Royaume', name: 'Ère VII · Royaume des Cascades', horizon: 'Année 1.5–2', desc: 'Port de la baie d’azur, terrasses verdoyantes, halles à coupoles et beffrois.' },
+        { id: 8, minBase: 59, maxBase: 70, short: 'Cité Impériale', name: 'Ère VIII · Capitale Impériale', horizon: 'Année 2.5–3', desc: 'Cathédrale-palais aux flèches pourpres et rouges, sanctuaire oriental et bastions.' },
+        { id: 9, minBase: 71, maxBase: 80, short: 'Sanctuaire', name: 'Ère IX · Métropole des Monuments', horizon: 'Année 3.5', desc: 'Statue du Gardien Ailé d’Azur sur l’esplanade Est, remparts maritimes et dômes.' },
+        { id: 10, minBase: 81, maxBase: 90, short: 'Dynastie d’Or', name: 'Ère X · Dynastie d’Or & Marbre', horizon: 'Année 4', desc: 'Flèches dorées étincelantes, doubles escaliers royaux et jardins suspendus.' },
+        { id: 11, minBase: 91, maxBase: 97, short: 'Légende', name: 'Ère XI · Cité Mythique des Sommets', horizon: 'Année 4.5', desc: 'Merveille monumentale achevée entre montagne, cascade et mer d’émeraude.' },
+        { id: 12, minBase: 98, maxBase: 100, short: 'Apogée 5 Ans', name: 'Ère XII · Empire Éternel (5 Ans)', horizon: 'Apogée 5 Ans', desc: 'Chef-d’œuvre architectural complet couronnant 5 années de focus et d’évolution.' }
+      ];
+
+      const DISTRICTS = [
+        { id: 'farms', name: 'Terres Dorées & Moulin', icon: '🌾', gx: 8.2, gy: 11.5, unlockBase: 1, maxLevel: 25, baseGold: 14, powerPerLvl: 2, popPerLvl: 7, desc: 'Étend les grands champs de blé sur la rive gauche de la cascade et bâtit le moulin.' },
+        { id: 'barracks', name: 'Bastion de la Garde', icon: '⚔️', gx: 15.8, gy: 15.8, unlockBase: 1, maxLevel: 25, baseGold: 15, powerPerLvl: 11, popPerLvl: 2, desc: 'Érige les tours de garnison du bas-quartier et renforce votre armée.' },
+        { id: 'walls', name: 'Remparts & Terrasses', icon: '🏰', gx: 13.5, gy: 17.6, unlockBase: 2, maxLevel: 25, baseGold: 18, powerPerLvl: 7, popPerLvl: 2, desc: 'Élève l’esplanade de pierre, les doubles escaliers et la grande muraille du golfe.' },
+        { id: 'forge', name: 'Forge de la Montagne', icon: '⚒️', gx: 17.5, gy: 9.8, unlockBase: 2, maxLevel: 25, baseGold: 24, powerPerLvl: 8, popPerLvl: 2, desc: 'Adossée aux falaises Nord-Est : réduit le coût en Or des améliorations (-1%/niv).' },
+        { id: 'market', name: 'Quartier Marchand & Port', icon: '⛵', gx: 10.6, gy: 17.8, unlockBase: 3, maxLevel: 25, baseGold: 26, powerPerLvl: 3, popPerLvl: 6, desc: 'Anime l’embouchure du fleuve avec quais, navires et halles aux toits vermeils.' },
+        { id: 'academy', name: 'Tour Pourpre des Sages', icon: '🔮', gx: 11.2, gy: 10.4, unlockBase: 5, maxLevel: 25, baseGold: 34, powerPerLvl: 6, popPerLvl: 3, desc: 'Haute flèche violette et bibliothèque : +1 Sceau bonus tous les 4 adversaires vaincus.' },
+        { id: 'harbor', name: 'Ponts & Viaducs du Torrent', icon: '🌉', gx: 10.2, gy: 13.8, unlockBase: 6, maxLevel: 25, baseGold: 36, powerPerLvl: 5, popPerLvl: 5, desc: 'Enjambe le torrent de la cascade par des arches de pierre blanche et lanternes.' },
+        { id: 'wonder', name: 'Sanctuaire du Gardien d’Azur', icon: '🐉', gx: 17.2, gy: 13.0, unlockBase: 10, maxLevel: 25, baseGold: 70, powerPerLvl: 16, popPerLvl: 10, desc: 'Esplanade monumentale Est avec les Gardiens Ailés de saphir et tours gothiques.' }
+      ];
+
+      const FRONTIER_SLOTS = [
+        { gx: 6.4, gy: 16.2 },
+        { gx: 19.6, gy: 16.8 },
+        { gx: 6.8, gy: 7.8 },
+        { gx: 19.8, gy: 7.4 },
+        { gx: 15.2, gy: 20.2 },
+        { gx: 20.8, gy: 12.2 }
+      ];
+
+      const WARLORD_TITLES = [
+        'Ombre de l’Inertie',
+        'Camp de la Dispersion',
+        'Bastion du Retard',
+        'Avant-poste du Doute',
+        'Horde de la Friction',
+        'Clan de l’Oubli'
+      ];
+
+      // =========================================================================
+      // 2. SAUVEGARDE RÉELLE + ÉTAT D'APERÇU TEMPORAIRE (FLÈCHES ◀ / ▶)
+      // =========================================================================
+      function defaultSave() {
+        return {
+          empireName: 'Empire Souverain',
+          baseLevel: 1,
+          coins: 0,
+          totalCoinsEverEarned: 0,
+          creditedFocusMinutes: 0,
+          seals: 0,
+          totalSealsEarned: 0,
+          districts: { walls: 0, barracks: 0, farms: 0, forge: 0, market: 0, academy: 0, harbor: 0, wonder: 0 },
+          seenGratitudeHashes: {},
+          activeEnemies: [],
+          conqueredAnnals: []
+        };
+      }
+
+      function loadSave() {
+        const base = defaultSave();
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              Object.assign(base, p);
+              base.districts = Object.assign(defaultSave().districts, p.districts || {});
+              base.seenGratitudeHashes = p.seenGratitudeHashes || {};
+              base.activeEnemies = Array.isArray(p.activeEnemies) ? p.activeEnemies : [];
+              base.conqueredAnnals = Array.isArray(p.conqueredAnnals) ? p.conqueredAnnals : [];
+            }
+          }
+        } catch (e) { }
+        return base;
+      }
+
+      let state = loadSave();
+      // Aperçu temporaire (null = niveau réel du joueur ; 1..100 = niveau prévisualisé sans toucher la sauvegarde)
+      let previewBaseLevel = null;
+      let activeTab = 'build';
+      let selectedTarget = 'base';
+      let upgradeFlashUntil = 0;
+
+      function saveState() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { }
+      }
+
+      function getDisplayedBaseLevel() {
+        return previewBaseLevel !== null ? previewBaseLevel : state.baseLevel;
+      }
+
+      function getDisplayedDistrictLevel(distId) {
+        if (previewBaseLevel !== null) {
+          const dist = DISTRICTS.find(d => d.id === distId);
+          if (!dist || previewBaseLevel < dist.unlockBase) return 0;
+          if (previewBaseLevel === state.baseLevel) return Number(state.districts[distId]) || 0;
+          const ratio = (previewBaseLevel - dist.unlockBase + 1) / Math.max(1, 100 - dist.unlockBase + 1);
+          return Math.min(25, Math.max(1, Math.round(ratio * 25)));
+        }
+        return Number(state.districts[distId]) || 0;
+      }
+
+      function stepTemporaryPreview(delta) {
+        const current = getDisplayedBaseLevel();
+        const next = Math.max(1, Math.min(100, current + delta));
+        previewBaseLevel = (next === state.baseLevel) ? null : next;
+        upgradeFlashUntil = performance.now() + 950;
+        renderUi();
+      }
+
+      function setTemporaryPreviewExact(lvl) {
+        const clamped = Math.max(1, Math.min(100, Math.round(lvl)));
+        previewBaseLevel = (clamped === state.baseLevel) ? null : clamped;
+        upgradeFlashUntil = performance.now() + 1100;
+        renderUi();
+      }
+
+      function exitTemporaryPreview() {
+        previewBaseLevel = null;
+        renderUi();
+      }
+
+      function getAgeForBase(b) {
+        for (let i = AGES.length - 1; i >= 0; i--) {
+          if (b >= AGES[i].minBase) return AGES[i];
+        }
+        return AGES[0];
+      }
+
+      function getForgeDiscount() {
+        return Math.max(0.75, 1 - (Number(state.districts.forge) || 0) * 0.01);
+      }
+
+      function getBaseUpgradeCost(b) {
+        if (b >= 100) return { gold: 0, seals: 0 };
+        const gold = Math.max(10, Math.round((15 + 10 * Math.pow(b - 1, 1.86)) * getForgeDiscount()));
+        const seals = b < 15 ? 1 : (b < 45 ? 2 : (b < 75 ? 3 : 4));
+        return { gold, seals };
+      }
+
+      function getDistrictMaxAllowed(dist) {
+        if (state.baseLevel < dist.unlockBase) return 0;
+        return Math.min(dist.maxLevel, Math.max(1, Math.ceil((state.baseLevel / 100) * dist.maxLevel) + 2));
+      }
+
+      function getDistrictUpgradeCost(dist, lvl) {
+        if (lvl >= dist.maxLevel) return { gold: 0, seals: 0 };
+        const gold = Math.max(8, Math.round(dist.baseGold * Math.pow(lvl + 1, 1.78) * getForgeDiscount()));
+        const seals = (lvl === 0 || lvl % 2 === 0) ? (lvl >= 16 ? 2 : 1) : 0;
+        return { gold, seals };
+      }
+
+      function getEmpirePower() {
+        const b = getDisplayedBaseLevel();
+        let p = 10 + (b - 1) * 5;
+        DISTRICTS.forEach(d => { p += getDisplayedDistrictLevel(d.id) * d.powerPerLvl; });
+        return p;
+      }
+
+      function getEmpirePop() {
+        const b = getDisplayedBaseLevel();
+        let pop = 6 + (b - 1) * 3;
+        DISTRICTS.forEach(d => { pop += getDisplayedDistrictLevel(d.id) * d.popPerLvl; });
+        return pop;
+      }
+
+      // =========================================================================
+      // 3. SYNCHRONISATION SILENCIEUSE (DEEP WORK -> OR · GRATITUDES -> ADVERSAIRES)
+      // =========================================================================
+      function hashText(str) {
+        const clean = String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        let h = 2166136261;
+        for (let i = 0; i < clean.length; i++) {
+          h ^= clean.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'g_' + (h >>> 0).toString(36);
+      }
+
+      function extractImprovementLines(txt) {
+        if (!txt || typeof txt !== 'string') return [];
+        return txt
+          .split(/[\n\r;•]+/)
+          .map(s => s.replace(/^[-*0-9.)\s]+/, '').trim())
+          .filter(s => s.length >= 4 && !/^(rien|ras|aucun|non|ok)$/i.test(s));
+      }
+
+      function silentSyncFromHostStorage() {
+        let changed = false;
+
+        let ledgerMins = 0;
+        try {
+          const lRaw = localStorage.getItem(LEDGER_KEY);
+          if (lRaw) ledgerMins = Math.floor((Number(JSON.parse(lRaw).totalSeconds) || 0) / 60);
+        } catch (e) { }
+
+        let appMins = 0;
+        try {
+          const aRaw = localStorage.getItem(LIFEOS_KEY);
+          if (aRaw) {
+            const aObj = JSON.parse(aRaw);
+            if (aObj && Array.isArray(aObj.ruleOfThree)) {
+              aObj.ruleOfThree.forEach(v => { appMins += (Number(v && v.dwMinutes) || 0); });
+            }
+            if (aObj && aObj.history) {
+              Object.values(aObj.history).forEach(day => {
+                if (day && Array.isArray(day.victories)) {
+                  day.victories.forEach(v => { appMins += (Number(v && v.dwMinutes) || 0); });
+                }
+              });
+            }
+          }
+        } catch (e) { }
+
+        const bestMins = Math.max(ledgerMins, appMins);
+        if (bestMins > (Number(state.creditedFocusMinutes) || 0)) {
+          const delta = bestMins - (Number(state.creditedFocusMinutes) || 0);
+          state.creditedFocusMinutes = bestMins;
+          state.coins = (Number(state.coins) || 0) + delta;
+          state.totalCoinsEverEarned = (Number(state.totalCoinsEverEarned) || 0) + delta;
+          changed = true;
+        }
+
+        const candidates = [];
+        try {
+          const gRaw = localStorage.getItem(GRATITUDE_KEY);
+          if (gRaw) {
+            const gObj = JSON.parse(gRaw);
+            if (gObj && gObj.entries) {
+              Object.keys(gObj.entries).sort().forEach(iso => {
+                const e = gObj.entries[iso] || {};
+                [e.doBetter, e.hardDecisionAvoided, e.problemsChallenges, e.solutionGrowth, e.improveOffer, e.improveMessage, e.improveProduct].forEach(val => {
+                  extractImprovementLines(val).forEach(line => candidates.push({ date: iso, text: line }));
+                });
+              });
+            }
+          }
+        } catch (e) { }
+
+        try {
+          const dpRaw = localStorage.getItem(DEVPERSO_KEY);
+          if (dpRaw) {
+            const dp = JSON.parse(dpRaw);
+            if (dp && dp.gratitude && dp.gratitude.lesson) {
+              extractImprovementLines(dp.gratitude.lesson).forEach(line => {
+                candidates.push({ date: dp.gratitude.date || new Date().toISOString().slice(0, 10), text: line });
+              });
+            }
+          }
+        } catch (e) { }
+
+        candidates.forEach(c => {
+          const h = hashText(c.text);
+          if (!state.seenGratitudeHashes[h]) {
+            state.seenGratitudeHashes[h] = true;
+            const seed = Object.keys(state.seenGratitudeHashes).length;
+            state.activeEnemies.push({
+              id: 'en_' + Date.now() + '_' + Math.floor(Math.random() * 9999),
+              hash: h,
+              flawText: c.text,
+              factionTitle: WARLORD_TITLES[seed % WARLORD_TITLES.length],
+              date: c.date,
+              slotIdx: state.activeEnemies.length % FRONTIER_SLOTS.length,
+              assaultCost: Math.max(5, Math.min(45, 4 + Math.floor(state.baseLevel * 0.45)))
+            });
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          saveState();
+          renderUi();
+        }
+      }
+
+      // =========================================================================
+      // 4. ACTIONS DE CONQUÊTE & CONSTRUCTION (DOUBLE VERROU)
+      // =========================================================================
+      const projectiles = [];
+      const floatLabels = [];
+
+      function toast(msg) {
+        const el = document.getElementById('empToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-on');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('is-on'), 2800);
+      }
+
+      function launchAssaultOnEnemy(enemyId) {
+        if (previewBaseLevel !== null) exitTemporaryPreview();
+        const idx = state.activeEnemies.findIndex(e => e.id === enemyId);
+        if (idx === -1) return;
+        const enemy = state.activeEnemies[idx];
+        const cost = Math.max(5, Number(enemy.assaultCost) || 10);
+        if (state.coins < cost) {
+          toast(`🪙 ${cost} Pièces d'Or requises (1 min de Deep Work = 1 Pièce).`);
+          return;
+        }
+        state.coins -= cost;
+        const slot = FRONTIER_SLOTS[enemy.slotIdx % FRONTIER_SLOTS.length];
+        panToGrid(slot.gx, slot.gy);
+
+        for (let i = 0; i < 14; i++) {
+          projectiles.push({
+            fx: 13.5 + (Math.random() - 0.5) * 1.5,
+            fy: 13.5 + (Math.random() - 0.5) * 1.5,
+            tx: slot.gx + (Math.random() - 0.5) * 0.8,
+            ty: slot.gy + (Math.random() - 0.5) * 0.8,
+            p: -i * 0.055
+          });
+        }
+
+        const totalNext = state.conqueredAnnals.length + 1;
+        const acadBonus = ((Number(state.districts.academy) || 0) >= 5 && totalNext % 4 === 0) ? 1 : 0;
+        const sealsWon = 1 + acadBonus;
+        state.seals += sealsWon;
+        state.totalSealsEarned = (Number(state.totalSealsEarned) || 0) + sealsWon;
+
+        state.conqueredAnnals.unshift({
+          flawText: enemy.flawText,
+          conqueredAt: new Date().toISOString().slice(0, 10),
+          sealsWon: sealsWon
+        });
+        state.activeEnemies.splice(idx, 1);
+        state.activeEnemies.forEach((e, i) => { e.slotIdx = i % FRONTIER_SLOTS.length; });
+
+        floatLabels.push({ gx: slot.gx, gy: slot.gy, txt: `+${sealsWon} Sceau ⚜️`, col: '#fae09e', life: 1.2 });
+        saveState();
+        renderUi();
+        toast(`⚔️ Adversaire vaincu ! +${sealsWon} Sceau ⚜️ obtenu pour améliorer votre cité.`);
+      }
+
+      function upgradeBase() {
+        if (previewBaseLevel !== null) exitTemporaryPreview();
+        if (state.baseLevel >= 100) return;
+        const cost = getBaseUpgradeCost(state.baseLevel);
+        if (state.coins < cost.gold || state.seals < cost.seals) return;
+
+        state.coins -= cost.gold;
+        state.seals -= cost.seals;
+        state.baseLevel += 1;
+        selectedTarget = 'base';
+        upgradeFlashUntil = performance.now() + 1500;
+        floatLabels.push({ gx: 13.5, gy: 13.5, txt: `CITADELLE NIVEAU ${state.baseLevel} !`, col: '#7ef255', life: 1.35 });
+        panToGrid(13.5, 13.5);
+        saveState();
+        renderUi();
+        toast(`👑 Votre Cité évolue au Niveau ${state.baseLevel} / 100 !`);
+      }
+
+      function upgradeDistrict(distId) {
+        if (previewBaseLevel !== null) exitTemporaryPreview();
+        const dist = DISTRICTS.find(d => d.id === distId);
+        if (!dist) return;
+        const cur = Number(state.districts[distId]) || 0;
+        if (cur >= dist.maxLevel || cur >= getDistrictMaxAllowed(dist)) return;
+        const cost = getDistrictUpgradeCost(dist, cur);
+        if (state.coins < cost.gold || state.seals < cost.seals) return;
+
+        state.coins -= cost.gold;
+        state.seals -= cost.seals;
+        state.districts[distId] = cur + 1;
+        selectedTarget = distId;
+        upgradeFlashUntil = performance.now() + 1300;
+        floatLabels.push({ gx: dist.gx, gy: dist.gy, txt: `${dist.name} Niv. ${cur + 1}`, col: '#fae09e', life: 1.2 });
+        panToGrid(dist.gx, dist.gy);
+        saveState();
+        renderUi();
+      }
+
+      // =========================================================================
+      // 5. MOTEUR VISUEL PAINTERLY FANTASY (STYLE CAPTURES 1 & 2 : MONTAGNES,
+      //    CASCADE, BAIE, TERRASSES, TOURS CYLINDRIQUES & FLÈCHES CONIQUES)
+      // =========================================================================
+      const canvas = document.getElementById('empireCanvas');
+      const ctx = canvas.getContext('2d');
+      const TILE_W = 66;
+      const TILE_H = 33;
+
+      const cam = {
+        x: 0,
+        y: -175,
+        zoom: 1.02,
+        tx: null,
+        ty: null,
+        dragging: false,
+        sx: 0,
+        sy: 0,
+        cx: 0,
+        cy: 0,
+        moved: 0
+      };
+
+      function gridToWorld(gx, gy) {
+        return {
+          wx: (gx - gy) * (TILE_W / 2),
+          wy: (gx + gy) * (TILE_H / 2)
+        };
+      }
+
+      function gridToScreen(gx, gy, wz = 0) {
+        const w = gridToWorld(gx, gy);
+        return {
+          sx: canvas.clientWidth / 2 + (w.wx + cam.x) * cam.zoom,
+          sy: canvas.clientHeight / 2 + (w.wy - wz + cam.y) * cam.zoom
+        };
+      }
+
+      function centerImmediate() {
+        const c = gridToWorld(13.5, 13.8);
+        cam.x = -c.wx - 80;
+        cam.y = -c.wy + 35;
+      }
+
+      function panToGrid(gx, gy) {
+        const c = gridToWorld(gx, gy);
+        cam.tx = -c.wx - (document.body.classList.contains('drawer-open') ? 90 : 0);
+        cam.ty = -c.wy + 30;
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // ---------- PRIMITIVES ARCHITECTURALES FANTASY (CYLINDRES OMBRÉS, FLÈCHES CONIQUES, ESCALIERS COURBES, ARBRES MULTI-FEUILLAGES) ----------
+      function drawSunburstBehind(gx, gy, wz, radiusPx, alpha, timeSec) {
+        const p = gridToScreen(gx, gy, wz);
+        const r = radiusPx * cam.zoom;
+        ctx.save();
+        ctx.translate(p.sx, p.sy);
+        ctx.rotate(timeSec * 0.14);
+        const g = ctx.createRadialGradient(0, 0, r * 0.08, 0, 0, r);
+        g.addColorStop(0, `rgba(235, 255, 140, ${0.46 * alpha})`);
+        g.addColorStop(0.45, `rgba(195, 240, 88, ${0.22 * alpha})`);
+        g.addColorStop(1, 'rgba(160, 220, 60, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rayons doux (identiques à la capture 1)
+        for (let i = 0; i < 12; i++) {
+          ctx.rotate((Math.PI * 2) / 12);
+          ctx.fillStyle = `rgba(230, 255, 130, ${0.09 * alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-r * 0.14, -r * 0.95);
+          ctx.lineTo(r * 0.14, -r * 0.95);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Losange vert lumineux + grille fine d'emplacement (exactement comme la capture 1)
+      function drawPlacementPlot(gx, gy, spanTiles, showGlow) {
+        const z = cam.zoom;
+        const half = spanTiles / 2;
+        const x0 = gx - half, y0 = gy - half, x1 = gx + half, y1 = gy + half;
+
+        // Fines lignes de grille dorées débordantes autour de la parcelle
+        ctx.strokeStyle = 'rgba(215, 238, 120, 0.24)';
+        ctx.lineWidth = Math.max(0.8, 1 * z);
+        const ext = 0.85;
+        for (let s = -half; s <= half + 0.01; s += spanTiles / 2) {
+          const a1 = gridToScreen(gx + s, y0 - ext, 0);
+          const a2 = gridToScreen(gx + s, y1 + ext, 0);
+          ctx.beginPath(); ctx.moveTo(a1.sx, a1.sy); ctx.lineTo(a2.sx, a2.sy); ctx.stroke();
+
+          const b1 = gridToScreen(x0 - ext, gy + s, 0);
+          const b2 = gridToScreen(x1 + ext, gy + s, 0);
+          ctx.beginPath(); ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.stroke();
+        }
+
+        const pN = gridToScreen(x0, y0, 0);
+        const pE = gridToScreen(x1, y0, 0);
+        const pS = gridToScreen(x1, y1, 0);
+        const pW = gridToScreen(x0, y1, 0);
+
+        // Sol mousse/jardin de la parcelle
+        ctx.beginPath();
+        ctx.moveTo(pN.sx, pN.sy);
+        ctx.lineTo(pE.sx, pE.sy);
+        ctx.lineTo(pS.sx, pS.sy);
+        ctx.lineTo(pW.sx, pW.sy);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(66, 94, 34, 0.72)';
+        ctx.fill();
+
+        if (showGlow) {
+          ctx.save();
+          ctx.shadowColor = '#65e638';
+          ctx.shadowBlur = 12 * z;
+          ctx.strokeStyle = '#7ef249';
+          ctx.lineWidth = Math.max(2, 3 * z);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Tour cylindrique 3D ombrée avec fenêtres cintrées & encorbellement
+      function drawCylinderTower(gx, gy, baseZ, radiusPx, heightPx, stonePalette, roofStyle, roofHeightPx, windows = true) {
+        const z = cam.zoom;
+        const bot = gridToScreen(gx, gy, baseZ);
+        const top = gridToScreen(gx, gy, baseZ + heightPx);
+        const r = radiusPx * z;
+        const ry = r * 0.48;
+
+        // Ombre portée au sol
+        if (baseZ <= 4) {
+          ctx.fillStyle = 'rgba(15, 24, 10, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(bot.sx + r * 0.45, bot.sy + ry * 0.35, r * 1.25, ry * 1.15, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Fût cylindrique avec dégradé horizontal réaliste (lumière chaude gauche -> ombre fraîche droite)
+        const wallGrad = ctx.createLinearGradient(bot.sx - r, 0, bot.sx + r, 0);
+        wallGrad.addColorStop(0, stonePalette.light);
+        wallGrad.addColorStop(0.35, stonePalette.main);
+        wallGrad.addColorStop(0.75, stonePalette.mid);
+        wallGrad.addColorStop(1, stonePalette.dark);
+
+        ctx.fillStyle = wallGrad;
+        ctx.beginPath();
+        ctx.moveTo(top.sx - r, top.sy);
+        ctx.lineTo(bot.sx - r, bot.sy);
+        ctx.ellipse(bot.sx, bot.sy, r, ry, 0, Math.PI, 0, true);
+        ctx.lineTo(top.sx + r, top.sy);
+        ctx.ellipse(top.sx, top.sy, r, ry, 0, 0, Math.PI, false);
+        ctx.closePath();
+        ctx.fill();
+
+        // Anneaux de corniche en pierre
+        ctx.strokeStyle = 'rgba(90, 74, 56, 0.45)';
+        ctx.lineWidth = Math.max(0.8, 1.1 * z);
+        ctx.beginPath();
+        ctx.ellipse(bot.sx, bot.sy - (heightPx * 0.52) * z, r * 1.02, ry * 1.02, 0, 0, Math.PI);
+        ctx.stroke();
+
+        // Fenêtres gothiques cintrées
+        if (windows && heightPx >= 18) {
+          const winW = Math.max(2, r * 0.22);
+          const winH = Math.max(4, Math.min(11 * z, heightPx * 0.28 * z));
+          [-0.42, 0.08, 0.52].forEach((ox, idx) => {
+            if (radiusPx < 10 && idx === 2) return;
+            const wx = bot.sx + ox * r;
+            const wy = bot.sy - heightPx * 0.48 * z + Math.abs(ox) * ry * 0.3;
+            ctx.fillStyle = stonePalette.window || '#2b241d';
+            ctx.beginPath();
+            ctx.arc(wx, wy - winH * 0.5, winW, Math.PI, 0);
+            ctx.lineTo(wx + winW, wy + winH * 0.5);
+            ctx.lineTo(wx - winW, wy + winH * 0.5);
+            ctx.closePath();
+            ctx.fill();
+          });
+        }
+
+        // Couronne / Balcon supérieur élargi (encorbellement style capture 1)
+        const crownR = r * 1.16;
+        const crownRy = ry * 1.16;
+        const crownH = 4.5 * z;
+        ctx.fillStyle = stonePalette.light;
+        ctx.beginPath();
+        ctx.ellipse(top.sx, top.sy, crownR, crownRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = stonePalette.mid;
+        ctx.beginPath();
+        ctx.moveTo(top.sx - crownR, top.sy - crownH);
+        ctx.lineTo(top.sx - crownR, top.sy);
+        ctx.ellipse(top.sx, top.sy, crownR, crownRy, 0, Math.PI, 0, true);
+        ctx.lineTo(top.sx + crownR, top.sy - crownH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Flèche conique élancée (terre cuite vermeille, améthyste royale ou or pur)
+        if (roofHeightPx > 0) {
+          const roofBaseY = top.sy - crownH;
+          const apexY = roofBaseY - roofHeightPx * z;
+          const rGrad = ctx.createLinearGradient(top.sx - crownR, roofBaseY, top.sx + crownR, roofBaseY);
+          rGrad.addColorStop(0, roofStyle.light);
+          rGrad.addColorStop(0.42, roofStyle.main);
+          rGrad.addColorStop(1, roofStyle.dark);
+
+          ctx.fillStyle = rGrad;
+          ctx.beginPath();
+          ctx.moveTo(top.sx, apexY);
+          ctx.quadraticCurveTo(top.sx - crownR * 0.42, roofBaseY - roofHeightPx * 0.22 * z, top.sx - crownR * 1.06, roofBaseY);
+          ctx.ellipse(top.sx, roofBaseY, crownR * 1.06, crownRy * 1.02, 0, Math.PI, 0, true);
+          ctx.quadraticCurveTo(top.sx + crownR * 0.42, roofBaseY - roofHeightPx * 0.22 * z, top.sx, apexY);
+          ctx.closePath();
+          ctx.fill();
+
+          // Épi de faîtage doré au sommet de la flèche
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = Math.max(1, 1.5 * z);
+          ctx.beginPath();
+          ctx.moveTo(top.sx, apexY);
+          ctx.lineTo(top.sx, apexY - 6 * z);
+          ctx.stroke();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(top.sx, apexY - 6.5 * z, 1.8 * z, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Corps de manoir à pignon & toit pentu en tuiles (comme l'aile gauche de la capture 1)
+      function drawGabledHall(gx, gy, wTiles, dTiles, baseZ, wallH, roofH, stonePal, roofPal) {
+        const p00 = gridToScreen(gx, gy, baseZ);
+        const p10 = gridToScreen(gx + wTiles, gy, baseZ);
+        const p11 = gridToScreen(gx + wTiles, gy + dTiles, baseZ);
+        const p01 = gridToScreen(gx, gy + dTiles, baseZ);
+
+        const t00 = gridToScreen(gx, gy, baseZ + wallH);
+        const t10 = gridToScreen(gx + wTiles, gy, baseZ + wallH);
+        const t11 = gridToScreen(gx + wTiles, gy + dTiles, baseZ + wallH);
+        const t01 = gridToScreen(gx, gy + dTiles, baseZ + wallH);
+
+        // Mur Sud-Ouest (éclairé)
+        ctx.fillStyle = stonePal.light;
+        ctx.beginPath();
+        ctx.moveTo(p01.sx, p01.sy); ctx.lineTo(p11.sx, p11.sy);
+        ctx.lineTo(t11.sx, t11.sy); ctx.lineTo(t01.sx, t01.sy);
+        ctx.closePath(); ctx.fill();
+
+        // Mur Sud-Est (ombré)
+        ctx.fillStyle = stonePal.dark;
+        ctx.beginPath();
+        ctx.moveTo(p10.sx, p10.sy); ctx.lineTo(p11.sx, p11.sy);
+        ctx.lineTo(t11.sx, t11.sy); ctx.lineTo(t10.sx, t10.sy);
+        ctx.closePath(); ctx.fill();
+
+        // Pignon & crête de toit en tuiles
+        const ridgeFront = gridToScreen(gx + wTiles / 2, gy + dTiles, baseZ + wallH + roofH);
+        const ridgeBack = gridToScreen(gx + wTiles / 2, gy, baseZ + wallH + roofH);
+
+        // Triangle de pignon avant
+        ctx.fillStyle = stonePal.main;
+        ctx.beginPath();
+        ctx.moveTo(t01.sx, t01.sy);
+        ctx.lineTo(t11.sx, t11.sy);
+        ctx.lineTo(ridgeFront.sx, ridgeFront.sy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Versant droit du toit
+        ctx.fillStyle = roofPal.dark;
+        ctx.beginPath();
+        ctx.moveTo(ridgeBack.sx, ridgeBack.sy);
+        ctx.lineTo(t10.sx, t10.sy);
+        ctx.lineTo(t11.sx, t11.sy);
+        ctx.lineTo(ridgeFront.sx, ridgeFront.sy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Versant gauche du toit (visible en débord)
+        ctx.strokeStyle = roofPal.light;
+        ctx.lineWidth = Math.max(1.5, 2.4 * cam.zoom);
+        ctx.beginPath();
+        ctx.moveTo(t01.sx, t01.sy);
+        ctx.lineTo(ridgeFront.sx, ridgeFront.sy);
+        ctx.lineTo(t11.sx, t11.sy);
+        ctx.stroke();
+
+        // Grande arche d'entrée sur la façade
+        const arch = gridToScreen(gx + wTiles * 0.5, gy + dTiles, baseZ);
+        const aw = 4.5 * cam.zoom, ah = Math.min(12, wallH * 0.6) * cam.zoom;
+        ctx.fillStyle = '#261e16';
+        ctx.beginPath();
+        ctx.arc(arch.sx, arch.sy - ah * 0.6, aw, Math.PI, 0);
+        ctx.lineTo(arch.sx + aw, arch.sy);
+        ctx.lineTo(arch.sx - aw, arch.sy);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Escalier extérieur courbé en pierre (détail signature des captures 1 & 2)
+      function drawCurvedStoneStairs(startGx, startGy, endGx, endGy, startZ, endZ, stepsCount) {
+        const z = cam.zoom;
+        for (let i = 0; i <= stepsCount; i++) {
+          const t = i / stepsCount;
+          const curve = Math.sin(t * Math.PI) * 0.35;
+          const gx = startGx + (endGx - startGx) * t + curve;
+          const gy = startGy + (endGy - startGy) * t + curve * 0.5;
+          const wz = startZ + (endZ - startZ) * t;
+          const p = gridToScreen(gx, gy, wz);
+          ctx.fillStyle = i % 2 === 0 ? '#eadbc2' : '#cbb796';
+          ctx.fillRect(p.sx - 4.5 * z, p.sy - 2 * z, 9 * z, 3.2 * z);
+          // Balustrade
+          ctx.fillStyle = '#9c886b';
+          ctx.fillRect(p.sx + 3.5 * z, p.sy - 5.5 * z, 1.8 * z, 4 * z);
+        }
+      }
+
+      // Arbre feuillu painterly multi-bouquets (comme les arbres touffus de la capture 1)
+      function drawLushTree(gx, gy, baseZ, scale, timeSec, tint = 0) {
+        const p = gridToScreen(gx, gy, baseZ);
+        const z = cam.zoom * scale;
+        const sway = Math.sin(timeSec * 1.4 + gx * 2.1 + gy) * 1.3 * z;
+
+        // Ombre douce
+        ctx.fillStyle = 'rgba(12, 22, 8, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(p.sx + 4 * z, p.sy + 2 * z, 12 * z, 5.5 * z, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tronc noueux
+        ctx.fillStyle = '#4f3824';
+        ctx.beginPath();
+        ctx.moveTo(p.sx - 2.6 * z, p.sy);
+        ctx.lineTo(p.sx - 1.5 * z, p.sy - 13 * z);
+        ctx.lineTo(p.sx + 1.8 * z, p.sy - 13 * z);
+        ctx.lineTo(p.sx + 2.8 * z, p.sy);
+        ctx.closePath();
+        ctx.fill();
+
+        const palettes = [
+          ['#274919', '#3b6b23', '#5c9433', '#84ba48'],
+          ['#1f4222', '#2e6130', '#488543', '#6da85b'],
+          ['#384f17', '#547322', '#769c30', '#9ec246']
+        ];
+        const cols = palettes[tint % palettes.length];
+        const puffs = [
+          { ox: -6, oy: -15, r: 8.5, c: cols[0] },
+          { ox: 6, oy: -14, r: 8, c: cols[0] },
+          { ox: 0, oy: -18, r: 10.5, c: cols[1] },
+          { ox: -4, oy: -20, r: 7.5, c: cols[2] },
+          { ox: 4, oy: -19, r: 7, c: cols[2] },
+          { ox: -1.5, oy: -23, r: 6.2, c: cols[3] }
+        ];
+        puffs.forEach(pf => {
+          ctx.fillStyle = pf.c;
+          ctx.beginPath();
+          ctx.arc(p.sx + pf.ox * z + sway * 0.7, p.sy + pf.oy * z, pf.r * z, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Massifs montagneux rocheux du Nord & de l'Est (comme la capture 2)
+      function drawMountainPeak(gx, gy, widthPx, heightPx, shadeSeed) {
+        const p = gridToScreen(gx, gy, 0);
+        const z = cam.zoom;
+        const w = widthPx * z;
+        const h = heightPx * z;
+
+        // Versant éclairé (gauche)
+        ctx.fillStyle = shadeSeed % 2 === 0 ? '#a89f91' : '#968d80';
+        ctx.beginPath();
+        ctx.moveTo(p.sx - w, p.sy);
+        ctx.lineTo(p.sx - w * 0.35, p.sy - h * 0.72);
+        ctx.lineTo(p.sx, p.sy - h);
+        ctx.lineTo(p.sx + w * 0.08, p.sy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Versant ombré (droite)
+        ctx.fillStyle = shadeSeed % 2 === 0 ? '#696259' : '#59534b';
+        ctx.beginPath();
+        ctx.moveTo(p.sx, p.sy - h);
+        ctx.lineTo(p.sx + w * 0.45, p.sy - h * 0.64);
+        ctx.lineTo(p.sx + w, p.sy);
+        ctx.lineTo(p.sx + w * 0.05, p.sy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Arêtes rocheuses & mousse
+        ctx.fillStyle = 'rgba(235, 228, 214, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(p.sx, p.sy - h);
+        ctx.lineTo(p.sx - w * 0.22, p.sy - h * 0.55);
+        ctx.lineTo(p.sx - w * 0.04, p.sy - h * 0.48);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Palettes de pierre & toitures
+      const STONE_CREAM = { light: '#f5e8cf', main: '#e4d1b0', mid: '#c4ad88', dark: '#8f7b5e', window: '#2a2118' };
+      const STONE_MARBLE = { light: '#ffffff', main: '#f3efe6', mid: '#d6cfc0', dark: '#9e9686', window: '#1e293b' };
+      const STONE_TIMBER = { light: '#b38859', main: '#966d42', mid: '#785430', dark: '#54391e', window: '#24170c' };
+
+      const ROOF_CRIMSON = { light: '#dc4c3e', main: '#b33025', dark: '#751b14' };
+      const ROOF_VIOLET = { light: '#9333ea', main: '#6b21a8', dark: '#4c1d95' };
+      const ROOF_GOLD = { light: '#fef08a', main: '#d99b26', dark: '#92600e' };
+      const ROOF_THATCH = { light: '#d6b36a', main: '#b08d46', dark: '#7d612a' };
+
+      // ---------- RENDU ÉVOLUTIF DE LA CITADELLE CENTRALE (BASE 1 -> BASE 100, FIDÈLE AUX CAPTURES 1 & 2) ----------
+      function drawMonumentalCitadel(baseLvl, timeSec) {
+        const cx = 13.5, cy = 13.5;
+        const flashActive = performance.now() < upgradeFlashUntil || selectedTarget === 'base';
+
+        // Rayons dorés derrière le château lors d'une évolution ou sélection (Capture 1)
+        if (flashActive) {
+          drawSunburstBehind(cx, cy, 26 + baseLvl * 0.35, 78 + baseLvl * 0.45, 1.0, timeSec);
+        }
+
+        // Parcelle losange vert lumineux (Capture 1) pour les ères basses/moyennes ou quand sélectionnée
+        if (baseLvl < 36 || selectedTarget === 'base') {
+          drawPlacementPlot(cx, cy, baseLvl < 17 ? 2.6 : 3.4, selectedTarget === 'base');
+        }
+
+        // Grande Esplanade / Acropole surélevée en pierre avec escaliers jumeaux dès Base 30+ (Capture 2)
+        let terraceZ = 0;
+        if (baseLvl >= 26) {
+          terraceZ = baseLvl >= 60 ? 16 : 10;
+          const rad = (baseLvl >= 60 ? 78 : 62) * cam.zoom;
+          const pT = gridToScreen(cx, cy + 0.3, 0);
+          // Mur de soutènement courbe en pierre de taille
+          const tGrad = ctx.createLinearGradient(pT.sx - rad, 0, pT.sx + rad, 0);
+          tGrad.addColorStop(0, '#dfd3bc');
+          tGrad.addColorStop(0.5, '#b8a88e');
+          tGrad.addColorStop(1, '#786c5a');
+          ctx.fillStyle = tGrad;
+          ctx.beginPath();
+          ctx.ellipse(pT.sx, pT.sy, rad, rad * 0.46, 0, 0, Math.PI);
+          ctx.lineTo(pT.sx - rad, pT.sy - terraceZ * cam.zoom);
+          ctx.ellipse(pT.sx, pT.sy - terraceZ * cam.zoom, rad, rad * 0.46, 0, Math.PI, 0, true);
+          ctx.closePath();
+          ctx.fill();
+
+          // Pelouse d'émeraude sur le sommet de l'acropole
+          ctx.fillStyle = '#5c8a33';
+          ctx.beginPath();
+          ctx.ellipse(pT.sx, pT.sy - terraceZ * cam.zoom, rad * 0.98, rad * 0.44, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // STADE 1 : Base 1 à 9 (Pavillon des Pionniers -> Petit Manoir de bois & chaume)
+        if (baseLvl <= 9) {
+          drawGabledHall(cx - 0.7, cy - 0.6, 1.35, 1.15, 0, 14 + baseLvl, 10, STONE_TIMBER, baseLvl < 5 ? ROOF_THATCH : ROOF_CRIMSON);
+          if (baseLvl >= 4) {
+            drawCylinderTower(cx + 0.55, cy - 0.35, 0, 9 + baseLvl * 0.4, 22 + baseLvl * 1.5, baseLvl < 7 ? STONE_TIMBER : STONE_CREAM, ROOF_CRIMSON, 15);
+          }
+          drawLushTree(cx - 1.0, cy + 0.35, 0, 0.78, timeSec, 0);
+          drawLushTree(cx + 0.95, cy + 0.45, 0, 0.72, timeSec, 2);
+          return;
+        }
+
+        // STADE 2 : Base 10 à 35 (RÉPLIQUE FIDÈLE DE LA CAPTURE 1 : Château crème à escalier courbé, aile à toit rouge, haute tour ronde à flèche vermeille et arbres intégrés)
+        const stone = baseLvl >= 80 ? STONE_MARBLE : STONE_CREAM;
+        const mainRoof = baseLvl >= 85 ? ROOF_GOLD : ROOF_CRIMSON;
+
+        // Arbres arrière du jardin de cour
+        drawLushTree(cx - 1.15, cy - 0.55, terraceZ, 0.92, timeSec, 1);
+        drawLushTree(cx + 1.1, cy - 0.65, terraceZ, 0.88, timeSec, 0);
+
+        if (baseLvl >= 55) {
+          // Tours arrière élancées de la grande citadelle-cathédrale (Capture 2)
+          drawCylinderTower(cx - 0.85, cy - 0.85, terraceZ, 11, 48 + (baseLvl - 55) * 0.4, stone, ROOF_CRIMSON, 24);
+          drawCylinderTower(cx + 0.85, cy - 0.85, terraceZ, 11, 46 + (baseLvl - 55) * 0.4, stone, baseLvl >= 70 ? ROOF_GOLD : ROOF_CRIMSON, 23);
+          // Grande flèche centrale Royale Violette / Pourpre & Or (exactement comme le donjon central de la Capture 2 !)
+          drawCylinderTower(cx, cy - 0.45, terraceZ, 15, 64 + (baseLvl - 55) * 0.55, stone, ROOF_VIOLET, 34);
+        }
+
+        // Rotonde de base à arcades + Aile à pignon vermeil + Haute tour blanche à flèche rouge (Capture 1)
+        drawCylinderTower(cx - 0.1, cy + 0.15, terraceZ, 19 + Math.min(8, baseLvl * 0.12), 20 + Math.min(14, baseLvl * 0.2), stone, mainRoof, 0, true);
+        drawGabledHall(cx - 0.95, cy - 0.35, 1.35, 1.15, terraceZ + 14, 18, 13, stone, mainRoof);
+        drawCylinderTower(cx + 0.38, cy - 0.22, terraceZ + 14, 10.5 + Math.min(4, baseLvl * 0.06), 28 + Math.min(24, baseLvl * 0.3), stone, mainRoof, 24);
+
+        if (baseLvl >= 36) {
+          // Tourelles latérales supplémentaires (Capture 2)
+          drawCylinderTower(cx - 1.15, cy + 0.35, terraceZ, 10, 34 + Math.min(16, baseLvl * 0.18), stone, mainRoof, 20);
+          drawCylinderTower(cx + 1.18, cy + 0.28, terraceZ, 10.5, 36 + Math.min(18, baseLvl * 0.2), stone, baseLvl >= 80 ? ROOF_GOLD : ROOF_CRIMSON, 21);
+        }
+
+        // Escalier extérieur courbé enveloppant la rotonde (détail iconique de la Capture 1)
+        drawCurvedStoneStairs(cx + 0.35, cy + 1.05, cx + 0.92, cy + 0.15, terraceZ, terraceZ + 18, 10);
+        if (baseLvl >= 26) {
+          // Escaliers jumeaux descendant de l'Acropole (Capture 2)
+          drawCurvedStoneStairs(cx - 0.55, cy + 1.85, cx - 0.25, cy + 1.15, 0, terraceZ, 7);
+          drawCurvedStoneStairs(cx + 0.65, cy + 1.85, cx + 0.35, cy + 1.15, 0, terraceZ, 7);
+        }
+
+        // Bosquets touffus au pied des terrasses du château (Captures 1 & 2)
+        drawLushTree(cx - 0.85, cy + 0.85, terraceZ, 0.84, timeSec, 2);
+        drawLushTree(cx + 1.05, cy + 0.72, terraceZ, 0.8, timeSec, 0);
+      }
+
+      // ---------- RENDU DES 8 QUARTIERS MONUMENTAUX DE LA VALLÉE ----------
+      function drawDistrictMonument(dist, lvl, timeSec) {
+        if (lvl <= 0) return;
+        const gx = dist.gx, gy = dist.gy;
+        const stone = lvl >= 18 ? STONE_MARBLE : (lvl >= 6 ? STONE_CREAM : STONE_TIMBER);
+        const roof = lvl >= 21 ? ROOF_GOLD : ROOF_CRIMSON;
+
+        if (selectedTarget === dist.id) {
+          drawPlacementPlot(gx, gy, 2.2, true);
+        }
+
+        if (dist.id === 'farms') {
+          // Grands champs de blé doré en terrasses sur la rive gauche (identiques à la Capture 2 !)
+          const rows = Math.min(4, 1 + Math.floor(lvl / 6));
+          const cols = Math.min(3, 1 + Math.floor(lvl / 8));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const fx = gx - 1.8 + c * 1.05;
+              const fy = gy - 0.6 + r * 1.05;
+              const pN = gridToScreen(fx, fy, 0);
+              const pE = gridToScreen(fx + 0.95, fy, 0);
+              const pS = gridToScreen(fx + 0.95, fy + 0.95, 0);
+              const pW = gridToScreen(fx, fy + 0.95, 0);
+              ctx.fillStyle = (r + c) % 2 === 0 ? '#d4a942' : '#c29432';
+              ctx.beginPath();
+              ctx.moveTo(pN.sx, pN.sy); ctx.lineTo(pE.sx, pE.sy);
+              ctx.lineTo(pS.sx, pS.sy); ctx.lineTo(pW.sx, pW.sy);
+              ctx.closePath(); ctx.fill();
+              ctx.strokeStyle = 'rgba(110, 78, 18, 0.45)';
+              ctx.lineWidth = 1 * cam.zoom;
+              ctx.stroke();
+            }
+          }
+          // Moulin à vent pittoresque
+          drawCylinderTower(gx + 0.5, gy - 0.8, 0, 9.5, 22 + lvl * 0.4, stone, ROOF_THATCH, 12, false);
+          const hub = gridToScreen(gx + 0.5, gy - 0.5, 19 + lvl * 0.3);
+          ctx.save();
+          ctx.translate(hub.sx, hub.sy);
+          ctx.rotate(timeSec * 1.1);
+          ctx.strokeStyle = '#fdf8ec';
+          ctx.lineWidth = Math.max(1.2, 1.8 * cam.zoom);
+          for (let i = 0; i < 4; i++) {
+            ctx.rotate(Math.PI / 2);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -14 * cam.zoom); ctx.stroke();
+            ctx.fillStyle = 'rgba(253, 248, 236, 0.72)';
+            ctx.fillRect(0, -13 * cam.zoom, 4.2 * cam.zoom, 9.5 * cam.zoom);
+          }
+          ctx.restore();
+          return;
+        }
+
+        if (dist.id === 'wonder') {
+          // SANCTUAIRE DU GARDIEN AILÉ D'AZUR SUR TERRASSE EST (Réplique du monument bleu ailé à droite de la Capture 2 !)
+          const pT = gridToScreen(gx, gy, 0);
+          const z = cam.zoom;
+          ctx.fillStyle = '#568030';
+          ctx.beginPath();
+          ctx.ellipse(pT.sx, pT.sy, 46 * z, 22 * z, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          drawCylinderTower(gx - 0.7, gy - 0.4, 0, 9, 26 + lvl * 0.7, STONE_MARBLE, ROOF_CRIMSON, 18);
+          drawCylinderTower(gx + 0.7, gy + 0.3, 0, 9, 26 + lvl * 0.7, STONE_MARBLE, ROOF_CRIMSON, 18);
+          // Socle de marbre & Gardien Ailé Saphir/Azur
+          drawCylinderTower(gx, gy, 0, 13, 14, STONE_MARBLE, ROOF_GOLD, 0, false);
+          if (lvl >= 4) {
+            const gp = gridToScreen(gx, gy, 16);
+            const wingBeat = Math.sin(timeSec * 2.2) * 2.5 * z;
+            // Ailes de saphir royal
+            const wGrad = ctx.createLinearGradient(gp.sx - 24 * z, gp.sy - 26 * z, gp.sx + 24 * z, gp.sy);
+            wGrad.addColorStop(0, '#38bdf8');
+            wGrad.addColorStop(0.5, '#1d4ed8');
+            wGrad.addColorStop(1, '#1e1b4b');
+            ctx.fillStyle = wGrad;
+            // Aile gauche
+            ctx.beginPath();
+            ctx.moveTo(gp.sx, gp.sy - 6 * z);
+            ctx.quadraticCurveTo(gp.sx - 22 * z, gp.sy - 30 * z + wingBeat, gp.sx - 26 * z, gp.sy - 6 * z);
+            ctx.quadraticCurveTo(gp.sx - 12 * z, gp.sy - 2 * z, gp.sx, gp.sy);
+            ctx.closePath(); ctx.fill();
+            // Aile droite
+            ctx.beginPath();
+            ctx.moveTo(gp.sx, gp.sy - 6 * z);
+            ctx.quadraticCurveTo(gp.sx + 22 * z, gp.sy - 30 * z + wingBeat, gp.sx + 26 * z, gp.sy - 6 * z);
+            ctx.quadraticCurveTo(gp.sx + 12 * z, gp.sy - 2 * z, gp.sx, gp.sy);
+            ctx.closePath(); ctx.fill();
+            // Orbe lumineux central
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(gp.sx, gp.sy - 9 * z, 4 * z, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          return;
+        }
+
+        if (dist.id === 'walls') {
+          // Grande Muraille courbe du bas-quartier & Portes fortifiées (bas de la Capture 2)
+          const posts = [
+            [10.2, 16.8], [11.8, 17.6], [13.5, 18.0], [15.2, 17.7], [16.8, 16.9], [18.0, 15.6]
+          ];
+          const wallH = 10 + lvl * 0.55;
+          ctx.strokeStyle = lvl >= 10 ? '#cfc2ab' : '#8a6843';
+          ctx.lineWidth = Math.max(3, (5 + lvl * 0.15) * cam.zoom);
+          ctx.beginPath();
+          posts.forEach((pt, idx) => {
+            const sp = gridToScreen(pt[0], pt[1], wallH * 0.45);
+            if (idx === 0) ctx.moveTo(sp.sx, sp.sy);
+            else ctx.lineTo(sp.sx, sp.sy);
+          });
+          ctx.stroke();
+
+          posts.forEach((pt, idx) => {
+            if (lvl < 6 && idx % 2 === 1) return;
+            drawCylinderTower(pt[0], pt[1], 0, 7.5 + lvl * 0.12, wallH + 8, stone, roof, lvl >= 5 ? 13 : 0, false);
+          });
+          return;
+        }
+
+        if (dist.id === 'academy') {
+          drawCylinderTower(gx, gy, 0, 12, 26 + lvl * 0.9, STONE_MARBLE, ROOF_VIOLET, 22);
+          if (lvl >= 8) {
+            drawCylinderTower(gx - 0.65, gy + 0.35, 0, 7.5, 18 + lvl * 0.5, STONE_CREAM, ROOF_VIOLET, 14);
+          }
+          return;
+        }
+
+        if (dist.id === 'harbor') {
+          // Pont de pierre à arche blanche enjambant le torrent de la cascade
+          const pA = gridToScreen(9.4, 13.6, 2);
+          const pB = gridToScreen(11.1, 13.9, 2);
+          ctx.strokeStyle = '#e7dac2';
+          ctx.lineWidth = Math.max(4, 7 * cam.zoom);
+          ctx.beginPath();
+          ctx.moveTo(pA.sx, pA.sy);
+          ctx.quadraticCurveTo((pA.sx + pB.sx) / 2, Math.min(pA.sy, pB.sy) - 9 * cam.zoom, pB.sx, pB.sy);
+          ctx.stroke();
+          if (lvl >= 6) {
+            drawCylinderTower(11.2, 13.8, 0, 7, 18 + lvl * 0.4, stone, roof, 12, false);
+          }
+          return;
+        }
+
+        // Quartiers nobles (Bastion, Forge, Port Marchand)
+        drawGabledHall(gx - 0.55, gy - 0.45, 1.15, 1.0, 0, 14 + lvl * 0.4, 10, stone, roof);
+        drawCylinderTower(gx + 0.48, gy - 0.2, 0, 8.5 + lvl * 0.14, 20 + lvl * 0.7, stone, roof, 15);
+        if (dist.id === 'forge') {
+          const sm = gridToScreen(gx + 0.2, gy - 0.2, 28 + lvl * 0.6);
+          const puff = (timeSec * 15) % 18;
+          ctx.fillStyle = 'rgba(235, 238, 245, 0.34)';
+          ctx.beginPath();
+          ctx.arc(sm.sx + puff * 0.35 * cam.zoom, sm.sy - puff * cam.zoom, (4 + puff * 0.25) * cam.zoom, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Camp adverse aux frontières (issu des Gratitudes)
+      function drawFrontierEnemy(en, timeSec) {
+        const slot = FRONTIER_SLOTS[en.slotIdx % FRONTIER_SLOTS.length];
+        const p = gridToScreen(slot.gx, slot.gy, 0);
+        const z = cam.zoom;
+
+        ctx.fillStyle = 'rgba(58, 22, 18, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy, 22 * z, 11 * z, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tente de chef adverse cramoisie
+        drawCylinderTower(slot.gx, slot.gy, 0, 11, 8, STONE_TIMBER, ROOF_CRIMSON, 18, false);
+
+        // Étiquette du point à améliorer
+        if (z >= 0.68) {
+          const txt = en.flawText.length > 26 ? en.flawText.slice(0, 25) + '…' : en.flawText;
+          ctx.font = `700 ${Math.round(10 * Math.min(1.15, z))}px "Segoe UI", sans-serif`;
+          const tw = ctx.measureText(txt).width;
+          const bx = p.sx - tw / 2 - 8;
+          const by = p.sy - 42 * z;
+          ctx.fillStyle = 'rgba(32, 10, 10, 0.9)';
+          ctx.strokeStyle = '#f87171';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw + 16, 18, 9);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fee2e2';
+          ctx.textAlign = 'center';
+          ctx.fillText('⚔️ ' + txt, p.sx, by + 12.5);
+          ctx.textAlign = 'start';
+        }
+      }
+
+      // ---------- RENDU PAYSAGER CONTINU : PRAIRIE ENSOLEILLÉE, MONTAGNES NORD, CASCADE, TORRENT & BAIE D'AZUR ----------
+      const VALLEY_TREES = [];
+      for (let gy = 2; gy <= 23; gy += 1.45) {
+        for (let gx = 2; gx <= 23; gx += 1.45) {
+          const jx = gx + Math.sin(gy * 3.7) * 0.45;
+          const jy = gy + Math.cos(gx * 2.9) * 0.45;
+          const distFromCenter = Math.hypot(jx - 13.5, jy - 13.8);
+          // Laisser libre le couloir du torrent (gx ≈ 10.2) et la baie Sud-Ouest
+          const onStream = Math.abs(jx - (9.6 + Math.sin(jy * 0.35) * 0.8)) < 1.35;
+          const inBay = (jx < 10.5 && jy > 17.2);
+          const nearEnemy = FRONTIER_SLOTS.some(s => Math.hypot(jx - s.gx, jy - s.gy) < 1.6);
+          if (!onStream && !inBay && !nearEnemy && distFromCenter > 3.9) {
+            VALLEY_TREES.push({ gx: jx, gy: jy, dist: distFromCenter, scale: 0.78 + ((gx * 17 + gy * 13) % 5) * 0.1, tint: Math.floor(gx + gy) % 3 });
+          }
+        }
+      }
+
+      function renderScene(nowMs) {
+        const timeSec = nowMs * 0.001;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        if (cam.tx !== null && cam.ty !== null) {
+          cam.x += (cam.tx - cam.x) * 0.12;
+          cam.y += (cam.ty - cam.y) * 0.12;
+          if (Math.hypot(cam.tx - cam.x, cam.ty - cam.y) < 0.7) {
+            cam.tx = null; cam.ty = null;
+          }
+        }
+
+        const dispBase = getDisplayedBaseLevel();
+        const cScreen = gridToScreen(13.5, 13.5, 0);
+        const z = cam.zoom;
+
+        // 1. Fond continu de vallée verdoyante baignée de soleil (fini le damier rigide : dégradé organique style Capture 1)
+        const meadowGrad = ctx.createRadialGradient(cScreen.sx, cScreen.sy, 40 * z, cScreen.sx, cScreen.sy, 760 * z);
+        meadowGrad.addColorStop(0, '#88ad44');
+        meadowGrad.addColorStop(0.38, '#698e33');
+        meadowGrad.addColorStop(0.75, '#466922');
+        meadowGrad.addColorStop(1, '#263d14');
+        ctx.fillStyle = meadowGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Légères collines et nuances d'herbe douce
+        [
+          { gx: 8, gy: 12, r: 140, col: 'rgba(158, 194, 76, 0.16)' },
+          { gx: 16, gy: 14, r: 160, col: 'rgba(148, 186, 68, 0.14)' },
+          { gx: 13.5, gy: 13.5, r: 190, col: 'rgba(182, 214, 92, 0.18)' }
+        ].forEach(patch => {
+          const pp = gridToScreen(patch.gx, patch.gy, 0);
+          const pg = ctx.createRadialGradient(pp.sx, pp.sy, 5, pp.sx, pp.sy, patch.r * z);
+          pg.addColorStop(0, patch.col);
+          pg.addColorStop(1, 'rgba(100,140,40,0)');
+          ctx.fillStyle = pg;
+          ctx.beginPath();
+          ctx.ellipse(pp.sx, pp.sy, patch.r * 1.5 * z, patch.r * 0.75 * z, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. Baie maritime d'azur & plage de sable doré au Sud-Ouest (exactement comme la Capture 2 en bas à gauche)
+        const bayP = gridToScreen(5.2, 21.5, 0);
+        ctx.fillStyle = '#dfCA96';
+        ctx.beginPath();
+        ctx.ellipse(bayP.sx + 22 * z, bayP.sy - 10 * z, 215 * z, 98 * z, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        const seaGrad = ctx.createLinearGradient(bayP.sx - 150 * z, bayP.sy - 60 * z, bayP.sx + 140 * z, bayP.sy + 80 * z);
+        seaGrad.addColorStop(0, '#0e5a7a');
+        seaGrad.addColorStop(0.6, '#1a7fa3');
+        seaGrad.addColorStop(1, '#38bdf8');
+        ctx.fillStyle = seaGrad;
+        ctx.beginPath();
+        ctx.ellipse(bayP.sx, bayP.sy, 195 * z, 88 * z, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Petit lagon émeraude à droite (comme le bord droit de la Capture 1)
+        const eastPond = gridToScreen(21.5, 10.5, 0);
+        ctx.fillStyle = '#3ca385';
+        ctx.beginPath();
+        ctx.ellipse(eastPond.sx, eastPond.sy, 72 * z, 34 * z, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Torrent sinueux reliant la Cascade du Nord à la Baie du Sud-Ouest (Capture 2)
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(214, 195, 152, 0.7)';
+        ctx.lineWidth = 22 * z;
+        ctx.beginPath();
+        for (let gy = 5.5; gy <= 20.5; gy += 0.7) {
+          const gx = 9.5 + Math.sin(gy * 0.38) * 0.85;
+          const sp = gridToScreen(gx, gy, 0);
+          if (gy === 5.5) ctx.moveTo(sp.sx, sp.sy);
+          else ctx.lineTo(sp.sx, sp.sy);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#2482a8';
+        ctx.lineWidth = 15 * z;
+        ctx.stroke();
+
+        // Écume animée sur le torrent
+        ctx.strokeStyle = 'rgba(224, 247, 255, 0.55)';
+        ctx.lineWidth = 3 * z;
+        ctx.setLineDash([8 * z, 10 * z]);
+        ctx.lineDashOffset = -timeSec * 28 * z;
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Chaîne de Montagnes Rocheuses Alpines au Nord & Cascade Écumante (Capture 2)
+        const peaks = [
+          { gx: 5.5, gy: 2.5, w: 95, h: 85, s: 1 },
+          { gx: 8.5, gy: 3.2, w: 115, h: 105, s: 2 },
+          { gx: 11.8, gy: 2.8, w: 130, h: 120, s: 3 },
+          { gx: 15.2, gy: 3.5, w: 125, h: 110, s: 4 },
+          { gx: 18.8, gy: 4.8, w: 115, h: 96, s: 5 },
+          { gx: 21.6, gy: 6.8, w: 95, h: 78, s: 6 }
+        ];
+        peaks.forEach(pk => drawMountainPeak(pk.gx, pk.gy, pk.w, pk.h, pk.s));
+
+        // Cascade jaillissant des rochers en (9.5, 5.2)
+        const wfTop = gridToScreen(9.4, 4.5, 48);
+        const wfBot = gridToScreen(9.6, 5.7, 0);
+        const wfGrad = ctx.createLinearGradient(wfTop.sx, wfTop.sy, wfBot.sx, wfBot.sy);
+        wfGrad.addColorStop(0, '#e0f7ff');
+        wfGrad.addColorStop(0.5, '#7dd3fc');
+        wfGrad.addColorStop(1, '#ffffff');
+        ctx.strokeStyle = wfGrad;
+        ctx.lineWidth = 14 * z;
+        ctx.beginPath();
+        ctx.moveTo(wfTop.sx, wfTop.sy);
+        ctx.lineTo(wfBot.sx, wfBot.sy);
+        ctx.stroke();
+
+        // Brume d'écume au pied de la cascade
+        const mistR = (13 + Math.sin(timeSec * 6) * 2) * z;
+        ctx.fillStyle = 'rgba(240, 252, 255, 0.65)';
+        ctx.beginPath();
+        ctx.ellipse(wfBot.sx, wfBot.sy, mistR * 1.4, mistR * 0.65, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 5. Sentiers organiques reliant les quartiers construits à la Citadelle
+        if (dispBase >= 3) {
+          ctx.save();
+          ctx.strokeStyle = dispBase >= 25 ? 'rgba(218, 206, 184, 0.62)' : 'rgba(168, 138, 94, 0.52)';
+          ctx.lineWidth = (dispBase >= 25 ? 9 : 6) * z;
+          ctx.lineCap = 'round';
+          DISTRICTS.forEach(d => {
+            if (getDisplayedDistrictLevel(d.id) > 0) {
+              const p1 = gridToScreen(13.5, 14.3, 0);
+              const p2 = gridToScreen(d.gx, d.gy, 0);
+              ctx.beginPath();
+              ctx.moveTo(p1.sx, p1.sy);
+              ctx.quadraticCurveTo((p1.sx + p2.sx) / 2, p2.sy, p2.sx, p2.sy);
+              ctx.stroke();
+            }
+          });
+          ctx.restore();
+        }
+
+        // 6. File de rendu triée en profondeur (Arbres, Quartiers, Citadelle Centrale, Camps Adverses)
+        const clearRadius = 4.3 + (dispBase / 100) * 6.4;
+        const renderItems = [];
+
+        VALLEY_TREES.forEach(tr => {
+          if (tr.dist > clearRadius) {
+            renderItems.push({ depth: tr.gx + tr.gy, fn: () => drawLushTree(tr.gx, tr.gy, 0, tr.scale, timeSec, tr.tint) });
+          }
+        });
+
+        renderItems.push({ depth: 13.5 + 13.5, fn: () => drawMonumentalCitadel(dispBase, timeSec) });
+
+        DISTRICTS.forEach(d => {
+          const lvl = getDisplayedDistrictLevel(d.id);
+          if (lvl > 0) {
+            renderItems.push({
+              depth: d.gx + d.gy + (d.id === 'walls' ? 3.5 : 0),
+              fn: () => drawDistrictMonument(d, lvl, timeSec)
+            });
+          }
+        });
+
+        state.activeEnemies.forEach(en => {
+          const slot = FRONTIER_SLOTS[en.slotIdx % FRONTIER_SLOTS.length];
+          renderItems.push({ depth: slot.gx + slot.gy, fn: () => drawFrontierEnemy(en, timeSec) });
+        });
+
+        renderItems.sort((a, b) => a.depth - b.depth);
+        renderItems.forEach(it => it.fn());
+
+        // 7. Projectiles lumineux d'assaut
+        for (let i = projectiles.length - 1; i >= 0; i--) {
+          const pr = projectiles[i];
+          pr.p += 0.032;
+          if (pr.p >= 1) { projectiles.splice(i, 1); continue; }
+          if (pr.p < 0) continue;
+          const gx = pr.fx + (pr.tx - pr.fx) * pr.p;
+          const gy = pr.fy + (pr.ty - pr.fy) * pr.p;
+          const arc = Math.sin(pr.p * Math.PI) * 42;
+          const sp = gridToScreen(gx, gy, arc);
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(sp.sx, sp.sy, 3 * z, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 8. Textes flottants
+        for (let i = floatLabels.length - 1; i >= 0; i--) {
+          const fl = floatLabels[i];
+          fl.life -= 0.014;
+          if (fl.life <= 0) { floatLabels.splice(i, 1); continue; }
+          const sp = gridToScreen(fl.gx, fl.gy, 38 + (1.3 - fl.life) * 28);
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, fl.life);
+          ctx.font = '900 13px "Segoe UI", sans-serif';
+          ctx.fillStyle = fl.col;
+          ctx.shadowColor = 'rgba(0,0,0,0.85)';
+          ctx.shadowBlur = 5;
+          ctx.textAlign = 'center';
+          ctx.fillText(fl.txt, sp.sx, sp.sy);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderScene);
+      }
+
+      // =========================================================================
+      // 6. RENDU DU HUD & TIROIR LATÉRAL
+      // =========================================================================
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderUi() {
+        const dispBase = getDisplayedBaseLevel();
+        const age = getAgeForBase(dispBase);
+
+        document.getElementById('hudEmpireName').textContent = state.empireName || 'Empire Souverain';
+        document.getElementById('hudPop').textContent = getEmpirePop().toLocaleString('fr-FR');
+        document.getElementById('hudPower').textContent = getEmpirePower().toLocaleString('fr-FR');
+        document.getElementById('hudBaseNum').textContent = dispBase;
+        document.getElementById('hudAgeShort').textContent = age.short;
+        document.getElementById('hudCoins').textContent = state.coins.toLocaleString('fr-FR');
+        document.getElementById('hudSeals').textContent = state.seals.toLocaleString('fr-FR');
+        document.getElementById('hudThreats').textContent = state.activeEnemies.length;
+        document.getElementById('tabWarCount').textContent = state.activeEnemies.length;
+
+        const warBadge = document.getElementById('medallionWarBadge');
+        if (state.activeEnemies.length > 0) {
+          warBadge.style.display = 'inline-flex';
+          warBadge.textContent = state.activeEnemies.length;
+        } else {
+          warBadge.style.display = 'none';
+        }
+
+        // Barrettes dorées de progression dans l'Ère (comme la jauge 21 [||||||] de la Capture 1)
+        const totalInAge = Math.max(1, age.maxBase - age.minBase + 1);
+        const curInAge = dispBase - age.minBase + 1;
+        const segCount = 10;
+        const litSegs = Math.round((curInAge / totalInAge) * segCount);
+        let segHtml = '';
+        for (let i = 0; i < segCount; i++) {
+          segHtml += `<span class="foe-seg ${i < litSegs ? 'is-on' : ''}"></span>`;
+        }
+        document.getElementById('hudSegBar').innerHTML = segHtml;
+
+        // Barre de flèches d'aperçu temporaire
+        const pBar = document.getElementById('previewBar');
+        const pLbl = document.getElementById('previewLabel');
+        const exitBtn = document.getElementById('btnExitPreview');
+        if (previewBaseLevel !== null) {
+          pBar.classList.add('is-previewing');
+          pLbl.innerHTML = `<em>APERÇU : Base ${dispBase} / 100</em> (${esc(age.horizon)})`;
+          exitBtn.style.display = 'inline-flex';
+        } else {
+          pBar.classList.remove('is-previewing');
+          pLbl.textContent = `Base réelle ${state.baseLevel} / 100 · Flèches = Aperçu évolution`;
+          exitBtn.style.display = 'none';
+        }
+
+        const pane = document.getElementById('sidebarContent');
+        if (!pane) return;
+
+        if (activeTab === 'build') {
+          const bCost = getBaseUpgradeCost(state.baseLevel);
+          const okGold = state.coins >= bCost.gold;
+          const okSeals = state.seals >= bCost.seals;
+          const canUpBase = state.baseLevel < 100 && okGold && okSeals;
+
+          const distCards = DISTRICTS.map(d => {
+            const lvl = Number(state.districts[d.id]) || 0;
+            if (state.baseLevel < d.unlockBase) {
+              return `
+                            <div class="b-card" style="opacity:0.55;">
+                                <div class="b-head">
+                                    <span class="b-title">${d.icon} ${esc(d.name)}</span>
+                                    <span class="b-lvl">Base ${d.unlockBase} req.</span>
+                                </div>
+                                <div class="b-desc">${esc(d.desc)}</div>
+                            </div>
+                        `;
+            }
+            const isMax = lvl >= d.maxLevel;
+            const maxAllowed = getDistrictMaxAllowed(d);
+            const capReached = !isMax && lvl >= maxAllowed;
+            const cost = getDistrictUpgradeCost(d, lvl);
+            const gOk = state.coins >= cost.gold;
+            const sOk = state.seals >= cost.seals;
+            const canUp = !isMax && !capReached && gOk && sOk;
+
+            return `
+                        <div class="b-card" data-pan-gx="${d.gx}" data-pan-gy="${d.gy}">
+                            <div class="b-head">
+                                <span class="b-title">${d.icon} ${esc(d.name)}</span>
+                                <span class="b-lvl">Niv. ${lvl} / ${d.maxLevel}</span>
+                            </div>
+                            <div class="b-desc">${esc(d.desc)}</div>
+                            ${isMax ? `<span class="cost-chip ok" style="align-self:flex-start;">✓ Monument achevé</span>` : `
+                                <div class="b-foot">
+                                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                        <span class="cost-chip ${gOk ? 'ok' : 'miss'}">🪙 ${cost.gold.toLocaleString('fr-FR')}</span>
+                                        ${cost.seals > 0 ? `<span class="cost-chip ${sOk ? 'ok' : 'miss'}">⚜️ ${cost.seals}</span>` : ''}
+                                    </div>
+                                    <button type="button" class="act-btn" data-up-dist="${d.id}" ${canUp ? '' : 'disabled'}>
+                                        ${capReached ? `Base ${state.baseLevel + 1} req.` : (lvl === 0 ? 'Construire' : 'Améliorer')}
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    `;
+          }).join('');
+
+          pane.innerHTML = `
+                    <div class="law-box">
+                        <strong>Règle d’Évolution (5 Ans) :</strong> 1 min de Deep Work = <strong>+1 Pièce 🪙</strong> • Chaque point à améliorer noté dans vos <strong>Gratitudes</strong> fait apparaître un <strong>Adversaire</strong> qui donne <strong>+1 Sceau ⚜️</strong> pour débloquer vos améliorations.
+                    </div>
+
+                    <div class="b-card is-hero">
+                        <div class="b-head">
+                            <span class="b-title">🏰 Citadelle Centrale</span>
+                            <span class="b-lvl">Base ${state.baseLevel} / 100</span>
+                        </div>
+                        <div class="b-desc">${esc(getAgeForBase(state.baseLevel).desc)}</div>
+                        ${state.baseLevel >= 100 ? `<span class="cost-chip ok">👑 Apogée 5 Ans atteinte</span>` : `
+                            <div class="b-foot">
+                                <div style="display:flex; gap:5px;">
+                                    <span class="cost-chip ${okGold ? 'ok' : 'miss'}">🪙 ${bCost.gold.toLocaleString('fr-FR')}</span>
+                                    <span class="cost-chip ${okSeals ? 'ok' : 'miss'}">⚜️ ${bCost.seals} Sceau${bCost.seals > 1 ? 'x' : ''}</span>
+                                </div>
+                                <button type="button" class="act-btn" id="btnUpgradeBase" ${canUpBase ? '' : 'disabled'}>Base ${state.baseLevel + 1}</button>
+                            </div>
+                            ${!okSeals ? `<div style="font-size:0.65rem; color:#fcd34d; margin-top:3px;">${state.activeEnemies.length > 0 ? '⚔️ Vainquez un Adversaire dans l’onglet « Adversaires » pour obtenir un Sceau ⚜️.' : '✍️ Ajoutez un axe d’amélioration dans vos Gratitudes (Dév. Pro) pour faire apparaître un Adversaire.'}</div>` : ''}
+                        `}
+                    </div>
+
+                    ${distCards}
+                `;
+        } else if (activeTab === 'war') {
+          if (state.activeEnemies.length === 0) {
+            pane.innerHTML = `
+                        <div class="law-box">
+                            <strong>Aucun Adversaire aux frontières :</strong> écrivez un point à améliorer dans vos <strong>Gratitudes (Développement Pro)</strong>. Il sera capté silencieusement ici sous forme de camp adverse à conquérir pour gagner un <strong>Sceau ⚜️</strong>.
+                        </div>
+                    `;
+          } else {
+            pane.innerHTML = state.activeEnemies.map(en => {
+              const cost = Math.max(5, Number(en.assaultCost) || 10);
+              const canPay = state.coins >= cost;
+              const slot = FRONTIER_SLOTS[en.slotIdx % FRONTIER_SLOTS.length];
+              return `
+                            <div class="b-card" style="border-color:rgba(248,113,113,0.4);" data-pan-gx="${slot.gx}" data-pan-gy="${slot.gy}">
+                                <div class="b-head">
+                                    <span class="b-title" style="color:#fecaca;">⚔️ ${esc(en.factionTitle)}</span>
+                                    <span class="b-lvl">+1 Sceau ⚜️</span>
+                                </div>
+                                <div class="b-desc" style="color:#fff1f2; font-weight:700;">« ${esc(en.flawText)} »</div>
+                                <div class="b-foot">
+                                    <span class="cost-chip ${canPay ? 'ok' : 'miss'}">Coût d’assaut : 🪙 ${cost}</span>
+                                    <button type="button" class="act-btn is-war" data-attack-id="${esc(en.id)}" ${canPay ? '' : 'disabled'}>Lancer l’Assaut</button>
+                                </div>
+                            </div>
+                        `;
+            }).join('');
+          }
+        } else {
+          pane.innerHTML = state.conqueredAnnals.length === 0
+            ? `<div class="law-box">Vos failles vaincues et transformées en Sceaux d’évolution s’archiveront ici tout au long de vos 5 années.</div>`
+            : state.conqueredAnnals.map((a, idx) => `
+                        <div class="b-card">
+                            <div class="b-head">
+                                <span class="b-title" style="color:var(--gold-bright);">🏆 Victoire #${state.conqueredAnnals.length - idx}</span>
+                                <span class="b-lvl">+${a.sealsWon || 1} ⚜️ • ${esc(a.conqueredAt)}</span>
+                            </div>
+                            <div class="b-desc" style="color:#f5efe2;">« ${esc(a.flawText)} »</div>
+                        </div>
+                    `).join('');
+        }
+      }
+
+      function renderTimelineModal() {
+        const grid = document.getElementById('timelineGrid');
+        if (!grid) return;
+        grid.innerHTML = AGES.map(a => {
+          const reached = state.baseLevel >= a.minBase;
+          return `
+                    <div class="b-card ${reached ? 'is-hero' : ''}" style="cursor:pointer;" data-preview-base="${a.maxBase}">
+                        <div class="b-head">
+                            <span class="b-title">${esc(a.name)}</span>
+                            <span class="b-lvl">Base ${a.minBase}–${a.maxBase}</span>
+                        </div>
+                        <div style="font-size:0.67rem; font-weight:800; color:#86efac;">Horizon : ${esc(a.horizon)}</div>
+                        <div class="b-desc">${esc(a.desc)}</div>
+                        <div style="font-size:0.65rem; color:var(--gold-bright); font-weight:700; margin-top:2px;">👁️ Cliquer pour prévisualiser cette Ère</div>
+                    </div>
+                `;
+        }).join('');
+      }
+
+      // =========================================================================
+      // 7. ÉVÉNEMENTS & NAVIGATION
+      // =========================================================================
+      function setTab(tab) {
+        activeTab = tab;
+        document.body.classList.add('drawer-open');
+        document.querySelectorAll('.d-tab').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-tab') === tab));
+        document.getElementById('btnOpenBuild').classList.toggle('is-active', tab === 'build');
+        document.getElementById('btnOpenWar').classList.toggle('is-active', tab === 'war');
+        renderUi();
+      }
+
+      function bindEvents() {
+        window.addEventListener('resize', resizeCanvas);
+
+        canvas.addEventListener('mousedown', (e) => {
+          cam.dragging = true;
+          cam.sx = e.clientX;
+          cam.sy = e.clientY;
+          cam.cx = cam.x;
+          cam.cy = cam.y;
+          cam.moved = 0;
+          cam.tx = null;
+          cam.ty = null;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!cam.dragging) return;
+          const dx = e.clientX - cam.sx;
+          const dy = e.clientY - cam.sy;
+          cam.moved = Math.hypot(dx, dy);
+          cam.x = cam.cx + dx / cam.zoom;
+          cam.y = cam.cy + dy / cam.zoom;
+        });
+
+        window.addEventListener('mouseup', (e) => {
+          if (cam.dragging && cam.moved < 6 && e.target === canvas) {
+            const rect = canvas.getBoundingClientRect();
+            const lx = (e.clientX - rect.left - canvas.clientWidth / 2) / cam.zoom - cam.x;
+            const ly = (e.clientY - rect.top - canvas.clientHeight / 2) / cam.zoom - cam.y;
+            const gx = (ly / (TILE_H / 2) + lx / (TILE_W / 2)) / 2;
+            const gy = (ly / (TILE_H / 2) - lx / (TILE_W / 2)) / 2;
+
+            let hitEn = null;
+            state.activeEnemies.forEach(en => {
+              const s = FRONTIER_SLOTS[en.slotIdx % FRONTIER_SLOTS.length];
+              if (Math.hypot(gx - s.gx, gy - s.gy) < 1.5) hitEn = en;
+            });
+            if (hitEn) {
+              setTab('war');
+            } else {
+              let hitDist = null;
+              DISTRICTS.forEach(d => {
+                if (getDisplayedDistrictLevel(d.id) > 0 && Math.hypot(gx - d.gx, gy - d.gy) < 1.6) hitDist = d;
+              });
+              if (hitDist) {
+                selectedTarget = hitDist.id;
+                upgradeFlashUntil = performance.now() + 900;
+              } else if (Math.hypot(gx - 13.5, gy - 13.5) < 2.3) {
+                selectedTarget = 'base';
+                upgradeFlashUntil = performance.now() + 900;
+              }
+            }
+          }
+          cam.dragging = false;
+        });
+
+        canvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          cam.zoom = Math.min(2.1, Math.max(0.58, cam.zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
+        }, { passive: false });
+
+        // Boutons flèches pour passer les niveaux temporairement
+        document.getElementById('btnPrev1').addEventListener('click', () => stepTemporaryPreview(-1));
+        document.getElementById('btnNext1').addEventListener('click', () => stepTemporaryPreview(1));
+        document.getElementById('btnPrev10').addEventListener('click', () => stepTemporaryPreview(-10));
+        document.getElementById('btnNext10').addEventListener('click', () => stepTemporaryPreview(10));
+        document.getElementById('btnExitPreview').addEventListener('click', exitTemporaryPreview);
+
+        document.getElementById('btnZoomIn').addEventListener('click', () => { cam.zoom = Math.min(2.1, cam.zoom * 1.15); });
+        document.getElementById('btnZoomOut').addEventListener('click', () => { cam.zoom = Math.max(0.58, cam.zoom / 1.15); });
+        document.getElementById('btnCenter').addEventListener('click', () => panToGrid(13.5, 13.5));
+
+        document.getElementById('btnOpenBuild').addEventListener('click', () => {
+          if (document.body.classList.contains('drawer-open') && activeTab === 'build') {
+            document.body.classList.remove('drawer-open');
+          } else {
+            setTab('build');
+          }
+        });
+        document.getElementById('btnOpenWar').addEventListener('click', () => setTab('war'));
+        document.getElementById('pillWarJump').addEventListener('click', () => setTab('war'));
+        document.getElementById('btnCloseDrawer').addEventListener('click', () => document.body.classList.remove('drawer-open'));
+
+        document.querySelectorAll('.d-tab').forEach(b => {
+          b.addEventListener('click', () => setTab(b.getAttribute('data-tab')));
+        });
+
+        document.getElementById('pillRename').addEventListener('click', () => {
+          const n = prompt('Nom de votre Cité / Empire :', state.empireName || 'Empire Souverain');
+          if (n && n.trim()) {
+            state.empireName = n.trim().slice(0, 30);
+            saveState();
+            renderUi();
+          }
+        });
+
+        document.getElementById('sidebarContent').addEventListener('click', (e) => {
+          if (e.target.closest('#btnUpgradeBase')) {
+            upgradeBase();
+            return;
+          }
+          const upD = e.target.closest('[data-up-dist]');
+          if (upD) {
+            upgradeDistrict(upD.getAttribute('data-up-dist'));
+            return;
+          }
+          const atk = e.target.closest('[data-attack-id]');
+          if (atk) {
+            launchAssaultOnEnemy(atk.getAttribute('data-attack-id'));
+            return;
+          }
+          const pan = e.target.closest('[data-pan-gx]');
+          if (pan) {
+            panToGrid(Number(pan.getAttribute('data-pan-gx')), Number(pan.getAttribute('data-pan-gy')));
+          }
+        });
+
+        document.getElementById('btnTimeline').addEventListener('click', () => {
+          renderTimelineModal();
+          document.getElementById('timelineModal').classList.add('is-open');
+        });
+        document.getElementById('btnCloseModal').addEventListener('click', () => {
+          document.getElementById('timelineModal').classList.remove('is-open');
+        });
+        document.getElementById('timelineModal').addEventListener('click', (e) => {
+          const prevCard = e.target.closest('[data-preview-base]');
+          if (prevCard) {
+            setTemporaryPreviewExact(Number(prevCard.getAttribute('data-preview-base')));
+            document.getElementById('timelineModal').classList.remove('is-open');
+            document.body.classList.remove('drawer-open');
+            panToGrid(13.5, 13.5);
+            return;
+          }
+          if (e.target.id === 'timelineModal') {
+            document.getElementById('timelineModal').classList.remove('is-open');
+          }
+        });
+
+        window.addEventListener('storage', silentSyncFromHostStorage);
+        setInterval(silentSyncFromHostStorage, 2000);
+      }
+
+      resizeCanvas();
+      centerImmediate();
+      silentSyncFromHostStorage();
+      renderUi();
+      bindEvents();
+      requestAnimationFrame(renderScene);
+    })();
+  </script>
+</body>
+
+</html>

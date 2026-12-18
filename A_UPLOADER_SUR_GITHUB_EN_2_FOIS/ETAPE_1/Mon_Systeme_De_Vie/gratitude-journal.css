@@ -1,0 +1,714 @@
+/* ==========================================================================
+   MY REALITY · JOURNAL DE GRATITUDE & ÉCRITURE INTROSPECTIVE QUOTIDIENNE
+   - Placé directement à la suite de Monthly Progress dans Habitudes & Rituels
+   - Même ADN visuel & structurel que My Habits / Monthly Progress (#191919 / #202020 /
+     #2383e2 / #4ea86d / #d8be8a), lisible, dense, structuré et ultra-motivant
+   ========================================================================== */
+
+.gj-section-wrap {
+    flex: 0 0 auto;
+    margin-top: 22px;
+    padding: 20px 20px 26px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #272a31;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.32);
+    color: #e6e6e6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gj-section-wrap *,
+.gj-section-wrap *::before,
+.gj-section-wrap *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- 1. HEADER (IDENTIQUE EN STRUCTURE À MONTHLY PROGRESS) ---------- */
+.gj-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gj-titles-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.gj-collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: #ebebeb;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 5px;
+    transition: background-color 0.14s ease;
+}
+
+.gj-collapse-btn:hover {
+    background: #242424;
+}
+
+.gj-tri {
+    font-size: 0.66rem;
+    color: #d8d8d8;
+    display: inline-block;
+    transition: transform 0.18s ease;
+}
+
+.gj-collapse-btn.is-collapsed .gj-tri {
+    transform: rotate(-90deg);
+}
+
+.gj-underline {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Sélecteur de date ‹ Aujourd'hui · 11 déc. 2026 › */
+.gj-date-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #212121;
+    border: 1px solid #303030;
+    border-radius: 6px;
+    padding: 2px 5px;
+}
+
+.gj-date-arrow {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: #9e9e9e;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gj-date-arrow:hover {
+    background: #2c2c2c;
+    color: #ffffff;
+}
+
+.gj-date-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #f0f0f0;
+    padding: 0 6px;
+    white-space: nowrap;
+}
+
+.gj-today-jump {
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(35, 131, 226, 0.45);
+    background: rgba(35, 131, 226, 0.14);
+    color: #7cc0f5;
+    font-size: 0.67rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gj-today-jump:hover {
+    background: rgba(35, 131, 226, 0.25);
+    color: #ffffff;
+}
+
+/* Badges KPI à droite (style Monthly Progress) */
+.gj-stats-pills {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.gj-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #222222;
+    border: 1px solid #303030;
+    font-size: 0.72rem;
+    color: #b8b8b8;
+    font-variant-numeric: tabular-nums;
+}
+
+.gj-stat-pill strong {
+    color: #f2f2f2;
+    font-weight: 600;
+}
+
+.gj-stat-pill.is-green {
+    background: rgba(78, 168, 109, 0.14);
+    border-color: rgba(78, 168, 109, 0.4);
+    color: #8ce0a8;
+}
+
+.gj-stat-pill.is-green strong {
+    color: #b4f5c8;
+}
+
+.gj-stat-pill.is-gold {
+    background: rgba(216, 190, 138, 0.12);
+    border-color: rgba(216, 190, 138, 0.36);
+    color: #e8cfa0;
+}
+
+/* ---------- 2. BARRE D'ONGLETS SOUS-VUES (STYLE CHART / CALENDAR / TABLE) ---------- */
+.gj-subtabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 0;
+    flex-wrap: wrap;
+}
+
+.gj-subtabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.gj-subtabs::-webkit-scrollbar {
+    display: none;
+}
+
+.gj-subtab {
+    position: relative;
+    height: 32px;
+    padding: 0 11px;
+    border: none;
+    background: transparent;
+    color: #8f8f8f;
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.gj-subtab:hover {
+    color: #e2e2e2;
+}
+
+.gj-subtab.is-active {
+    color: #ffffff;
+    font-weight: 600;
+    border-bottom-color: #ffffff;
+}
+
+.gj-subtab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3d3d3d;
+}
+
+.gj-subtab-dot.is-done {
+    background: #4ea86d;
+    box-shadow: 0 0 6px rgba(78, 168, 109, 0.65);
+}
+
+/* Score d'énergie / clarté du jour à droite des onglets */
+.gj-clarity-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 4px;
+    font-size: 0.71rem;
+    color: #9a9a9a;
+}
+
+.gj-clarity-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.gj-cl-btn {
+    width: 19px;
+    height: 19px;
+    border-radius: 4px;
+    border: 1px solid #303030;
+    background: #202020;
+    color: #8a8a8a;
+    font-size: 0.64rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.12s ease;
+}
+
+.gj-cl-btn:hover {
+    border-color: #529cca;
+    color: #ffffff;
+}
+
+.gj-cl-btn.is-on {
+    background: #2383e2;
+    border-color: #2383e2;
+    color: #ffffff;
+}
+
+/* ---------- 3. RUBAN D'ANCRAGE 31 JOURS & BÉNÉFICES DE L'HABITUDE ---------- */
+.gj-habit-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #202020;
+    border: 1px solid #2b2b2b;
+    flex-wrap: wrap;
+}
+
+.gj-days-track {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.gj-day-cell {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 1px solid #303030;
+    background: #181818;
+    color: #7d7d7d;
+    font-size: 0.61rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.12s ease;
+}
+
+.gj-day-cell:hover {
+    border-color: #6c6c6c;
+    color: #ffffff;
+}
+
+.gj-day-cell.has-entry {
+    background: rgba(78, 168, 109, 0.22);
+    border-color: rgba(78, 168, 109, 0.58);
+    color: #b7f5ca;
+}
+
+.gj-day-cell.is-full-entry {
+    background: #2383e2;
+    border-color: #2383e2;
+    color: #ffffff;
+}
+
+.gj-day-cell.is-selected {
+    box-shadow: 0 0 0 1.5px #ffffff;
+    color: #ffffff;
+}
+
+.gj-benefit-msg {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.73rem;
+    color: #cfcfcf;
+}
+
+.gj-benefit-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(216, 190, 138, 0.14);
+    border: 1px solid rgba(216, 190, 138, 0.38);
+    color: #edd4a1;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ---------- 4. GRILLE 2×2 DES 4 VOLETS D'ÉCRITURE QUOTIDIENNE ---------- */
+.gj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    align-items: stretch;
+}
+
+.gj-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.gj-card {
+    background: #202020;
+    border: 1px solid #2d2d2d;
+    border-radius: 9px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    transition: border-color 0.15s ease;
+}
+
+.gj-card:hover {
+    border-color: #3a3a3a;
+}
+
+.gj-card.is-decision-card {
+    border-color: rgba(216, 190, 138, 0.34);
+    background: linear-gradient(165deg, rgba(216, 190, 138, 0.045) 0%, #202020 52%);
+}
+
+.gj-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.gj-card-kicker {
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #529cca;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.gj-card.is-decision-card .gj-card-kicker {
+    color: #e5c687;
+}
+
+.gj-card-title {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f0f0f0;
+}
+
+.gj-card-sub {
+    margin: 2px 0 0;
+    font-size: 0.71rem;
+    color: #8d8d8d;
+}
+
+.gj-done-tag {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.63rem;
+    font-weight: 600;
+    background: #191919;
+    border: 1px solid #323232;
+    color: #888888;
+    white-space: nowrap;
+}
+
+.gj-done-tag.is-filled {
+    background: rgba(78, 168, 109, 0.15);
+    border-color: rgba(78, 168, 109, 0.42);
+    color: #8ce0a8;
+}
+
+/* Champs de gratitude numérotés 1 · 2 · 3 */
+.gj-grat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gj-grat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gj-grat-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: rgba(35, 131, 226, 0.15);
+    border: 1px solid rgba(35, 131, 226, 0.38);
+    color: #7cc0f5;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gj-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.gj-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #b8b8b8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.gj-input,
+.gj-select,
+.gj-textarea {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #303030;
+    background: #181818;
+    color: #ededed;
+    font-family: inherit;
+    font-size: 0.77rem;
+    outline: none;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.gj-input,
+.gj-select {
+    height: 31px;
+    padding: 0 10px;
+}
+
+.gj-textarea {
+    padding: 8px 10px;
+    line-height: 1.48;
+    resize: vertical;
+    min-height: 58px;
+}
+
+.gj-grid.is-single .gj-textarea {
+    min-height: 92px;
+}
+
+.gj-input:focus,
+.gj-select:focus,
+.gj-textarea:focus {
+    border-color: #2383e2;
+    background: #151515;
+}
+
+.gj-input::placeholder,
+.gj-textarea::placeholder {
+    color: #666666;
+}
+
+.gj-two-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.gj-three-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* Pills d'état émotionnel rapide */
+.gj-mood-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.gj-mood-pill {
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid #313131;
+    background: #181818;
+    color: #9e9e9e;
+    font-size: 0.65rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.gj-mood-pill:hover {
+    color: #ffffff;
+    border-color: #555555;
+}
+
+.gj-mood-pill.is-active {
+    background: rgba(35, 131, 226, 0.18);
+    border-color: #2383e2;
+    color: #9cd2ff;
+    font-weight: 600;
+}
+
+/* Bloc spécial : La décision difficile que j'évite */
+.gj-hard-decision-box {
+    padding: 10px 11px;
+    border-radius: 8px;
+    background: linear-gradient(155deg, rgba(216, 190, 138, 0.1) 0%, #171717 70%);
+    border: 1px solid rgba(216, 190, 138, 0.42);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.gj-hard-decision-box .gj-label {
+    color: #f0d7a2;
+}
+
+.gj-hard-decision-box .gj-textarea:focus,
+.gj-hard-decision-box .gj-input:focus {
+    border-color: #d8be8a;
+}
+
+.gj-decision-act-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.gj-decision-act-row .gj-input {
+    flex: 1 1 200px;
+}
+
+.gj-todo-push-btn {
+    height: 31px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(216, 190, 138, 0.52);
+    background: rgba(216, 190, 138, 0.16);
+    color: #f7e6c2;
+    font-size: 0.71rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+}
+
+.gj-todo-push-btn:hover {
+    background: rgba(216, 190, 138, 0.28);
+    border-color: #edd4a1;
+    color: #ffffff;
+}
+
+.gj-todo-push-btn.is-sent {
+    border-color: rgba(78, 168, 109, 0.55);
+    background: rgba(78, 168, 109, 0.18);
+    color: #a6f4c0;
+}
+
+/* ---------- 5. VUE ARCHIVES CHRONOLOGIQUES ---------- */
+.gj-archives-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.gj-arch-card {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #202020;
+    border: 1px solid #2e2e2e;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.gj-arch-card:hover {
+    border-color: #529cca;
+    background: #242424;
+}
+
+.gj-arch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gj-arch-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.gj-arch-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gj-arch-snippets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    font-size: 0.74rem;
+    color: #bdbdbd;
+}
+
+.gj-arch-snip strong {
+    color: #8f8f8f;
+    font-weight: 600;
+}
+
+.gj-empty-arch {
+    padding: 26px 16px;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px dashed #343434;
+    color: #8a8a8a;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 1100px) {
+    .gj-grid,
+    .gj-three-cols,
+    .gj-arch-snippets {
+        grid-template-columns: 1fr;
+    }
+}

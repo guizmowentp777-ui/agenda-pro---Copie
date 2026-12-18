@@ -1,0 +1,2039 @@
+/* ==========================================================================
+   LP STUDIO HUB — Catalogue Stratégique Pleine Page, Constructeur de Cartes
+   Sur-Mesure, Mode Pose Fantôme sur la Map & Cartes Enrichies SaaS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. OVERLAY PLEINE PAGE — CATALOGUE STRATÉGIQUE & STUDIO DE CRÉATION
+   -------------------------------------------------------------------------- */
+#lpStudioHubOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99200;
+    display: none;
+    flex-direction: column;
+    background: #070b14;
+    color: #f1f5f9;
+    font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#lpStudioHubOverlay.is-open {
+    display: flex;
+    animation: lpHubFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lpHubFadeIn {
+    from { opacity: 0; transform: scale(0.992); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Barre supérieure du Hub */
+.lph-topbar {
+    height: 62px;
+    min-height: 62px;
+    padding: 0 22px;
+    background: #0b1120;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.lph-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.lph-brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.lph-brand-text h2 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+}
+
+.lph-brand-text span {
+    display: block;
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+/* Navigation des 4 modes du Hub */
+.lph-modes {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: #070b14;
+    border: 1px solid #1e293b;
+    border-radius: 9px;
+}
+
+.lph-mode-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lph-mode-btn:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.lph-mode-btn.is-active {
+    background: #1e293b;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.lph-mode-count {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Recherche & bouton fermeture */
+.lph-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lph-search-wrap {
+    position: relative;
+    width: 270px;
+    display: flex;
+    align-items: center;
+}
+
+.lph-search-wrap svg {
+    position: absolute;
+    left: 11px;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.lph-search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px 0 34px;
+    background: #070b14;
+    border: 1px solid #263248;
+    border-radius: 7px;
+    color: #f8fafc;
+    font-size: 12.5px;
+    outline: none;
+}
+
+.lph-search-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.lph-close-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid #293548;
+    background: #131c2e;
+    color: #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.lph-close-btn:hover {
+    background: #1e293b;
+    border-color: #475569;
+    color: #ffffff;
+}
+
+/* Corps à 2 colonnes du Catalogue */
+.lph-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.lph-sidebar {
+    width: 268px;
+    min-width: 268px;
+    background: #090e1a;
+    border-right: 1px solid #1e293b;
+    overflow-y: auto;
+    padding: 14px 10px 24px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lph-sb-group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #64748b;
+    padding: 12px 10px 5px 10px;
+}
+
+.lph-sb-group-title:first-child {
+    padding-top: 2px;
+}
+
+.lph-sb-item {
+    width: 100%;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 12.3px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.lph-sb-item:hover {
+    background: rgba(255, 255, 255, 0.045);
+    color: #ffffff;
+}
+
+.lph-sb-item.is-active {
+    background: rgba(37, 99, 235, 0.18);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 #3b82f6;
+}
+
+.lph-sb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.lph-sb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.lph-sb-lbl {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lph-sb-cnt {
+    font-size: 11px;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.lph-sb-item.is-active .lph-sb-cnt {
+    color: #93c5fd;
+}
+
+/* Zone principale de grille des cartes */
+.lph-main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 20px 26px 36px 26px;
+    background: #070b14;
+}
+
+.lph-context-banner {
+    background: linear-gradient(135deg, #0d1527 0%, #0a101f 100%);
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.lph-ctx-info h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.lph-ctx-info p {
+    margin: 0;
+    font-size: 12.8px;
+    color: #94a3b8;
+    max-width: 720px;
+    line-height: 1.45;
+}
+
+.lph-ctx-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.lph-cta-btn {
+    height: 35px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid #334155;
+    background: #131c2e;
+    color: #e2e8f0;
+    font-size: 12.2px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.lph-cta-btn:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.lph-cta-btn.is-primary {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.lph-cta-btn.is-primary:hover {
+    background: #1d4ed8;
+}
+
+/* Filtres rapides par moteur visuel */
+.lph-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.lph-fpill {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid #1e293b;
+    background: #0c1221;
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lph-fpill:hover {
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+.lph-fpill.is-active {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.lph-sec-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #182235;
+}
+
+.lph-sec-heading:first-of-type {
+    margin-top: 4px;
+}
+
+.lph-sec-heading h4 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lph-sec-heading span {
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+/* Grille de cartes riches */
+.lph-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 14px;
+}
+
+.lph-card {
+    background: #0d1323;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.lph-card:hover {
+    background: #11192e;
+    border-color: var(--lph-c, #3b82f6);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.lph-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.lph-card-pole {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 10.8px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    border-left: 2.5px solid var(--lph-c, #3b82f6);
+}
+
+.lph-card-dim {
+    font-size: 10.5px;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Miniature visuelle schématique réaliste de la carte */
+.lph-mini-preview {
+    height: 94px;
+    border-radius: 7px;
+    background: #070b14;
+    border: 1px solid #192338;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.lph-mp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.lph-mp-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #182235;
+    overflow: hidden;
+    width: 100%;
+}
+
+.lph-mp-bar > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--lph-c, #3b82f6);
+}
+
+.lph-mp-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    height: 58px;
+}
+
+.lph-mp-col {
+    background: #0e1628;
+    border: 1px solid #1e293b;
+    border-radius: 4px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.lph-mp-chip {
+    height: 9px;
+    border-radius: 2px;
+    background: #1e2c46;
+}
+
+.lph-mp-tbl-row {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1fr;
+    gap: 6px;
+    padding: 3px 0;
+    border-bottom: 1px solid #141d2f;
+    font-size: 9.8px;
+    color: #94a3b8;
+}
+
+.lph-mp-tag {
+    font-size: 9.5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    font-weight: 600;
+}
+
+.lph-card-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.3;
+}
+
+.lph-card-desc {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.45;
+    flex: 1;
+}
+
+.lph-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 9px;
+    border-top: 1px solid #182235;
+}
+
+.lph-pick-btn {
+    flex: 1;
+    height: 31px;
+    border-radius: 6px;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    background: rgba(37, 99, 235, 0.16);
+    color: #bfdbfe;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lph-card:hover .lph-pick-btn {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.lph-icon-btn {
+    width: 31px;
+    height: 31px;
+    border-radius: 6px;
+    border: 1px solid #243047;
+    background: #121a2d;
+    color: #94a3b8;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lph-icon-btn:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.lph-icon-btn.is-danger:hover {
+    background: rgba(220, 38, 38, 0.25);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+/* --------------------------------------------------------------------------
+   2. CONSTRUCTEUR DE CARTE & BLOCS SUR-MESURE (STUDIO NO-CODE)
+   -------------------------------------------------------------------------- */
+.lph-builder-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    overflow: hidden;
+}
+
+.lph-builder-form {
+    overflow-y: auto;
+    padding: 22px 26px 40px 26px;
+    border-right: 1px solid #1e293b;
+}
+
+.lph-builder-preview-pane {
+    overflow-y: auto;
+    padding: 22px 26px;
+    background:
+        radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.12) 1px, transparent 0) 0 0 / 22px 22px,
+        #060912;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lph-b-card {
+    background: #0d1323;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+}
+
+.lph-b-card h4 {
+    margin: 0 0 12px 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.lph-b-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.lph-b-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.lph-b-field.is-full {
+    grid-column: 1 / -1;
+}
+
+.lph-b-field label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.lph-b-in,
+.lph-b-sel {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #263248;
+    background: #070b14;
+    color: #f8fafc;
+    font-size: 12.5px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.lph-b-in:focus,
+.lph-b-sel:focus {
+    border-color: #3b82f6;
+}
+
+.lph-color-swatches {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.lph-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.lph-swatch.is-active {
+    border-color: #ffffff;
+    transform: scale(1.08);
+}
+
+.lph-add-block-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.lph-add-blk-btn {
+    padding: 9px 10px;
+    border-radius: 7px;
+    border: 1px dashed #334155;
+    background: #090f1d;
+    color: #cbd5e1;
+    font-size: 11.8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lph-add-blk-btn:hover {
+    border-style: solid;
+    border-color: #3b82f6;
+    background: rgba(37, 99, 235, 0.12);
+    color: #ffffff;
+}
+
+.lph-add-blk-btn small {
+    font-size: 10.2px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.lph-blk-editor-item {
+    background: #080d19;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+}
+
+.lph-blk-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.lph-blk-type-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #93c5fd;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.lph-live-card-frame {
+    background: #0d1322;
+    border: 1.5px solid var(--lph-prev-c, #3b82f6);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+}
+
+.lph-live-card-head {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lph-live-card-body {
+    padding: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   3. MODE POSE FANTÔME INTERACTIF SUR LA MAP (GHOST PLACEMENT)
+   -------------------------------------------------------------------------- */
+.lp-cv-root.is-placing-card {
+    cursor: crosshair !important;
+}
+
+.lp-place-hud {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    background: rgba(11, 17, 32, 0.96);
+    border: 1.5px solid #3b82f6;
+    border-radius: 999px;
+    padding: 7px 10px 7px 16px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(59, 130, 246, 0.18);
+    display: none;
+    align-items: center;
+    gap: 12px;
+    color: #f8fafc;
+    font-size: 12.2px;
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
+.lp-place-hud.is-active {
+    display: inline-flex;
+}
+
+.lp-place-hud-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3b82f6;
+    box-shadow: 0 0 10px #3b82f6;
+    flex-shrink: 0;
+}
+
+.lp-place-hud-btn {
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid #334155;
+    background: #172238;
+    color: #e2e8f0;
+    font-size: 11.3px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lp-place-hud-btn:hover {
+    background: #243454;
+    color: #ffffff;
+}
+
+.lp-place-ghost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 65;
+    pointer-events: none;
+    display: none;
+    border: 2px dashed var(--ghost-c, #3b82f6);
+    background: rgba(14, 22, 40, 0.76);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(59, 130, 246, 0.25) inset;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    transform-origin: 0 0;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.lp-place-ghost.is-active {
+    display: flex;
+}
+
+.lp-place-ghost-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.lp-place-ghost-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(59, 130, 246, 0.22);
+    color: #bfdbfe;
+}
+
+.lp-place-ghost-coords {
+    font-size: 10.5px;
+    font-family: Consolas, monospace;
+    color: #94a3b8;
+}
+
+.lp-place-ghost-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 6px 0 3px 0;
+}
+
+.lp-place-ghost-hint {
+    font-size: 11.2px;
+    color: #93c5fd;
+}
+
+/* --------------------------------------------------------------------------
+   4. RENDU ENRICHI DES CARTES SUR LA MAP (NATIVES + CUSTOM MODULAIRES)
+   -------------------------------------------------------------------------- */
+.lp-enh-role-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    margin: -2px 0 8px 0;
+    line-height: 1.35;
+}
+
+.lp-enh-box {
+    background: rgba(7, 11, 20, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 7px;
+    padding: 8px 9px;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lp-enh-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.lp-enh-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.lp-enh-lbl {
+    font-size: 10.3px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.lp-enh-in,
+.lp-enh-sel,
+.lp-enh-area {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 5px;
+    color: #f1f5f9;
+    font-size: 11.8px;
+    padding: 4px 7px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.lp-enh-in:focus,
+.lp-enh-sel:focus,
+.lp-enh-area:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: #0f172a;
+}
+
+.lp-enh-area {
+    resize: vertical;
+    min-height: 48px;
+    line-height: 1.4;
+}
+
+.lp-enh-pill-btn {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-size: 10.8px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.lp-enh-pill-btn:hover {
+    background: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+}
+
+.lp-enh-pill-btn.is-ok {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+}
+
+.lp-enh-pill-btn.is-warn {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fcd34d;
+}
+
+.lp-enh-pill-btn.is-danger {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fca5a5;
+}
+
+/* Sélecteur de taille rapide S / M / L / XL dans le pied de carte */
+.lp-nc-sizes {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 5px;
+    padding: 1px;
+}
+
+.lp-nc-sz {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    line-height: 1.1;
+}
+
+.lp-nc-sz:hover {
+    background: rgba(59, 130, 246, 0.25);
+    color: #ffffff;
+}
+
+/* Blocs modulaires des cartes Sur-Mesure (.lp-cust-*) */
+.lp-cust-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.lp-cust-blk {
+    background: rgba(8, 13, 24, 0.66);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 7px;
+    padding: 8px 10px;
+}
+
+.lp-cust-blk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.lp-cust-blk-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.lp-cust-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.3px;
+}
+
+.lp-cust-table th {
+    text-align: left;
+    font-size: 10.2px;
+    font-weight: 700;
+    color: #94a3b8;
+    padding: 4px 5px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.lp-cust-table td {
+    padding: 3px 4px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.lp-cust-table input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #f1f5f9;
+    font-size: 11.3px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+}
+
+.lp-cust-table input:focus {
+    background: #0f172a;
+    border-color: #3b82f6;
+    outline: none;
+}
+
+.lp-cust-kb {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(118px, 1fr);
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.lp-cust-kb-col {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.lp-cust-kb-col-h {
+    font-size: 10.3px;
+    font-weight: 700;
+    color: #93c5fd;
+    display: flex;
+    justify-content: space-between;
+}
+
+.lp-cust-kb-item {
+    background: #131d33;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 5px;
+    padding: 5px 6px;
+    font-size: 11px;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.lp-cust-calc-res {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #bfdbfe;
+}
+
+.lp-cust-calc-res strong {
+    font-size: 13.5px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Boutons CTA proéminents sur la barre rapide de la Map */
+.lp-cv-qbtn-hub-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border-color: rgba(147, 197, 253, 0.45) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    padding: 0 13px !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38) !important;
+}
+
+.lp-cv-qbtn-hub-primary:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.lp-cv-qbtn-hub-builder {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: rgba(52, 211, 153, 0.4) !important;
+    color: #a7f3d0 !important;
+    font-weight: 600 !important;
+}
+
+.lp-cv-qbtn-hub-builder:hover {
+    background: rgba(16, 185, 129, 0.28) !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 1024px) {
+    .lph-builder-layout {
+        grid-template-columns: 1fr;
+    }
+    .lph-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+}
+
+/* ==========================================================================
+   TOPBAR STUDIO BUTTONS IN LP-SHELL
+   ========================================================================== */
+.lp-sh-studio-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px;
+}
+
+.lp-sh-hub-btn,
+.lp-sh-builder-btn,
+.lp-sh-tpl-btn {
+    height: 32px !important;
+    padding: 0 11px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    transition: all 0.16s ease !important;
+}
+
+.lp-sh-hub-btn {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(79, 70, 229, 0.92)) !important;
+    border: 1px solid rgba(96, 165, 250, 0.45) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+}
+
+.lp-sh-hub-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.lp-sh-builder-btn {
+    background: rgba(139, 92, 246, 0.14) !important;
+    border: 1px solid rgba(167, 139, 250, 0.36) !important;
+    color: #ddd6fe !important;
+}
+
+.lp-sh-builder-btn:hover {
+    background: rgba(139, 92, 246, 0.26) !important;
+    color: #ffffff !important;
+}
+
+.lp-sh-tpl-btn {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border: 1px solid rgba(52, 211, 153, 0.32) !important;
+    color: #a7f3d0 !important;
+}
+
+.lp-sh-tpl-btn:hover {
+    background: rgba(16, 185, 129, 0.22) !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 1320px) {
+    .lp-sh-tpl-btn span {
+        display: none;
+    }
+}
+
+@media (max-width: 1120px) {
+    .lp-sh-builder-btn span {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   NOTION WHITE DESIGN SYSTEM — 346 MODULES MÉTIERS & CRM (CATALOGUE + MAP)
+   ========================================================================== */
+
+/* Grille élargie dans le catalogue pour afficher l'aperçu complet de chaque carte CRM */
+.lph-cards-grid.is-crm-notion-grid {
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 640px) {
+    .lph-cards-grid.is-crm-notion-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Carte CRM Blanche style Notion dans le Catalogue Pleine Page */
+.lph-card.is-notion-crm {
+    background: #ffffff !important;
+    border: 1px solid #e3e2de !important;
+    border-top: 3.5px solid var(--lph-c, #2383e2) !important;
+    border-radius: 12px !important;
+    padding: 18px 18px 16px !important;
+    color: #37352f !important;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 15, 15, 0.08) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: default;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.lph-card.is-notion-crm::before {
+    display: none !important;
+}
+
+.lph-card.is-notion-crm:hover {
+    border-color: #c7c6c1 !important;
+    border-top-color: var(--lph-c, #2383e2) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.26), 0 2px 6px rgba(15, 15, 15, 0.1) !important;
+}
+
+.lph-ncrm-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lph-ncrm-bread {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b6a65;
+}
+
+.lph-ncrm-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2.5px;
+    background: var(--lph-c, #2383e2);
+    flex-shrink: 0;
+}
+
+.lph-ncrm-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lph-ncrm-arch {
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: #f1f1ef;
+    border: 1px solid #e3e2de;
+    color: #37352f;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.lph-ncrm-dim {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #f7f7f5;
+    color: #787774;
+    font-size: 10px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.lph-ncrm-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.lph-ncrm-emoji {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #f7f7f5;
+    border: 1px solid #eae9e5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.lph-ncrm-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.016em;
+    color: #191918 !important;
+}
+
+/* Bloc Description complète façon Callout Notion */
+.lph-ncrm-desc-box {
+    background: #f7f7f5;
+    border: 1px solid #ebebea;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lph-ncrm-desc-main {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #37352f;
+    font-weight: 450;
+}
+
+.lph-ncrm-desc-example {
+    margin: 0;
+    padding-top: 6px;
+    border-top: 1px dashed #dfdeda;
+    font-size: 11.3px;
+    line-height: 1.42;
+    color: #6b6a65;
+}
+
+.lph-ncrm-desc-example strong {
+    color: #191918;
+    font-weight: 600;
+}
+
+/* Conteneur d'Aperçu Complet du Widget Réel avec Exemple */
+.lph-ncrm-preview-wrap {
+    background: #ffffff;
+    border: 1px solid #e4e3df;
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(15, 15, 15, 0.04);
+}
+
+.lph-ncrm-preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 11px;
+    background: #fbfbfa;
+    border-bottom: 1px solid #ededeb;
+    font-size: 10.2px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #787774;
+}
+
+.lph-ncrm-preview-live {
+    color: #0f7b6c;
+    background: #dbeddb;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 9.8px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.lph-ncrm-preview-body {
+    padding: 11px 12px;
+    background: #ffffff;
+    max-height: 290px;
+    overflow: auto;
+}
+
+/* Pied de carte Notion dans le catalogue */
+.lph-ncrm-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.lph-ncrm-pick-btn {
+    flex: 1;
+    height: 35px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid #191918;
+    background: #191918;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.lph-ncrm-pick-btn:hover {
+    background: #2383e2;
+    border-color: #2383e2;
+}
+
+.lph-ncrm-zoom-btn {
+    height: 35px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: 1px solid #dfdeda;
+    background: #f7f7f5;
+    color: #37352f;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease;
+}
+
+.lph-ncrm-zoom-btn:hover {
+    background: #ebebea;
+    color: #191918;
+}
+
+.lph-ncrm-more-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px 0 10px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   THÈME UNIFIÉ NOTION BLANC POUR LES 20 MOTEURS .lp-crm-w
+   (S'applique dans l'aperçu du catalogue, la modale 1:1 ET sur la Map !)
+   ========================================================================== */
+.lph-ncrm-preview-body .lp-crm-w,
+.lph-notion-zoom-card .lp-crm-w,
+.lp-node.lp-node-crm .lp-crm-w {
+    color: #37352f !important;
+    font-size: 0.74rem;
+}
+
+.lph-ncrm-preview-body .lp-crm-sub,
+.lph-notion-zoom-card .lp-crm-sub,
+.lp-node.lp-node-crm .lp-crm-sub {
+    color: #787774 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-lbl,
+.lph-notion-zoom-card .lp-crm-lbl,
+.lp-node.lp-node-crm .lp-crm-lbl {
+    color: #6b6a65 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-val-ok,
+.lph-notion-zoom-card .lp-crm-val-ok,
+.lp-node.lp-node-crm .lp-crm-val-ok {
+    color: #0f7b6c !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-val-cyan,
+.lph-notion-zoom-card .lp-crm-val-cyan,
+.lp-node.lp-node-crm .lp-crm-val-cyan {
+    color: #2383e2 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-in,
+.lph-notion-zoom-card .lp-crm-in,
+.lp-node.lp-node-crm .lp-crm-in {
+    background: #ffffff !important;
+    border: 1px solid #e0dfdc !important;
+    color: #191918 !important;
+    border-radius: 5px !important;
+    box-shadow: inset 0 1px 1px rgba(15, 15, 15, 0.02);
+}
+
+.lph-ncrm-preview-body .lp-crm-in:focus,
+.lph-notion-zoom-card .lp-crm-in:focus,
+.lp-node.lp-node-crm .lp-crm-in:focus {
+    border-color: #2383e2 !important;
+    box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.18) !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-in:disabled,
+.lph-notion-zoom-card .lp-crm-in:disabled {
+    opacity: 1 !important;
+    background: #fbfbfa !important;
+    color: #191918 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-btn,
+.lph-notion-zoom-card .lp-crm-btn,
+.lp-node.lp-node-crm .lp-crm-btn {
+    background: #f7f7f5 !important;
+    border: 1px solid #dfdeda !important;
+    color: #37352f !important;
+    border-radius: 5px !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-btn:hover,
+.lph-notion-zoom-card .lp-crm-btn:hover,
+.lp-node.lp-node-crm .lp-crm-btn:hover {
+    background: #ebebea !important;
+    color: #191918 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-btn.is-primary,
+.lph-notion-zoom-card .lp-crm-btn.is-primary,
+.lp-node.lp-node-crm .lp-crm-btn.is-primary {
+    background: #2383e2 !important;
+    border-color: #2383e2 !important;
+    color: #ffffff !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-btn.is-primary:hover,
+.lph-notion-zoom-card .lp-crm-btn.is-primary:hover,
+.lp-node.lp-node-crm .lp-crm-btn.is-primary:hover {
+    background: #1b6ec2 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-btn.is-danger,
+.lph-notion-zoom-card .lp-crm-btn.is-danger,
+.lp-node.lp-node-crm .lp-crm-btn.is-danger {
+    background: #ffe2dd !important;
+    border-color: #f5b9b0 !important;
+    color: #932319 !important;
+}
+
+/* Pastilles Notion Pastels authentiques */
+.lph-ncrm-preview-body .lp-crm-pill,
+.lph-notion-zoom-card .lp-crm-pill,
+.lp-node.lp-node-crm .lp-crm-pill {
+    border-radius: 5px !important;
+    font-weight: 600 !important;
+    background: #f1f1ef !important;
+    border: 1px solid #e3e2de !important;
+    color: #37352f !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-pill.is-ok,
+.lph-notion-zoom-card .lp-crm-pill.is-ok,
+.lp-node.lp-node-crm .lp-crm-pill.is-ok {
+    background: #dbeddb !important;
+    border-color: #bedcbe !important;
+    color: #1c3829 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-pill.is-warn,
+.lph-notion-zoom-card .lp-crm-pill.is-warn,
+.lp-node.lp-node-crm .lp-crm-pill.is-warn {
+    background: #fdecc8 !important;
+    border-color: #f3d69c !important;
+    color: #402c1b !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-pill.is-danger,
+.lph-notion-zoom-card .lp-crm-pill.is-danger,
+.lp-node.lp-node-crm .lp-crm-pill.is-danger {
+    background: #ffe2dd !important;
+    border-color: #f6c2b9 !important;
+    color: #5d1715 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-pill.is-cyan,
+.lph-notion-zoom-card .lp-crm-pill.is-cyan,
+.lp-node.lp-node-crm .lp-crm-pill.is-cyan {
+    background: #d3e5ef !important;
+    border-color: #b7d4e6 !important;
+    color: #183347 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-pill.is-indigo,
+.lph-notion-zoom-card .lp-crm-pill.is-indigo,
+.lp-node.lp-node-crm .lp-crm-pill.is-indigo {
+    background: #e8deee !important;
+    border-color: #d4c3df !important;
+    color: #412454 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-pill.is-muted,
+.lph-notion-zoom-card .lp-crm-pill.is-muted,
+.lp-node.lp-node-crm .lp-crm-pill.is-muted {
+    background: #f1f1ef !important;
+    border-color: #e3e2de !important;
+    color: #6b6a65 !important;
+}
+
+/* Tableaux Base de Données Notion */
+.lph-ncrm-preview-body .lp-crm-tbl th,
+.lph-notion-zoom-card .lp-crm-tbl th,
+.lp-node.lp-node-crm .lp-crm-tbl th {
+    background: #f7f7f5 !important;
+    color: #787774 !important;
+    border-bottom: 1px solid #e6e5e1 !important;
+    border-top: 1px solid #ededeb !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em;
+}
+
+.lph-ncrm-preview-body .lp-crm-tbl td,
+.lph-notion-zoom-card .lp-crm-tbl td,
+.lp-node.lp-node-crm .lp-crm-tbl td {
+    color: #37352f !important;
+    border-bottom: 1px solid #efefed !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-tbl tr:hover td,
+.lph-notion-zoom-card .lp-crm-tbl tr:hover td,
+.lp-node.lp-node-crm .lp-crm-tbl tr:hover td {
+    background: #fbfbfa !important;
+}
+
+/* Kanban Notion */
+.lph-ncrm-preview-body .lp-crm-kb-col,
+.lph-notion-zoom-card .lp-crm-kb-col,
+.lp-node.lp-node-crm .lp-crm-kb-col {
+    background: #f7f7f5 !important;
+    border: 1px solid #eae9e5 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-kb-hdr,
+.lph-notion-zoom-card .lp-crm-kb-hdr,
+.lp-node.lp-node-crm .lp-crm-kb-hdr {
+    color: #6b6a65 !important;
+    border-bottom: 1px solid #e6e5e1 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-kb-hdr b,
+.lph-notion-zoom-card .lp-crm-kb-hdr b,
+.lp-node.lp-node-crm .lp-crm-kb-hdr b {
+    color: #191918 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-kb-card,
+.lph-notion-zoom-card .lp-crm-kb-card,
+.lp-node.lp-node-crm .lp-crm-kb-card {
+    background: #ffffff !important;
+    border: 1px solid #e3e2de !important;
+    box-shadow: 0 1px 2px rgba(15, 15, 15, 0.06) !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-kb-t,
+.lph-notion-zoom-card .lp-crm-kb-t,
+.lp-node.lp-node-crm .lp-crm-kb-t {
+    color: #191918 !important;
+}
+
+/* KPIs, Sous-cartes, Checklists, Callouts & Calculateurs Notion */
+.lph-ncrm-preview-body .lp-crm-kpi,
+.lph-notion-zoom-card .lp-crm-kpi,
+.lp-node.lp-node-crm .lp-crm-kpi,
+.lph-ncrm-preview-body .lp-crm-card-sub,
+.lph-notion-zoom-card .lp-crm-card-sub,
+.lp-node.lp-node-crm .lp-crm-card-sub,
+.lph-ncrm-preview-body .lp-crm-quad,
+.lph-notion-zoom-card .lp-crm-quad,
+.lp-node.lp-node-crm .lp-crm-quad,
+.lph-ncrm-preview-body .lp-crm-tl-item,
+.lph-notion-zoom-card .lp-crm-tl-item,
+.lp-node.lp-node-crm .lp-crm-tl-item,
+.lph-ncrm-preview-body .lp-crm-chk-row,
+.lph-notion-zoom-card .lp-crm-chk-row,
+.lp-node.lp-node-crm .lp-crm-chk-row {
+    background: #f7f7f5 !important;
+    border-color: #e6e5e1 !important;
+    color: #37352f !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-kpi-in,
+.lph-notion-zoom-card .lp-crm-kpi-in,
+.lp-node.lp-node-crm .lp-crm-kpi-in {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #191918 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-bar,
+.lph-notion-zoom-card .lp-crm-bar,
+.lp-node.lp-node-crm .lp-crm-bar {
+    background: #e6e5e1 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-calc-res,
+.lph-notion-zoom-card .lp-crm-calc-res,
+.lp-node.lp-node-crm .lp-crm-calc-res {
+    background: #f1f7fe !important;
+    border: 1px solid #cbe0f8 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-calc-res span,
+.lph-notion-zoom-card .lp-crm-calc-res span,
+.lp-node.lp-node-crm .lp-crm-calc-res span {
+    color: #4a6b8a !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-calc-res b,
+.lph-notion-zoom-card .lp-crm-calc-res b,
+.lp-node.lp-node-crm .lp-crm-calc-res b {
+    color: #191918 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-calc-res b.is-ok,
+.lph-notion-zoom-card .lp-crm-calc-res b.is-ok,
+.lp-node.lp-node-crm .lp-crm-calc-res b.is-ok {
+    color: #0f7b6c !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-calc-res b.is-cyan,
+.lph-notion-zoom-card .lp-crm-calc-res b.is-cyan,
+.lp-node.lp-node-crm .lp-crm-calc-res b.is-cyan {
+    color: #2383e2 !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-foot-sum,
+.lph-notion-zoom-card .lp-crm-foot-sum,
+.lp-node.lp-node-crm .lp-crm-foot-sum {
+    border-top: 1px solid #e6e5e1 !important;
+    color: #37352f !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-callout,
+.lph-notion-zoom-card .lp-crm-callout,
+.lp-node.lp-node-crm .lp-crm-callout {
+    background: #f7f7f5 !important;
+    border: 1px solid #e3e2de !important;
+    color: #37352f !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-score-big.is-ok,
+.lph-notion-zoom-card .lp-crm-score-big.is-ok,
+.lp-node.lp-node-crm .lp-crm-score-big.is-ok {
+    color: #0f7b6c !important;
+}
+
+.lph-ncrm-preview-body .lp-crm-score-big.is-warn,
+.lph-notion-zoom-card .lp-crm-score-big.is-warn,
+.lp-node.lp-node-crm .lp-crm-score-big.is-warn {
+    color: #b45309 !important;
+}
+
+/* ==========================================================================
+   RENDU BLANC NOTION DES CARTES CRM SUR LA MAP (.lp-node.lp-node-crm)
+   ========================================================================== */
+.lp-node.lp-node-crm {
+    background: #ffffff !important;
+    border: 1px solid #dcdcd8 !important;
+    border-top: 3.5px solid var(--nc, #2383e2) !important;
+    color: #37352f !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+}
+
+.lp-node.lp-node-crm::before,
+.lp-node.lp-node-crm::after {
+    display: none !important;
+}
+
+.lp-node.lp-node-crm.is-selected {
+    border-color: #2383e2 !important;
+    box-shadow: 0 0 0 2.5px rgba(35, 131, 226, 0.45), 0 16px 38px rgba(0, 0, 0, 0.38) !important;
+}
+
+.lp-node.lp-node-crm .lp-node-head {
+    background: #f7f7f5 !important;
+    border-bottom: 1px solid #eae9e5 !important;
+}
+
+.lp-node.lp-node-crm .lp-node-ico {
+    background: #ffffff !important;
+    border: 1px solid #e3e2de !important;
+    color: var(--nc, #2383e2) !important;
+}
+
+.lp-node.lp-node-crm .lp-node-type {
+    color: #5a5955 !important;
+}
+
+.lp-node.lp-node-crm .lp-node-status {
+    background: #efefed !important;
+    border-color: #dfdeda !important;
+    color: #37352f !important;
+}
+
+.lp-node.lp-node-crm .lp-node-status.is-done {
+    background: #dbeddb !important;
+    border-color: #bedcbe !important;
+    color: #1c3829 !important;
+}
+
+.lp-node.lp-node-crm .lp-node-status.is-active {
+    background: #d3e5ef !important;
+    border-color: #b7d4e6 !important;
+    color: #183347 !important;
+}
+
+.lp-node.lp-node-crm .lp-node-title {
+    color: #191918 !important;
+}
+
+.lp-node.lp-node-crm .lp-node-rename {
+    background: #ffffff !important;
+    color: #191918 !important;
+    border-color: #2383e2 !important;
+}
+
+.lp-crm-map-desc {
+    font-size: 0.69rem;
+    line-height: 1.38;
+    color: #787774;
+    margin: -3px 0 3px;
+}
+
+.lp-node.lp-node-crm .lp-nc-bar {
+    background: #f7f7f5 !important;
+    border-top: 1px solid #eae9e5 !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-act {
+    background: #ffffff !important;
+    border-color: #dfdeda !important;
+    color: #37352f !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-act:hover {
+    background: #ebebea !important;
+    color: #191918 !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-act.is-accent {
+    background: #191918 !important;
+    border-color: #191918 !important;
+    color: #ffffff !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-act.is-accent:hover {
+    background: #2383e2 !important;
+    border-color: #2383e2 !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-sizes {
+    background: #efefed !important;
+    border-color: #dfdeda !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-sz {
+    color: #5a5955 !important;
+}
+
+.lp-node.lp-node-crm .lp-nc-sz:hover {
+    background: #ffffff !important;
+    color: #191918 !important;
+}
+
+/* Ghost Card Blanche Notion lors de la pose sur la Map */
+.lp-place-ghost.is-notion-crm {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 2px dashed var(--ghost-c, #2383e2) !important;
+    color: #191918 !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36) !important;
+}
+
+.lp-place-ghost.is-notion-crm .lp-place-ghost-title {
+    color: #191918 !important;
+}
+
+.lp-place-ghost.is-notion-crm .lp-place-ghost-coords {
+    color: #6b6a65 !important;
+    background: #f1f1ef !important;
+}
+
+.lp-place-ghost.is-notion-crm .lp-place-ghost-hint {
+    background: #f7f7f5 !important;
+    border-top-color: #e6e5e1 !important;
+    color: #2383e2 !important;
+}
+
+/* Modale d'aperçu plein format 1:1 style Notion */
+.lph-notion-zoom-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100020;
+    background: rgba(9, 13, 24, 0.72);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.lph-notion-zoom-card {
+    width: min(860px, 95vw);
+    max-height: 90vh;
+    background: #ffffff;
+    color: #37352f;
+    border: 1px solid #dfdeda;
+    border-top: 4px solid var(--lph-c, #2383e2);
+    border-radius: 14px;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.lph-notion-zoom-head {
+    padding: 18px 22px 14px;
+    background: #fbfbfa;
+    border-bottom: 1px solid #ebebea;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.lph-notion-zoom-body {
+    padding: 18px 22px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lph-notion-zoom-foot {
+    padding: 13px 22px;
+    background: #f7f7f5;
+    border-top: 1px solid #ebebea;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}

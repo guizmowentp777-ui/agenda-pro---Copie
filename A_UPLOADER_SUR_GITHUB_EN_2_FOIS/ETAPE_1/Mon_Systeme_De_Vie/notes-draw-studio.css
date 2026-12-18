@@ -1,0 +1,590 @@
+/* ==========================================================================
+   NOTES · STUDIO DE DESSIN COMPLET & ORIENTATION HORIZONTALE / PORTRAIT
+   Design structuré, organisé et pro — compatible avec les 12 supports papier
+   ========================================================================== */
+
+/* ---------- 1. SCÈNE FEUILLE A4 SCROLLABLE (TOUS SUPPORTS DONT BLANCHE) + ORIENTATION ---------- */
+#tab-notes #notePaperStage.notes-paper-stage {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: scroll !important;
+    overflow-x: auto !important;
+    display: flex;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 24px 28px 54px !important;
+    box-sizing: border-box !important;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(43, 91, 247, 0.16) 0%, rgba(7, 11, 20, 0.98) 68%),
+        #070b14 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.45) rgba(7, 11, 20, 0.85);
+}
+
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-track {
+    background: rgba(7, 11, 20, 0.9);
+    border-radius: 0;
+}
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.42);
+    border-radius: 99px;
+    border: 2px solid rgba(7, 11, 20, 0.9);
+}
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-thumb:hover {
+    background: #60a5fa;
+}
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-corner {
+    background: rgba(7, 11, 20, 0.9);
+}
+
+/* Boîte de mise à l'échelle (garantit le centrage ET le scroll complet sans aucune coupure de 40 % à 200 %) */
+#noteSheetZoomBox.notes-sheet-zoom-box {
+    position: relative;
+    flex: 0 0 auto !important;
+    margin: 0 auto !important;
+    box-sizing: border-box;
+    min-width: 100px;
+    min-height: 100px;
+}
+
+#noteSheetZoomBox > #noteSheetFrame.notes-sheet-frame {
+    position: relative;
+    width: 794px !important;
+    max-width: none !important;
+    min-height: 1123px !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    transform-origin: top left !important;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+#noteSheetZoomBox > #noteSheetFrame.notes-sheet-frame.is-notebook-frame {
+    overflow: visible !important;
+}
+
+/* Feuille Blanche : vraie page A4 blanche épurée (sans imitation LibreOffice) avec défilement haut/bas fluide */
+#tab-notes #notePaperStage.paper-blank #noteSheetFrame,
+#tab-notes #noteSheetFrame,
+#tab-notes #noteEditor,
+#tab-notes #noteEditorPlaceholder {
+    border-radius: 0 !important;
+}
+
+#tab-notes #notePaperStage.paper-blank #noteSheetFrame {
+    background: #ffffff !important;
+    border-radius: 0 !important;
+    box-shadow:
+        0 24px 58px rgba(0, 0, 0, 0.72),
+        0 4px 16px rgba(0, 0, 0, 0.36),
+        0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+#tab-notes #notePaperStage.paper-blank #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-blank #noteEditor,
+body.notes-fullscreen #tab-notes #notePaperStage.paper-blank #noteEditor {
+    position: relative !important;
+    z-index: 2;
+    flex: 1 1 auto !important;
+    min-height: 1123px !important;
+    height: auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 66px 72px 86px !important;
+    color: #0f172a !important;
+    font-size: 0.98rem;
+    line-height: 1.72;
+    outline: none !important;
+    overflow: visible !important;
+}
+
+/* Empêche styles.css de compresser #noteEditor sur les supports physiques */
+#tab-notes #notePaperStage.is-physical-sheet #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.is-physical-sheet #noteEditor,
+body.notes-fullscreen #tab-notes #notePaperStage.is-physical-sheet #noteEditor {
+    flex: 1 1 auto !important;
+    min-height: 1123px !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Mode Horizontal (Paysage A4 29,7 × 21 cm) — sur TOUS les supports dont Feuille Blanche */
+#tab-notes #notePaperStage.is-landscape #noteSheetFrame,
+#tab-notes #notePaperStage.is-physical-sheet.is-landscape #noteSheetFrame,
+body.mr-note-sheet-fullscreen #tab-notes #notePaperStage.is-landscape #noteSheetFrame {
+    width: 1123px !important;
+    max-width: none !important;
+    min-height: 794px !important;
+}
+
+#tab-notes #notePaperStage.is-landscape #noteEditor,
+#tab-notes #notePaperStage.is-physical-sheet.is-landscape #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.is-landscape #noteEditor,
+body.notes-fullscreen #tab-notes #notePaperStage.is-landscape #noteEditor {
+    min-height: 794px !important;
+}
+
+/* Mode Plein Écran Feuille Entière : conserve le défilement libre (jamais bloqué !) et laisse 38px pour la barre zoom du bas */
+body.mr-note-sheet-fullscreen #tab-notes .notes-sheet-workspace-row {
+    padding-bottom: 36px !important;
+}
+body.mr-note-sheet-fullscreen #tab-notes #notePaperStage,
+body.mr-note-sheet-fullscreen #tab-notes #notePaperStage.is-fit-whole {
+    overflow-y: scroll !important;
+    overflow-x: auto !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 18px 24px 48px !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* Mode Main / Défilement actif en mode Dessin */
+#notePaperStage.is-panning-sheet,
+#notePaperStage.is-panning-sheet #noteDrawSvg {
+    cursor: grab !important;
+}
+#notePaperStage.is-panning-active,
+#notePaperStage.is-panning-active #noteDrawSvg {
+    cursor: grabbing !important;
+}
+
+/* ---------- 1B. BARRE INFÉRIEURE DE STATUT, NAVIGATION & ZOOM (− / + / CURSEUR) ---------- */
+#tab-notes .notes-doc-statusbar {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 12px;
+    background: #080c15;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    user-select: none;
+    color: #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #noteDocStatusBar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 9680 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+    background: rgba(8, 12, 21, 0.96) !important;
+    backdrop-filter: blur(10px);
+}
+
+.nds-sb-left,
+.nds-sb-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.nds-sb-sep {
+    width: 1px;
+    height: 15px;
+    background: rgba(148, 163, 184, 0.22);
+    flex-shrink: 0;
+}
+
+.nds-sb-pill {
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.13s ease, border-color 0.13s ease;
+}
+.nds-sb-pill:hover {
+    background: rgba(43, 91, 247, 0.24);
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #ffffff;
+}
+
+.nds-sb-meta {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #94a3b8;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.nds-sb-mode {
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: #93c5fd;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.nds-sb-mode.is-draw {
+    color: #fcd34d;
+}
+
+.nds-sb-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nds-sb-navbtn,
+.nds-sb-fitbtn {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.69rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.13s ease;
+}
+.nds-sb-navbtn:hover,
+.nds-sb-fitbtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(148, 163, 184, 0.42);
+}
+.nds-sb-fitbtn.is-active {
+    background: #2B5BF7;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.nds-sb-zoom-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 6px;
+    border-radius: 7px;
+    background: #0f1626;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.nds-sb-zbtn {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.nds-sb-zbtn:hover {
+    background: #2B5BF7;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.nds-sb-slider {
+    width: 96px;
+    height: 5px;
+    accent-color: #2B5BF7;
+    cursor: pointer;
+}
+
+.nds-sb-zpct {
+    min-width: 42px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #93c5fd;
+    font-family: inherit;
+    font-size: 0.71rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    text-align: center;
+}
+.nds-sb-zpct:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+@media (max-width: 1120px) {
+    .nds-sb-mode {
+        display: none;
+    }
+    .nds-sb-slider {
+        width: 72px;
+    }
+}
+
+/* ---------- 2. DOCK PALETTE DE DESSIN STRUCTURÉE ---------- */
+.nds-dock {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #0d1016;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+    z-index: 26;
+    user-select: none;
+}
+
+.nds-dock.is-open {
+    display: flex;
+}
+
+body.mr-note-sheet-fullscreen .nds-dock.is-open {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1120px, calc(100vw - 32px));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    z-index: 9690;
+    background: rgba(13, 16, 22, 0.96);
+    backdrop-filter: blur(12px);
+}
+
+.nds-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nds-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 7px;
+    background: #141821;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+}
+
+.nds-group-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #6b7280;
+    padding: 0 5px 0 4px;
+    white-space: nowrap;
+}
+
+.nds-tool-btn {
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+    white-space: nowrap;
+}
+
+.nds-tool-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.nds-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.nds-tool-btn.is-active {
+    background: #2563eb;
+    border-color: rgba(147, 197, 253, 0.55);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+}
+
+.nds-tool-btn.is-eraser.is-active {
+    background: #be123c;
+    border-color: rgba(253, 164, 175, 0.55);
+    box-shadow: 0 0 10px rgba(190, 18, 60, 0.35);
+}
+
+.nds-tool-btn.is-exit {
+    background: #f3f4f6;
+    border-color: #f3f4f6;
+    color: #0a0b0d;
+    font-weight: 700;
+}
+
+.nds-tool-btn.is-exit:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+.nds-tool-btn:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+}
+
+/* Nuancier organisé */
+.nds-swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.nds-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    flex-shrink: 0;
+}
+
+.nds-swatch:hover {
+    transform: scale(1.16);
+}
+
+.nds-swatch.is-active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.8);
+    transform: scale(1.14);
+}
+
+.nds-color-custom {
+    width: 24px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #0a0d14;
+    padding: 1px;
+    cursor: pointer;
+}
+
+/* Curseurs épaisseur & opacité */
+.nds-slider-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 6px;
+}
+
+.nds-slider {
+    width: 78px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+.nds-val {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #e5e7eb;
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.nds-size-dot-box {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nds-size-dot {
+    border-radius: 50%;
+    display: block;
+}
+
+.nds-quick-sz {
+    height: 24px;
+    min-width: 26px;
+    padding: 0 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #0d1017;
+    color: #9ca3af;
+    font-size: 0.67rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nds-quick-sz.is-active,
+.nds-quick-sz:hover {
+    background: #1f2937;
+    border-color: rgba(147, 197, 253, 0.45);
+    color: #ffffff;
+}
+
+/* Curseur & interactions sur le calque SVG de dessin */
+#noteSheetFrame.is-drawing-mode #noteDrawSvg {
+    pointer-events: auto !important;
+    cursor: crosshair !important;
+    touch-action: none !important;
+    z-index: 28 !important;
+}
+
+#noteSheetFrame.is-drawing-mode.is-eraser-cursor #noteDrawSvg {
+    cursor: cell !important;
+}
+
+#noteSheetFrame.is-drawing-mode #noteEditor {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+/* Surligneur réaliste qui laisse le texte parfaitement lisible */
+#noteDrawSvg path.nds-hl-path {
+    mix-blend-mode: multiply;
+}

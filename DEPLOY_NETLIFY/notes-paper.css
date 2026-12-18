@@ -1,0 +1,2722 @@
+/* ==========================================================================
+   MY REALITY · NOTES STATIONERY ENGINE
+   - 12 supports physiques hyper-réalistes (2 Feuilles + 10 Cahiers & Carnets)
+   - Moteur d'écriture manuscrite humaine réaliste (stylo moyen/épais 0.8mm+,
+     micro-texture encre SVG, irrégularités organiques de ligne & pression)
+   ========================================================================== */
+
+/* ---------- 1. CONTRÔLES TOOLBAR NOTES ---------- */
+.notes-paper-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.notes-paper-seg {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 7px;
+    background: #0a0f1c;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    gap: 2px;
+}
+
+.notes-paper-btn {
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.notes-paper-btn svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.notes-paper-btn:hover {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.notes-paper-btn.is-active {
+    background: #1d4ed8;
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.32);
+}
+
+.notes-lib-trigger-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    background: linear-gradient(180deg, #131f38 0%, #0b1222 100%);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.notes-lib-trigger-btn:hover {
+    border-color: #60a5fa;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.32);
+}
+
+.notes-lib-trigger-btn.is-notebook {
+    border-color: rgba(217, 164, 65, 0.55);
+    background: linear-gradient(180deg, #211a10 0%, #14100a 100%);
+    color: #fde68a;
+}
+
+.notes-hw-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    background: #0b1220;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.notes-hw-btn svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.notes-hw-btn:hover {
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #ffffff;
+    background: #13203a;
+}
+
+.notes-hw-btn.is-active {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    border-color: #60a5fa;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.38);
+}
+
+/* Studio Stylo compact (affiché quand Manuscrite est activé) */
+.notes-pen-studio {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: #0a0f1c;
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    flex-wrap: wrap;
+}
+
+.notes-pen-studio.is-visible {
+    display: inline-flex;
+}
+
+.notes-pen-select {
+    height: 23px;
+    padding: 0 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: #121b2e;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.notes-pen-select:focus {
+    border-color: #3b82f6;
+}
+
+.notes-pen-sep {
+    width: 1px;
+    height: 15px;
+    background: rgba(148, 163, 184, 0.2);
+}
+
+.notes-ink-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.notes-ink-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.notes-ink-dot:hover {
+    transform: scale(1.16);
+}
+
+.notes-ink-dot.is-active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.72);
+    transform: scale(1.12);
+}
+
+/* ---------- 2. BIBLIOTHÈQUE VISUELLE DES 12 SUPPORTS (MODALE) ---------- */
+.notes-lib-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10070;
+    background: rgba(3, 7, 16, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.notes-lib-dialog {
+    width: 100%;
+    max-width: 960px;
+    max-height: min(88vh, 780px);
+    border-radius: 14px;
+    background: #0a0f1c;
+    border: 1px solid rgba(59, 130, 246, 0.36);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #f8fafc;
+}
+
+.notes-lib-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #0e1629;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.notes-lib-head-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.notes-lib-head-title h3 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+.notes-lib-head-title p {
+    margin: 0;
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.notes-lib-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notes-lib-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    background: #080d18;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.notes-lib-tab {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.notes-lib-tab:hover {
+    color: #ffffff;
+    border-color: rgba(148, 163, 184, 0.42);
+}
+
+.notes-lib-tab.is-active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.notes-lib-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.notes-lib-section-title {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+    margin: 0 0 10px 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notes-lib-section-title span {
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.notes-lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.notes-lib-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: #0f172a;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.notes-lib-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(96, 165, 250, 0.65);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+
+.notes-lib-card.is-current {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 12px 26px rgba(37, 99, 235, 0.25);
+}
+
+.notes-lib-preview {
+    height: 112px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 35%, #1a243d 0%, #090e1a 100%);
+    padding: 12px;
+    overflow: hidden;
+}
+
+.notes-lib-mini-sheet {
+    width: 72px;
+    height: 92px;
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.62), 0 1px 3px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+/* Miniatures réalistes pour chacun des 12 supports */
+.notes-lib-mini-sheet.p-blank {
+    background: #fbfcfe;
+    border: 1px solid #cbd5e1;
+}
+
+.notes-lib-mini-sheet.p-seyes {
+    background-color: #fdfdfe;
+    background-image:
+        linear-gradient(90deg, transparent 15px, rgba(186, 74, 92, 0.85) 15px, rgba(186, 74, 92, 0.85) 16.5px, transparent 16.5px),
+        repeating-linear-gradient(180deg, transparent 0, transparent 9px, rgba(116, 106, 178, 0.55) 9px, rgba(116, 106, 178, 0.55) 10px),
+        repeating-linear-gradient(90deg, transparent 0, transparent 9px, rgba(146, 168, 212, 0.45) 9px, rgba(146, 168, 212, 0.45) 10px);
+}
+.notes-lib-mini-sheet.p-seyes::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background: repeating-linear-gradient(180deg, #0b1120 0 4px, transparent 4px 18px);
+    border-radius: 2px;
+}
+
+.notes-lib-mini-sheet.p-brouillon {
+    background-color: #f2ebd9;
+    background-image:
+        linear-gradient(180deg, #b83b3b 0 9px, transparent 9px),
+        linear-gradient(90deg, transparent 13px, rgba(184, 78, 86, 0.55) 13px, rgba(184, 78, 86, 0.55) 14px, transparent 14px),
+        repeating-linear-gradient(180deg, transparent 0 8px, rgba(120, 146, 172, 0.42) 8px 9px);
+}
+
+.notes-lib-mini-sheet.p-cahier_spirale {
+    background-color: #fbfcfd;
+    background-image:
+        repeating-linear-gradient(180deg, transparent 0 6px, rgba(120, 164, 200, 0.42) 6px 7px),
+        repeating-linear-gradient(90deg, transparent 0 6px, rgba(120, 164, 200, 0.42) 6px 7px);
+    border-left: 7px dotted #94a3b8;
+}
+
+.notes-lib-mini-sheet.p-bloc_jaune {
+    background-color: #fbf2b4;
+    background-image:
+        linear-gradient(180deg, #3b171b 0 13px, #b45309 13px 14.5px, transparent 14.5px),
+        linear-gradient(90deg, transparent 14px, rgba(196, 68, 78, 0.72) 14px 15px, transparent 15px 16.5px, rgba(196, 68, 78, 0.72) 16.5px 17.5px, transparent 17.5px),
+        repeating-linear-gradient(180deg, transparent 0 8px, rgba(96, 142, 196, 0.42) 8px 9px);
+}
+
+.notes-lib-mini-sheet.p-cahier_ecolier {
+    background-color: #f9f6ec;
+    border: 2px solid #8a6440;
+    border-left: 6px solid #6b4b2e;
+    background-image:
+        linear-gradient(90deg, transparent 11px, rgba(180, 66, 82, 0.75) 11px 12px, transparent 12px),
+        repeating-linear-gradient(180deg, transparent 0 9px, rgba(116, 106, 178, 0.48) 9px 10px),
+        repeating-linear-gradient(90deg, transparent 0 9px, rgba(146, 168, 212, 0.36) 9px 10px);
+}
+
+.notes-lib-mini-sheet.p-bloc_millimetre {
+    background-color: #fffaf4;
+    background-image:
+        repeating-linear-gradient(180deg, transparent 0 11px, rgba(217, 119, 6, 0.5) 11px 12px),
+        repeating-linear-gradient(90deg, transparent 0 11px, rgba(217, 119, 6, 0.5) 11px 12px),
+        repeating-linear-gradient(180deg, transparent 0 3px, rgba(234, 154, 72, 0.25) 3px 4px),
+        repeating-linear-gradient(90deg, transparent 0 3px, rgba(234, 154, 72, 0.25) 3px 4px);
+}
+
+.notes-lib-mini-sheet.p-moleskine {
+    border-radius: 2px 9px 9px 2px;
+    background-color: #f8f2e0;
+    border: 2px solid #17191e;
+    border-left: 6px solid #111317;
+    background-image:
+        linear-gradient(90deg, transparent 52px, #14171f 52px 58px, transparent 58px),
+        repeating-linear-gradient(180deg, transparent 0 8px, rgba(125, 118, 102, 0.38) 8px 9px);
+}
+.notes-lib-mini-sheet.p-moleskine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 17px;
+    width: 4px;
+    height: 18px;
+    background: #9f1239;
+}
+
+.notes-lib-mini-sheet.p-bullet_dot {
+    border-radius: 2px 7px 7px 2px;
+    background-color: #faf8f3;
+    border-left: 6px solid #475569;
+    background-image: radial-gradient(rgba(71, 85, 105, 0.55) 1px, transparent 1px);
+    background-size: 8px 8px;
+}
+
+.notes-lib-mini-sheet.p-carnet_cuir {
+    border-radius: 2px 8px 8px 2px;
+    background-color: #f2e4c9;
+    border: 2px solid #5c3317;
+    border-left: 8px solid #6b3b1a;
+    background-image: repeating-linear-gradient(180deg, transparent 0 9px, rgba(138, 104, 68, 0.35) 9px 10px);
+}
+
+.notes-lib-mini-sheet.p-carnet_kraft {
+    background-color: #d6b68c;
+    border-left: 7px solid #18181b;
+    background-image: radial-gradient(rgba(82, 54, 24, 0.16) 1px, transparent 1px);
+    background-size: 7px 7px;
+}
+
+.notes-lib-mini-sheet.p-carnet_cornell {
+    background-color: #fbfcfd;
+    background-image:
+        linear-gradient(180deg, rgba(30, 58, 138, 0.12) 0 14px, rgba(30, 58, 138, 0.55) 14px 15px, transparent 15px),
+        linear-gradient(90deg, transparent 22px, rgba(30, 58, 138, 0.5) 22px 23px, transparent 23px),
+        linear-gradient(0deg, rgba(30, 58, 138, 0.08) 0 14px, rgba(30, 58, 138, 0.5) 14px 15px, transparent 15px),
+        repeating-linear-gradient(180deg, transparent 0 8px, rgba(148, 163, 184, 0.36) 8px 9px);
+}
+
+.notes-lib-info {
+    padding: 10px 11px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1 1 auto;
+}
+
+.notes-lib-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.notes-lib-name {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+.notes-lib-desc {
+    font-size: 0.67rem;
+    color: #94a3b8;
+    line-height: 1.32;
+}
+
+.notes-lib-card-foot {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.notes-lib-apply-tag {
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: #60a5fa;
+}
+
+.notes-lib-new-btn {
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.63rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notes-lib-new-btn:hover {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+/* Sélecteur compact dans la modale Nouvelle Page */
+.notes-modal-paper-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.notes-modal-paper-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1px solid #3c4043;
+    background: #101522;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.notes-modal-paper-opt:hover {
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #ffffff;
+}
+
+.notes-modal-paper-opt.is-selected {
+    border-color: #3b82f6;
+    background: rgba(37, 99, 235, 0.2);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.35);
+}
+
+.notes-modal-paper-thumb {
+    width: 24px;
+    height: 30px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    position: relative;
+    border: 1px solid rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+}
+
+.notes-modal-all-btn {
+    width: 100%;
+    margin-top: 8px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px dashed rgba(96, 165, 250, 0.45);
+    background: rgba(37, 99, 235, 0.08);
+    color: #93c5fd;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notes-modal-all-btn:hover {
+    background: rgba(37, 99, 235, 0.18);
+    color: #ffffff;
+}
+
+.notes-modal-hw-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 0.78rem;
+    color: #e2e8f0;
+    cursor: pointer;
+}
+
+.notes-modal-hw-check input {
+    width: 15px;
+    height: 15px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* ---------- 3. SCÈNE BUREAU & CONTENEUR FEUILLE / CARNET ---------- */
+#notePaperStage.notes-paper-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    border-radius: var(--radius-md);
+}
+
+#noteSheetFrame.notes-sheet-frame {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tous les supports réalistes (hors feuille blanche) reposent sur un bureau sombre élégant */
+#notePaperStage.is-physical-sheet {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(30, 44, 78, 0.5) 0%, rgba(7, 11, 20, 0.98) 72%),
+        #070b14;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 22px 26px 42px;
+    align-items: center;
+}
+
+#notePaperStage.is-physical-sheet #noteSheetFrame {
+    width: 794px;
+    max-width: 794px;
+    min-height: 1123px;
+    flex: 0 0 auto;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.76),
+        0 6px 18px rgba(0, 0, 0, 0.45),
+        0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.notes-sheet-chrome {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* 1. FEUILLE BLANCHE */
+#notePaperStage.paper-blank {
+    background: transparent;
+    padding: 0;
+}
+
+#notePaperStage.paper-blank .notes-sheet-chrome {
+    display: none !important;
+}
+
+#notePaperStage.paper-blank #noteEditor {
+    flex: 1 1 auto;
+    min-height: 400px;
+    background: #f8f9fb !important;
+    border: 1px solid #d0d5dd !important;
+    border-radius: var(--radius-md) !important;
+    padding: 26px 30px !important;
+    color: #1e293b !important;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    outline: none;
+    overflow-y: auto;
+}
+
+/* Base commune de l'éditeur sur support physique */
+#notePaperStage.is-physical-sheet #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.is-physical-sheet #noteEditor {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    min-height: 1123px !important;
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: #1f2a44 !important;
+    font-size: 15.5px !important;
+    line-height: 32px !important;
+    outline: none;
+    overflow: visible !important;
+    caret-color: #1d4ed8;
+}
+
+#notePaperStage.is-physical-sheet #noteEditor p,
+#notePaperStage.is-physical-sheet #noteEditor div,
+#notePaperStage.is-physical-sheet #noteEditor li,
+#notePaperStage.is-physical-sheet #noteEditor h1,
+#notePaperStage.is-physical-sheet #noteEditor h2,
+#notePaperStage.is-physical-sheet #noteEditor h3 {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 32px !important;
+}
+
+#notePaperStage.is-physical-sheet #noteEditor ul,
+#notePaperStage.is-physical-sheet #noteEditor ol {
+    margin: 0;
+    padding-left: 26px;
+}
+
+/* ---------- 2. FEUILLE À CARREAUX OXFORD SÉYÈS (9 TROUS PERFORÉS) ---------- */
+#notePaperStage.paper-seyes #noteSheetFrame {
+    border-radius: 3px;
+    background-color: #fcfcfd;
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.72),
+        0 6px 18px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(148, 163, 184, 0.35),
+        inset 14px 0 26px -18px rgba(15, 23, 42, 0.08);
+}
+
+#notePaperStage.paper-seyes #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-seyes #noteEditor {
+    padding: 102px 34px 84px 158px !important;
+}
+
+.seyes-grid-vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 146px;
+    right: 0;
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 31px,
+        rgba(146, 168, 212, 0.44) 31px,
+        rgba(146, 168, 212, 0.44) 32px
+    );
+}
+
+.seyes-grid-horizontal {
+    position: absolute;
+    top: 96px;
+    bottom: 72px;
+    left: 0;
+    right: 0;
+    background-image:
+        repeating-linear-gradient(180deg, rgba(116, 106, 178, 0.56) 0px, rgba(116, 106, 178, 0.56) 1.25px, transparent 1.25px, transparent 32px),
+        repeating-linear-gradient(180deg, transparent 0px, transparent 7.5px, rgba(148, 184, 224, 0.44) 7.5px, rgba(148, 184, 224, 0.44) 8.3px, transparent 8.3px, transparent 15.5px, rgba(148, 184, 224, 0.44) 15.5px, rgba(148, 184, 224, 0.44) 16.3px, transparent 16.3px, transparent 23.5px, rgba(148, 184, 224, 0.44) 23.5px, rgba(148, 184, 224, 0.44) 24.3px, transparent 24.3px, transparent 32px);
+    border-bottom: 1.25px solid rgba(116, 106, 178, 0.52);
+}
+
+.seyes-red-margin {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 146px;
+    width: 1.5px;
+    background: linear-gradient(180deg, rgba(186, 74, 92, 0.68) 0%, rgba(186, 74, 92, 0.8) 50%, rgba(186, 74, 92, 0.68) 100%);
+    z-index: 3;
+}
+
+.seyes-holes-strip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 54px;
+    z-index: 4;
+    background-repeat: repeat-y;
+    background-size: 54px 1120px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='1120' viewBox='0 0 54 1120'%3E%3Cdefs%3E%3CradialGradient id='hg' cx='38%25' cy='32%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23050810'/%3E%3Cstop offset='72%25' stop-color='%230d1424'/%3E%3Cstop offset='100%25' stop-color='%231d273b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23hg)' stroke='%2394a3b8' stroke-opacity='0.48' stroke-width='0.9'%3E%3Ccircle cx='25' cy='116' r='7.4'/%3E%3Crect x='17.6' y='140' width='14.8' height='34' rx='7.4'/%3E%3Ccircle cx='25' cy='372' r='7.4'/%3E%3Crect x='17.6' y='396' width='14.8' height='34' rx='7.4'/%3E%3Ccircle cx='25' cy='560' r='7.4'/%3E%3Crect x='17.6' y='690' width='14.8' height='34' rx='7.4'/%3E%3Ccircle cx='25' cy='748' r='7.4'/%3E%3Crect x='17.6' y='946' width='14.8' height='34' rx='7.4'/%3E%3Ccircle cx='25' cy='1004' r='7.4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23000000' stroke-opacity='0.52' stroke-width='1.4'%3E%3Ccircle cx='25.7' cy='116.8' r='6.7'/%3E%3Crect x='18.3' y='140.8' width='13.4' height='32.4' rx='6.7'/%3E%3Ccircle cx='25.7' cy='372.8' r='6.7'/%3E%3Crect x='18.3' y='396.8' width='13.4' height='32.4' rx='6.7'/%3E%3Ccircle cx='25.7' cy='560.8' r='6.7'/%3E%3Crect x='18.3' y='690.8' width='13.4' height='32.4' rx='6.7'/%3E%3Ccircle cx='25.7' cy='748.8' r='6.7'/%3E%3Crect x='18.3' y='946.8' width='13.4' height='32.4' rx='6.7'/%3E%3Ccircle cx='25.7' cy='1004.8' r='6.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.seyes-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    z-index: 4;
+    opacity: 0.92;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.seyes-corner.is-tl { top: 30px; left: 66px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='2' fill='%23172b66'/%3E%3Crect x='6' y='6' width='12' height='12' rx='1' fill='%23ffffff'/%3E%3Cpath d='M8.5 14.5 L8.5 9.5 L13.5 9.5' fill='none' stroke='%23172b66' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.seyes-corner.is-tr { top: 30px; right: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='2' fill='%23172b66'/%3E%3Crect x='6' y='6' width='12' height='12' rx='1' fill='%23ffffff'/%3E%3Cpath d='M10.5 9.5 L15.5 9.5 L15.5 14.5' fill='none' stroke='%23172b66' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.seyes-corner.is-bl { bottom: 24px; left: 66px; height: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Crect x='1' y='1' width='22' height='22' rx='2' fill='%23172b66'/%3E%3Crect x='6' y='6' width='12' height='12' rx='1' fill='%23ffffff'/%3E%3Cpath d='M8.5 9.5 L8.5 14.5 L13.5 14.5' fill='none' stroke='%23172b66' stroke-width='2.4' stroke-linecap='square'/%3E%3Crect x='2' y='26' width='11' height='3' rx='0.6' fill='%23172b66'/%3E%3Crect x='16' y='26' width='6' height='3' rx='0.6' fill='%23172b66'/%3E%3C/svg%3E"); }
+.seyes-corner.is-br { bottom: 30px; right: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='2' fill='%23172b66'/%3E%3Crect x='6' y='6' width='12' height='12' rx='1' fill='%23ffffff'/%3E%3Cpath d='M15.5 9.5 L15.5 14.5 L10.5 14.5' fill='none' stroke='%23172b66' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E"); }
+
+.seyes-corner-arc { position: absolute; right: 0; width: 18px; height: 18px; border-color: rgba(148, 163, 184, 0.5); border-style: solid; z-index: 4; }
+.seyes-corner-arc.is-tr { top: 0; border-width: 0 0 1px 1px; border-bottom-left-radius: 18px; }
+.seyes-corner-arc.is-br { bottom: 0; border-width: 1px 0 0 1px; border-top-left-radius: 18px; }
+
+/* ---------- 3. CARNET DE BROUILLON (PAPIER RECYCLÉ CRÈME + AGRAFES) ---------- */
+#notePaperStage.paper-brouillon #noteSheetFrame {
+    border-radius: 3px 6px 6px 3px;
+    background-color: #f2ebd9;
+    background-image:
+        radial-gradient(rgba(120, 102, 74, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(84, 68, 46, 0.14) 0px, rgba(84, 68, 46, 0.03) 26px, transparent 52px);
+    background-size: 16px 16px, 100% 100%;
+    border-left: 4px solid #a83c3c;
+}
+
+#notePaperStage.paper-brouillon #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-brouillon #noteEditor {
+    padding: 94px 36px 72px 116px !important;
+}
+
+.brouillon-top-band {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(180deg, #b83b3b 0%, #992d2d 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px 0 116px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(255, 245, 230, 0.85);
+    text-transform: uppercase;
+}
+
+.brouillon-lines {
+    position: absolute;
+    top: 88px;
+    bottom: 48px;
+    left: 0;
+    right: 0;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(116, 144, 174, 0.44) 0px,
+        rgba(116, 144, 174, 0.44) 1px,
+        transparent 1px,
+        transparent 32px
+    );
+}
+
+.brouillon-margin {
+    position: absolute;
+    top: 30px;
+    bottom: 0;
+    left: 98px;
+    width: 1.5px;
+    background: rgba(186, 76, 82, 0.52);
+}
+
+.brouillon-staples {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background-repeat: no-repeat;
+    background-image:
+        linear-gradient(180deg, #9ca3af, #4b5563),
+        linear-gradient(180deg, #9ca3af, #4b5563);
+    background-size: 3px 38px, 3px 38px;
+    background-position: 2px 240px, 2px 810px;
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- 4. CAHIER À SPIRALE MÉTALLIQUE (PETITS CARREAUX 5x5) ---------- */
+#notePaperStage.paper-cahier_spirale #noteSheetFrame {
+    border-radius: 2px 8px 8px 2px;
+    background-color: #fbfcfe;
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.74),
+        6px 6px 0 -1px #252b38,
+        inset 0 0 0 1px rgba(148, 163, 184, 0.32);
+}
+
+#notePaperStage.paper-cahier_spirale #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-cahier_spirale #noteEditor {
+    padding: 74px 36px 68px 104px !important;
+}
+
+.spirale-wire-strip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 58px;
+    z-index: 5;
+    background-repeat: repeat-y;
+    background-size: 58px 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='34' viewBox='0 0 58 34'%3E%3Crect x='34' y='11' width='12' height='12' rx='2.5' fill='%230b1120' stroke='%2394a3b8' stroke-width='0.9'/%3E%3Cpath d='M0 11 C 14 9, 32 10, 41 14' fill='none' stroke='%23cbd5e1' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M0 19 C 14 17, 32 18, 41 21' fill='none' stroke='%2394a3b8' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M0 10.5 C 14 8.5, 32 9.5, 41 13.5' fill='none' stroke='%23ffffff' stroke-opacity='0.65' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+    filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, 0.4));
+}
+
+.spirale-grid-5x5 {
+    position: absolute;
+    top: 64px;
+    bottom: 36px;
+    left: 66px;
+    right: 22px;
+    background-image:
+        repeating-linear-gradient(180deg, rgba(114, 162, 206, 0.38) 0px, rgba(114, 162, 206, 0.38) 1px, transparent 1px, transparent 16px),
+        repeating-linear-gradient(90deg, rgba(114, 162, 206, 0.38) 0px, rgba(114, 162, 206, 0.38) 1px, transparent 1px, transparent 16px);
+    border: 1px solid rgba(114, 162, 206, 0.42);
+}
+
+.spirale-header-line {
+    position: absolute;
+    top: 32px;
+    left: 104px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding-bottom: 6px;
+}
+
+/* ---------- 5. BLOC-NOTES LEGAL PAD JAUNE AMÉRICAIN ---------- */
+#notePaperStage.paper-bloc_jaune #noteSheetFrame {
+    border-radius: 3px;
+    background-color: #fbf3b8;
+    background-image: radial-gradient(rgba(160, 130, 30, 0.06) 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+#notePaperStage.paper-bloc_jaune #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-bloc_jaune #noteEditor {
+    padding: 108px 36px 68px 128px !important;
+}
+
+.legal-top-binding {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    background: linear-gradient(180deg, #3b171b 0%, #260d10 100%);
+    border-bottom: 3px solid #9a3412;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 90px;
+}
+
+.legal-top-binding::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 1px;
+    border-bottom: 1.5px dashed rgba(120, 96, 30, 0.42);
+}
+
+.legal-rivet {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f5d08a 0%, #a16207 70%, #451a03 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.legal-double-margin {
+    position: absolute;
+    top: 46px;
+    bottom: 0;
+    left: 106px;
+    width: 6px;
+    border-left: 1.4px solid rgba(196, 62, 74, 0.72);
+    border-right: 1.4px solid rgba(196, 62, 74, 0.72);
+}
+
+.legal-lines {
+    position: absolute;
+    top: 102px;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(86, 134, 188, 0.44) 0px,
+        rgba(86, 134, 188, 0.44) 1px,
+        transparent 1px,
+        transparent 32px
+    );
+}
+
+/* ---------- 6. CAHIER D'ÉCOLIER COUSU (GRANDS CARREAUX + COUVERTURE KRAFT) ---------- */
+#notePaperStage.paper-cahier_ecolier #noteSheetFrame {
+    border-radius: 3px 10px 10px 3px;
+    background-color: #faf7ee;
+    border: 5px solid #7c5838;
+    border-left: 16px solid #593d25;
+    box-shadow:
+        0 28px 62px rgba(0, 0, 0, 0.76),
+        inset 24px 0 32px -20px rgba(40, 24, 10, 0.36);
+}
+
+#notePaperStage.paper-cahier_ecolier #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-cahier_ecolier #noteEditor {
+    padding: 96px 36px 72px 136px !important;
+}
+
+.ecolier-stitch {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 4px;
+    z-index: 4;
+    background: repeating-linear-gradient(180deg, transparent 0 28px, #d6c2a5 28px 46px, transparent 46px 76px);
+    opacity: 0.75;
+}
+
+.ecolier-margin {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 120px;
+    width: 1.5px;
+    background: rgba(182, 66, 80, 0.68);
+}
+
+.ecolier-seyes {
+    position: absolute;
+    top: 90px;
+    bottom: 48px;
+    left: 0;
+    right: 0;
+    background-image:
+        repeating-linear-gradient(180deg, rgba(114, 104, 174, 0.5) 0px, rgba(114, 104, 174, 0.5) 1.2px, transparent 1.2px, transparent 32px),
+        repeating-linear-gradient(180deg, transparent 0px, transparent 7.5px, rgba(146, 178, 214, 0.36) 7.5px, rgba(146, 178, 214, 0.36) 8.3px, transparent 8.3px, transparent 15.5px, rgba(146, 178, 214, 0.36) 15.5px, rgba(146, 178, 214, 0.36) 16.3px, transparent 16.3px, transparent 23.5px, rgba(146, 178, 214, 0.36) 23.5px, rgba(146, 178, 214, 0.36) 24.3px, transparent 24.3px, transparent 32px);
+}
+
+.ecolier-vgrid {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 120px;
+    right: 0;
+    background-image: repeating-linear-gradient(90deg, transparent 0 31px, rgba(142, 162, 204, 0.36) 31px 32px);
+}
+
+/* ---------- 7. BLOC TECHNIQUE MILLIMÉTRÉ / ARCHITECTE ---------- */
+#notePaperStage.paper-bloc_millimetre #noteSheetFrame {
+    border-radius: 2px;
+    background-color: #fffbf5;
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.74),
+        inset 0 0 0 1px rgba(217, 119, 6, 0.35);
+}
+
+#notePaperStage.paper-bloc_millimetre #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-bloc_millimetre #noteEditor {
+    padding: 88px 40px 64px 64px !important;
+}
+
+.milli-grid {
+    position: absolute;
+    top: 32px;
+    bottom: 32px;
+    left: 32px;
+    right: 32px;
+    border: 1.5px solid rgba(194, 98, 28, 0.65);
+    background-image:
+        repeating-linear-gradient(180deg, rgba(194, 98, 28, 0.44) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(90deg, rgba(194, 98, 28, 0.44) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(180deg, rgba(217, 119, 6, 0.28) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(217, 119, 6, 0.28) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(180deg, rgba(234, 154, 72, 0.16) 0 1px, transparent 1px 8px),
+        repeating-linear-gradient(90deg, rgba(234, 154, 72, 0.16) 0 1px, transparent 1px 8px);
+}
+
+.milli-cartouche {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    padding: 4px 10px;
+    background: rgba(255, 251, 245, 0.92);
+    border: 1px solid rgba(194, 98, 28, 0.55);
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #9a3412;
+}
+
+/* ---------- 8. CARNET MOLESKINE CUIR NOIR (LIGNÉ IVOIRE + ÉLASTIQUE + RUBAN) ---------- */
+#notePaperStage.paper-moleskine #noteSheetFrame {
+    border-radius: 3px 18px 18px 3px;
+    background-color: #f8f2e0;
+    border: 6px solid #16181e;
+    border-left: 18px solid #101217;
+    box-shadow:
+        0 30px 68px rgba(0, 0, 0, 0.84),
+        inset 28px 0 36px -22px rgba(0, 0, 0, 0.34),
+        inset -2px 0 0 rgba(160, 145, 115, 0.35);
+}
+
+#notePaperStage.paper-moleskine #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-moleskine #noteEditor {
+    padding: 90px 84px 74px 66px !important;
+}
+
+.moleskine-lines {
+    position: absolute;
+    top: 84px;
+    bottom: 52px;
+    left: 44px;
+    right: 68px;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(128, 120, 102, 0.38) 0px,
+        rgba(128, 120, 102, 0.38) 1px,
+        transparent 1px,
+        transparent 32px
+    );
+}
+
+.moleskine-elastic {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 26px;
+    width: 14px;
+    z-index: 4;
+    background: linear-gradient(90deg, #1b1e26 0%, #0d0f14 55%, #232732 100%);
+    box-shadow: -3px 0 9px rgba(0, 0, 0, 0.32), 2px 0 5px rgba(0, 0, 0, 0.28);
+}
+
+.moleskine-ribbon {
+    position: absolute;
+    top: 0;
+    right: 76px;
+    width: 13px;
+    height: 76px;
+    z-index: 4;
+    background: linear-gradient(90deg, #881337 0%, #be123c 50%, #7f1d1d 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    filter: drop-shadow(1px 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- 9. CARNET BULLET JOURNAL (POINTILLÉS DOT GRID 120g) ---------- */
+#notePaperStage.paper-bullet_dot #noteSheetFrame {
+    border-radius: 3px 14px 14px 3px;
+    background-color: #faf8f4;
+    border: 4px solid #334155;
+    border-left: 16px solid #1e293b;
+    box-shadow:
+        0 28px 62px rgba(0, 0, 0, 0.76),
+        inset 22px 0 28px -18px rgba(15, 23, 42, 0.25);
+}
+
+#notePaperStage.paper-bullet_dot #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-bullet_dot #noteEditor {
+    padding: 74px 48px 68px 64px !important;
+}
+
+.bullet-dots {
+    position: absolute;
+    top: 44px;
+    bottom: 44px;
+    left: 44px;
+    right: 36px;
+    background-image: radial-gradient(circle, rgba(71, 85, 105, 0.44) 1.25px, transparent 1.25px);
+    background-size: 24px 32px;
+}
+
+.bullet-page-foot {
+    position: absolute;
+    bottom: 16px;
+    right: 38px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #94a3b8;
+}
+
+/* ---------- 10. CARNET DE VOYAGE CUIR VINTAGE (PARCHEMIN + COUTURE) ---------- */
+#notePaperStage.paper-carnet_cuir #noteSheetFrame {
+    border-radius: 3px 16px 16px 3px;
+    background-color: #f3e6cc;
+    background-image: radial-gradient(ellipse at 50% 50%, rgba(255, 250, 238, 0.55) 0%, rgba(196, 162, 112, 0.28) 100%);
+    border: 6px solid #593116;
+    border-left: 22px solid #47250f;
+    box-shadow:
+        0 30px 66px rgba(0, 0, 0, 0.8),
+        inset 32px 0 38px -20px rgba(62, 32, 10, 0.42),
+        inset 0 0 42px rgba(138, 96, 46, 0.22);
+}
+
+#notePaperStage.paper-carnet_cuir #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-carnet_cuir #noteEditor {
+    padding: 88px 46px 72px 72px !important;
+    color: #2d1e12 !important;
+}
+
+.cuir-stitch-border {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    border: 1.5px dashed rgba(154, 108, 56, 0.4);
+    border-radius: 2px 10px 10px 2px;
+}
+
+.cuir-lines {
+    position: absolute;
+    top: 82px;
+    bottom: 52px;
+    left: 52px;
+    right: 38px;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(138, 100, 56, 0.34) 0px,
+        rgba(138, 100, 56, 0.34) 1px,
+        transparent 1px,
+        transparent 32px
+    );
+}
+
+.cuir-bookmark {
+    position: absolute;
+    top: 0;
+    left: 44px;
+    width: 10px;
+    height: 68px;
+    background: linear-gradient(90deg, #7c2d12, #b45309, #7c2d12);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.38));
+}
+
+/* ---------- 11. CARNET CROQUIS & IDÉES PAPIER KRAFT ---------- */
+#notePaperStage.paper-carnet_kraft #noteSheetFrame {
+    border-radius: 3px 8px 8px 3px;
+    background-color: #d7b78e;
+    background-image:
+        radial-gradient(rgba(74, 48, 22, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(255, 244, 224, 0.12) 1px, transparent 1px);
+    background-size: 13px 13px, 21px 21px;
+    background-position: 0 0, 7px 9px;
+    border: 3px solid #27272a;
+    border-left: 26px solid #18181b;
+    box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.78),
+        inset 24px 0 30px -18px rgba(0, 0, 0, 0.38);
+}
+
+#notePaperStage.paper-carnet_kraft #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-carnet_kraft #noteEditor {
+    padding: 72px 46px 68px 58px !important;
+    color: #1c150e !important;
+}
+
+.kraft-stamp {
+    position: absolute;
+    bottom: 18px;
+    right: 26px;
+    padding: 3px 8px;
+    border: 1px solid rgba(46, 30, 14, 0.45);
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(46, 30, 14, 0.62);
+}
+
+/* ---------- 12. CARNET MÉTHODE CORNELL (NOTES STRATÉGIQUES PRO) ---------- */
+#notePaperStage.paper-carnet_cornell #noteSheetFrame {
+    border-radius: 4px;
+    background-color: #fbfcfd;
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.74),
+        inset 0 0 0 1px rgba(148, 163, 184, 0.34);
+}
+
+#notePaperStage.paper-carnet_cornell #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-carnet_cornell #noteEditor {
+    padding: 110px 36px 128px 232px !important;
+}
+
+.cornell-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 82px;
+    background: linear-gradient(180deg, rgba(30, 58, 138, 0.06) 0%, rgba(30, 58, 138, 0.02) 100%);
+    border-bottom: 2px solid rgba(30, 64, 175, 0.42);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 32px 10px 28px;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: rgba(30, 64, 175, 0.65);
+}
+
+.cornell-cue-col {
+    position: absolute;
+    top: 82px;
+    bottom: 104px;
+    left: 0;
+    width: 212px;
+    background: rgba(241, 245, 249, 0.55);
+    border-right: 2px solid rgba(30, 64, 175, 0.42);
+    padding: 12px 16px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    color: rgba(71, 85, 105, 0.7);
+}
+
+.cornell-lines {
+    position: absolute;
+    top: 104px;
+    bottom: 104px;
+    left: 212px;
+    right: 0;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(148, 163, 184, 0.4) 0px,
+        rgba(148, 163, 184, 0.4) 1px,
+        transparent 1px,
+        transparent 32px
+    );
+}
+
+.cornell-summary {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 104px;
+    background: rgba(241, 245, 249, 0.45);
+    border-top: 2px solid rgba(30, 64, 175, 0.42);
+    padding: 10px 28px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: rgba(30, 64, 175, 0.62);
+}
+
+/* ==========================================================================
+   MOTEUR D'ÉCRITURE MANUSCRITE HUMAINE HYPER-RÉALISTE (STYLO UN PEU PLUS GROS)
+   - Encre réelle absorbée dans les fibres (filtre SVG #mrRealInkFilter)
+   - Trait un peu plus épais (-webkit-text-stroke) + légère variation humaine
+     d'inclinaison, de pression et de rythme d'une ligne à l'autre
+   ========================================================================== */
+#notePaperStage.is-handwriting #noteEditor {
+    --hw-font: 'Caveat', 'Kalam', 'Segoe Print', 'Bradley Hand', cursive;
+    --hw-size: 26px;
+    --hw-weight: 600;
+    --hw-stroke: 0.38px;
+    font-family: var(--hw-font) !important;
+    font-size: var(--hw-size) !important;
+    font-weight: var(--hw-weight) !important;
+    letter-spacing: 0.012em;
+    word-spacing: 0.055em;
+    color: var(--note-ink-color, #22305a) !important;
+    -webkit-text-stroke: var(--hw-stroke) var(--note-ink-color, #22305a);
+    text-shadow:
+        0.35px 0.35px 0.45px rgba(24, 34, 68, 0.28),
+        -0.25px 0.2px 0.3px rgba(34, 48, 90, 0.18);
+    filter: url(#mrRealInkFilter);
+    font-synthesis-weight: none;
+    caret-color: var(--note-ink-color, #22305a);
+}
+
+/* 3 Styles de stylo humain réaliste */
+#notePaperStage.is-handwriting.pen-gel #noteEditor {
+    --hw-font: 'Caveat', 'Kalam', 'Segoe Print', cursive;
+    --hw-size: 27px;
+    --hw-weight: 600;
+}
+
+#notePaperStage.is-handwriting.pen-bille #noteEditor {
+    --hw-font: 'Kalam', 'Caveat', 'Segoe Print', cursive;
+    --hw-size: 21px;
+    --hw-weight: 400;
+    letter-spacing: -0.005em;
+}
+
+#notePaperStage.is-handwriting.pen-plume #noteEditor {
+    --hw-font: 'Caveat', 'Shadows Into Light Two', 'Segoe Print', cursive;
+    --hw-size: 28px;
+    --hw-weight: 700;
+    font-style: italic;
+}
+
+/* 3 Épaisseurs de pointe (défaut = medium 0.8mm "un peu plus gros") */
+#notePaperStage.is-handwriting.nib-fine #noteEditor {
+    --hw-stroke: 0.14px;
+    font-weight: 500 !important;
+}
+
+#notePaperStage.is-handwriting.nib-medium #noteEditor {
+    --hw-stroke: 0.4px;
+}
+
+#notePaperStage.is-handwriting.nib-bold #noteEditor {
+    --hw-stroke: 0.72px;
+    font-weight: 700 !important;
+}
+
+/* Sur papier Kraft, garantir un contraste d'encre naturel lisible */
+#notePaperStage.paper-carnet_kraft.is-handwriting #noteEditor {
+    text-shadow: 0.3px 0.3px 0.4px rgba(20, 14, 8, 0.32);
+}
+
+/* Micro-imperfections organiques de main humaine d'une ligne à l'autre (jamais robotique !) */
+#notePaperStage.is-handwriting #noteEditor > div:nth-child(5n+1),
+#notePaperStage.is-handwriting #noteEditor > p:nth-child(5n+1) {
+    transform: rotate(-0.26deg) translateX(0.5px);
+    transform-origin: left center;
+    opacity: 0.96;
+}
+
+#notePaperStage.is-handwriting #noteEditor > div:nth-child(5n+2),
+#notePaperStage.is-handwriting #noteEditor > p:nth-child(5n+2) {
+    transform: rotate(0.19deg) translateX(-0.6px);
+    transform-origin: left center;
+    opacity: 0.93;
+}
+
+#notePaperStage.is-handwriting #noteEditor > div:nth-child(5n+3),
+#notePaperStage.is-handwriting #noteEditor > p:nth-child(5n+3) {
+    transform: rotate(-0.14deg) translateY(0.5px);
+    transform-origin: left center;
+    opacity: 0.98;
+}
+
+#notePaperStage.is-handwriting #noteEditor > div:nth-child(5n+4),
+#notePaperStage.is-handwriting #noteEditor > p:nth-child(5n+4) {
+    transform: rotate(0.24deg) translateX(1px);
+    transform-origin: left center;
+    opacity: 0.94;
+}
+
+#notePaperStage.is-handwriting #noteEditor > div:nth-child(5n),
+#notePaperStage.is-handwriting #noteEditor > p:nth-child(5n) {
+    transform: rotate(-0.18deg) translateX(-0.4px);
+    transform-origin: left center;
+    opacity: 0.97;
+}
+
+#notePaperStage.paper-blank.is-handwriting #noteEditor {
+    line-height: 1.52 !important;
+    padding: 30px 36px !important;
+}
+
+#notePaperStage.paper-seyes.is-handwriting #noteEditor {
+    padding-top: 100px !important;
+    line-height: 32px !important;
+}
+
+#notePaperStage.is-handwriting #noteEditor h1 {
+    font-size: 33px !important;
+    font-weight: 700 !important;
+    color: var(--note-ink-color, #22305a) !important;
+}
+
+#notePaperStage.is-handwriting #noteEditor h2 {
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    color: var(--note-ink-color, #22305a) !important;
+}
+
+#notePaperStage.is-handwriting #noteEditor h3 {
+    font-size: 27px !important;
+    font-weight: 600 !important;
+    color: var(--note-ink-color, #22305a) !important;
+}
+
+#notePaperStage.is-handwriting #noteEditor:empty::before {
+    content: "Écrivez naturellement au stylo sur votre page…";
+    color: rgba(34, 48, 90, 0.38);
+    -webkit-text-stroke: 0;
+    pointer-events: none;
+}
+
+/* Plein écran Notes */
+body.mr-block-fullscreen #tab-notes #notePaperStage,
+body.notes-fullscreen #tab-notes #notePaperStage {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
+
+.note-page-meta-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-right: 4px;
+    font-size: 0.66rem;
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   CANVA-STYLE INTERACTIVE ELEMENTS LAYER & SIDEBAR DRAWER ON NOTES SHEET
+   ========================================================================== */
+.notes-sheet-workspace-row {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    gap: 12px;
+    position: relative;
+}
+
+/* Couche interactive d'éléments Canva sur la feuille */
+.notes-canvas-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.notes-draw-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#noteSheetFrame.is-drawing-mode .notes-draw-svg {
+    pointer-events: auto;
+    cursor: crosshair;
+    z-index: 12;
+}
+
+#noteSheetFrame.is-drawing-mode #noteEditor {
+    user-select: none;
+}
+
+/* Élément placé librement sur la feuille */
+.nc-el {
+    position: absolute;
+    pointer-events: auto;
+    box-sizing: border-box;
+    cursor: move;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.12s ease;
+}
+
+.nc-el:hover {
+    outline: 1.5px dashed rgba(59, 130, 246, 0.72);
+    outline-offset: 2px;
+}
+
+.nc-el.is-selected {
+    outline: 2px solid #2563eb !important;
+    outline-offset: 2px;
+    z-index: 40 !important;
+}
+
+.nc-el.is-editing {
+    cursor: text;
+    user-select: text;
+}
+
+.nc-el-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.nc-el-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.nc-el-text {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 6px 10px;
+    text-align: center;
+    outline: none;
+    word-break: break-word;
+    line-height: 1.28;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.nc-el-text:focus {
+    cursor: text;
+}
+
+/* Poignées de redimensionnement & rotation style Canva */
+.nc-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #2563eb;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    display: none;
+    z-index: 15;
+}
+
+.nc-el.is-selected .nc-handle,
+.nc-el.is-selected .nc-rotate-handle {
+    display: block;
+}
+
+.nc-handle.h-nw { top: -6px; left: -6px; cursor: nwse-resize; }
+.nc-handle.h-ne { top: -6px; right: -6px; cursor: nesw-resize; }
+.nc-handle.h-sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+.nc-handle.h-se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+
+.nc-rotate-handle {
+    position: absolute;
+    bottom: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid #2563eb;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    display: none;
+    z-index: 15;
+}
+
+/* Barre contextuelle flottante Canva au-dessus de l'élément sélectionné */
+.nc-ctx-bar {
+    position: fixed;
+    z-index: 10090;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    background: rgba(10, 15, 28, 0.96);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    color: #f8fafc;
+}
+
+.nc-ctx-bar.is-open {
+    display: inline-flex;
+}
+
+.nc-ctx-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    padding: 0;
+}
+
+.nc-ctx-swatch:hover {
+    transform: scale(1.16);
+    border-color: #ffffff;
+}
+
+.nc-ctx-sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(148, 163, 184, 0.25);
+    margin: 0 2px;
+}
+
+.nc-ctx-btn {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.nc-ctx-btn:hover {
+    background: rgba(37, 99, 235, 0.3);
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.nc-ctx-btn.is-del:hover {
+    background: rgba(220, 38, 38, 0.35);
+    border-color: #f87171;
+    color: #fecaca;
+}
+
+.nc-ctx-range {
+    width: 58px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+/* Styles réalistes des éléments (Post-its, Tampons, Modules, Washi Tape, Cadres Photo) */
+.nc-sticky {
+    width: 100%;
+    height: 100%;
+    padding: 16px 12px 12px;
+    border-radius: 2px 2px 14px 2px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22), 0 2px 4px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.nc-sticky::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 48px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.nc-sticky .nc-el-text {
+    text-align: left;
+    font-family: 'Caveat', 'Kalam', cursive;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1f2937;
+    padding: 0;
+}
+
+.nc-washi {
+    width: 100%;
+    height: 100%;
+    opacity: 0.78;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    clip-path: polygon(2% 0%, 98% 2%, 100% 35%, 97% 68%, 100% 100%, 2% 98%, 0% 66%, 3% 32%);
+}
+
+.nc-stamp {
+    width: 100%;
+    height: 100%;
+    border: 3px solid currentColor;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 2px transparent;
+    opacity: 0.85;
+    filter: url(#mrRealInkFilter);
+}
+
+.nc-module-card {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(37, 99, 235, 0.35);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #0f172a;
+    overflow: hidden;
+}
+
+.nc-mod-kicker {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2563eb;
+}
+
+.nc-mod-big {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #0f172a;
+    outline: none;
+    line-height: 1.1;
+}
+
+.nc-mod-sub {
+    font-size: 0.72rem;
+    color: #475569;
+    outline: none;
+}
+
+.nc-prog-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.nc-prog-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    transition: width 0.2s ease;
+}
+
+.nc-photo-frame {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 8px 8px 24px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.nc-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+}
+
+.nc-photo-upload-btn {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px dashed #3b82f6;
+    background: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Panneau latéral Canva des Éléments (droite de la feuille) */
+.notes-elements-drawer {
+    width: 288px;
+    min-width: 268px;
+    max-width: 300px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, #0d1424 0%, #070b15 100%);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    color: #f8fafc;
+}
+
+.notes-elements-drawer.is-open {
+    display: flex;
+}
+
+.ned-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #10192d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.ned-head strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ned-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.ned-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.ned-search-wrap {
+    padding: 8px 10px 6px;
+    flex-shrink: 0;
+}
+
+.ned-search {
+    width: 100%;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: #080d18;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.74rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.ned-search:focus {
+    border-color: #3b82f6;
+}
+
+.ned-draw-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.ned-draw-btn {
+    height: 25px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.67rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ned-draw-btn:hover {
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.ned-draw-btn.is-active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.ned-cats {
+    display: flex;
+    gap: 4px;
+    padding: 7px 10px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+.ned-cat-pill {
+    height: 23px;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: transparent;
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 0.65rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ned-cat-pill.is-active {
+    background: rgba(37, 99, 235, 0.24);
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.ned-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ned-sec-lbl {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 6px;
+}
+
+.ned-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ned-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 62px;
+    padding: 7px 4px;
+    border-radius: 7px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: #10192d;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.ned-item:hover {
+    transform: translateY(-1px);
+    border-color: #60a5fa;
+    background: #172542;
+    color: #ffffff;
+}
+
+.ned-item-ico {
+    width: 28px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.ned-item-ico svg {
+    width: 24px;
+    height: 22px;
+}
+
+/* ==========================================================================
+   MODE PLEIN ÉCRAN FEUILLE ENTIÈRE (FEUILLE VISIBLE DE HAUT EN BAS EN 1 CLIC)
+   ========================================================================== */
+.notes-sheet-fs-bar {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10085;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: rgba(10, 15, 28, 0.94);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(12px);
+    color: #f8fafc;
+}
+
+body.mr-note-sheet-fullscreen .notes-sheet-fs-bar {
+    display: inline-flex;
+}
+
+body.mr-note-sheet-fullscreen #sidebarLeft,
+body.mr-note-sheet-fullscreen .header,
+body.mr-note-sheet-fullscreen .tabs-nav,
+body.mr-note-sheet-fullscreen .mr-block-fs-btn,
+body.mr-note-sheet-fullscreen .fb-sidebar-reopen-btn,
+body.mr-note-sheet-fullscreen #tab-notes > .card > .card-header,
+body.mr-note-sheet-fullscreen #tab-notes #notesUnifiedRibbon,
+body.mr-note-sheet-fullscreen #tab-notes #notesSidebar,
+body.mr-note-sheet-fullscreen #tab-notes #notesToolbar,
+body.mr-note-sheet-fullscreen #tab-notes #notePageHeader {
+    display: none !important;
+}
+
+/* ==========================================================================
+   BANDE SUPÉRIEURE FINE & CONTEXTUELLE (HORS FEUILLE) POUR NOTES
+   ========================================================================== */
+#tab-notes > .card {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#tab-notes .notes-unified-ribbon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    padding: 4px 12px 4px 32px !important;
+    margin: 0 !important;
+    background: #080c15 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+}
+
+#tab-notes .notes-unified-ribbon.has-open-page .notes-ribbon-brand {
+    display: none !important;
+}
+
+#tab-notes .notes-ribbon-brand h2 {
+    margin: 0 !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    color: #f1f5f9 !important;
+    white-space: nowrap !important;
+}
+
+#tab-notes .notes-ribbon-brand .section-icon-svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+#tab-notes .notes-ribbon-doc {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+}
+
+#tab-notes .notes-rib-title {
+    flex: 0 1 220px !important;
+    min-width: 110px !important;
+    height: 28px !important;
+    padding: 0 9px !important;
+    font-size: 0.86rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 6px !important;
+    box-sizing: border-box !important;
+}
+
+#tab-notes .notes-rib-title:focus {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(96, 165, 250, 0.55) !important;
+    outline: none !important;
+}
+
+#tab-notes .notes-rib-folder {
+    flex: 0 0 138px !important;
+    width: 138px !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    color: #e2e8f0 !important;
+    background: #0d1322 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 6px !important;
+    box-sizing: border-box !important;
+}
+
+#tab-notes .notes-rib-tags {
+    flex: 1 1 130px !important;
+    min-width: 90px !important;
+    max-width: 240px !important;
+    height: 28px !important;
+    padding: 0 9px !important;
+    font-size: 0.75rem !important;
+    color: #cbd5e1 !important;
+    background: #0b101d !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 6px !important;
+    box-sizing: border-box !important;
+}
+
+#tab-notes .notes-rib-tags:focus {
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    outline: none !important;
+}
+
+#tab-notes .notes-rib-date {
+    font-size: 0.69rem !important;
+    color: #64748b !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    flex: 0 1 auto !important;
+    max-width: 205px !important;
+}
+
+#tab-notes .notes-rib-del-btn {
+    height: 28px !important;
+    width: 28px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    background: rgba(220, 38, 38, 0.14) !important;
+    border: 1px solid rgba(248, 113, 113, 0.34) !important;
+    color: #fca5a5 !important;
+    font-size: 0.78rem !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+
+#tab-notes .notes-rib-del-btn:hover {
+    background: rgba(220, 38, 38, 0.35) !important;
+    border-color: rgba(248, 113, 113, 0.7) !important;
+    color: #ffffff !important;
+}
+
+#tab-notes .notes-ribbon-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    padding-left: 8px !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+#tab-notes .notes-unified-ribbon:not(.has-open-page) .notes-ribbon-actions {
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+
+#tab-notes .notes-rib-btn {
+    height: 28px !important;
+    padding: 0 10px !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+}
+
+#tab-notes .notes-rib-btn-dl {
+    background: rgba(37, 99, 235, 0.16) !important;
+    color: #93c5fd !important;
+    border: 1px solid rgba(59, 130, 246, 0.42) !important;
+}
+
+#tab-notes .notes-rib-btn-dl:hover {
+    background: rgba(37, 99, 235, 0.32) !important;
+    color: #ffffff !important;
+}
+
+#tab-notes .notes-workspace-body {
+    padding: 8px 10px 8px 10px !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+}
+
+#tab-notes .notes-editor-column {
+    gap: 6px !important;
+}
+
+@media (max-width: 1180px) {
+    #tab-notes .notes-rib-date {
+        display: none !important;
+    }
+}
+
+body.mr-note-sheet-fullscreen main,
+body.mr-note-sheet-fullscreen #tab-notes,
+body.mr-note-sheet-fullscreen #tab-notes > .card,
+body.mr-note-sheet-fullscreen #tab-notes .notes-workspace-body,
+body.mr-note-sheet-fullscreen #tab-notes .notes-editor-column,
+body.mr-note-sheet-fullscreen #tab-notes .notes-sheet-workspace-row {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    z-index: 9600 !important;
+    background: #060a14 !important;
+}
+
+body.mr-note-sheet-fullscreen #tab-notes .notes-sheet-workspace-row {
+    display: flex !important;
+    padding-top: 52px !important;
+    box-sizing: border-box !important;
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #notePaperStage {
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 12px 24px 28px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow: auto !important;
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #notePaperStage.is-fit-whole {
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+    padding: 10px 20px 14px !important;
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #noteSheetFrame {
+    transform-origin: top center;
+    transition: transform 0.18s ease;
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #notePaperStage.paper-blank #noteSheetFrame {
+    max-width: 820px !important;
+    min-height: 1060px !important;
+    width: 820px !important;
+    flex: 0 0 auto !important;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.78);
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #noteElementsDrawer {
+    height: calc(100vh - 64px) !important;
+    margin: 0 12px 12px 0 !important;
+    border-radius: 10px !important;
+}
+
+.nsfs-btn {
+    height: 27px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.71rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nsfs-btn:hover {
+    background: rgba(37, 99, 235, 0.25);
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.nsfs-btn.is-active {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.nsfs-btn.is-exit {
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fca5a5;
+}
+
+.nsfs-btn.is-exit:hover {
+    background: rgba(220, 38, 38, 0.28);
+    color: #ffffff;
+}
+
+.nsfs-zoom-lbl {
+    min-width: 40px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #93c5fd;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   STUDIO DE TÉLÉCHARGEMENT NOTES (PDF DIRECT, VECTORIEL, PNG, WORD, HTML, MD, TXT, JSON)
+   ========================================================================== */
+.note-page-dl-btn {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin-left: 4px;
+    border-radius: 4px;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    background: rgba(37, 99, 235, 0.12);
+    color: #93c5fd;
+    font-size: 0.68rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0.72;
+    transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.note-page-dl-btn:hover {
+    opacity: 1;
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.notes-exp-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10095;
+    background: rgba(3, 7, 16, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.notes-exp-dialog {
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    border-radius: 14px;
+    background: #0a0f1c;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.notes-exp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #0e1629;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notes-exp-head h3 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+.notes-exp-head p {
+    margin: 2px 0 0;
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.notes-exp-target-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #080d18;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-wrap: wrap;
+}
+
+.notes-exp-sel-wrap {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.notes-exp-sel-wrap > span {
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+}
+
+.notes-exp-select {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #10192d;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.notes-exp-select:focus {
+    border-color: #3b82f6;
+}
+
+.notes-exp-meta-pill {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 6px;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    color: #bfdbfe;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.notes-exp-grid {
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    overflow-y: auto;
+}
+
+.notes-exp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.13s ease, border-color 0.13s ease, background-color 0.13s ease, box-shadow 0.13s ease;
+}
+
+.notes-exp-card:hover {
+    transform: translateY(-1px);
+    border-color: #60a5fa;
+    background: #16223d;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+
+.notes-exp-card.is-featured {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+.notes-exp-card-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.notes-exp-ico {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.notes-exp-card-top strong {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #f8fafc;
+    flex: 1 1 auto;
+}
+
+.notes-exp-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.notes-exp-desc {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    line-height: 1.35;
+}
+
+.notes-exp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 18px;
+    background: #080d18;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+}
+
+.notes-exp-opt-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.73rem;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.notes-exp-opt-chk input {
+    width: 14px;
+    height: 14px;
+    accent-color: #2563eb;
+}
+
+.notes-exp-all-btn {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.notes-exp-all-btn:hover {
+    border-color: #60a5fa;
+    color: #ffffff;
+    background: rgba(37, 99, 235, 0.2);
+}
+
+@media (max-width: 640px) {
+    .notes-exp-grid {
+        grid-template-columns: 1fr;
+    }
+}

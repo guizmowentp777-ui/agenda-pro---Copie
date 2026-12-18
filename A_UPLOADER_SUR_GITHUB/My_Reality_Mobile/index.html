@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Reality">
+  <title>My Reality · Mobile OS</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens-and-base.css">
+  <link rel="stylesheet" href="./css/launcher-and-wave.css">
+</head>
+<body class="mros-body">
+  <!-- Cadre d'aperçu PC optionnel (automatiquement plein écran sur téléphone Android/iOS) -->
+  <div id="mrosDesktopStage" class="mros-desktop-stage">
+    <div id="mrosDesktopToolbar" class="mros-desktop-toolbar" aria-label="Contrôles d'aperçu mobile">
+      <div class="mros-dt-left">
+        <span class="mros-dt-dot"></span>
+        <span class="mros-dt-title">MY REALITY · ANDROID OS</span>
+        <span class="mros-dt-sep">/</span>
+        <span id="mrosDesktopFps" class="mros-dt-fps">60 FPS</span>
+      </div>
+      <div class="mros-dt-right">
+        <button type="button" id="mrosBtnReturnHome" class="mros-dt-btn" title="Retour au lanceur tactile">Accueil</button>
+      </div>
+    </div>
+
+    <!-- Châssis Smartphone Android bord à bord -->
+    <div id="mrosDeviceShell" class="mros-device-shell" role="application" aria-label="My Reality Mobile OS">
+      <!-- Caméra poinçon discrète en mode aperçu PC uniquement -->
+      <div class="mros-punchhole" aria-hidden="true"></div>
+
+      <!-- Barre d'état Android minimaliste monochrome -->
+      <div id="mrosStatusBar" class="mros-statusbar">
+        <div class="mros-sb-left">
+          <span id="mrosSbClock" class="mros-sb-clock">02:30</span>
+          <span id="mrosSbBrief" class="mros-sb-brief">LOCAL</span>
+        </div>
+        <div class="mros-sb-right" aria-hidden="true">
+          <span id="mrosSbTasksPill" class="mros-sb-pill">0</span>
+          <svg class="mros-sb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M2 12.5h1.5v-2.5H2zM6 12.5h1.5v-5H6zM10 12.5h1.5v-7.5H10zM14 12.5h1.5v-10H14z" fill="currentColor" stroke="none"/>
+          </svg>
+          <svg class="mros-sb-ico mros-sb-bat" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="1" y="1.5" width="17" height="9" rx="2"/>
+            <rect x="3" y="3.5" width="12" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+            <path d="M20 4.2v3.6" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ÉCRAN D'ACCUEIL : LANCEUR FUTURISTE MONOCHROME + MAINS SQUELETTIQUES + VAGUE AU POUCE -->
+      <div id="mrosLauncherView" class="mros-launcher-view is-active" aria-label="Lanceur principal">
+        <!-- Fond artistique anatomique : mains squelettiques blanches sur #080808 -->
+        <canvas id="mrosHandsCanvas" class="mros-hands-canvas" aria-hidden="true"></canvas>
+
+        <!-- En-tête typographique vertical haut-gauche (fidèle à la capture 1) -->
+        <div id="mrosVerticalHeader" class="mros-vertical-header" aria-live="polite">
+          <div id="mrosVhMetaLeft" class="mros-vh-meta-left">MY REALITY · SYSTÈME LOCAL</div>
+          <div id="mrosVhDay" class="mros-vh-day">C'EST JEUDI</div>
+          <div id="mrosVhMetaRight" class="mros-vh-meta-right">10 DÉCEMBRE 2026 · 0 VICTOIRES</div>
+        </div>
+
+        <!-- Colonne verticale transparente des applications à gauche -->
+        <div id="mrosAppListViewport" class="mros-applist-viewport">
+          <div id="mrosAppListTrack" class="mros-applist-track" role="listbox" aria-label="Applications My Reality"></div>
+        </div>
+
+        <!-- Zone tactile du pouce (bord droit / centre-droit) + vague circulaire + loupe dynamique -->
+        <div id="mrosThumbZone" class="mros-thumb-zone" aria-label="Zone de navigation tactile au pouce">
+          <!-- Arc circulaire dynamique de repères qui épouse le pouce (fidèle à la capture 2) -->
+          <div id="mrosThumbArc" class="mros-thumb-arc" aria-hidden="true"></div>
+          <!-- Halo / onde elliptique organique centrée sur la position du doigt -->
+          <div id="mrosThumbWaveAura" class="mros-thumb-wave-aura" aria-hidden="true"></div>
+          <!-- Bulle loupe magnétique indiquant l'application focalisée -->
+          <div id="mrosThumbMagnifier" class="mros-thumb-magnifier" aria-hidden="true">
+            <span id="mrosMagGlyph" class="mros-mag-glyph">A</span>
+            <span id="mrosMagLabel" class="mros-mag-label">Agenda</span>
+          </div>
+          <!-- Anneau de confirmation déclenché exactement au relâchement du pouce -->
+          <div id="mrosConfirmBurst" class="mros-confirm-burst" aria-hidden="true"></div>
+          <!-- Rail discret d'index vertical au repos -->
+          <div id="mrosIdleIndexRail" class="mros-idle-index-rail" aria-hidden="true"></div>
+        </div>
+
+        <!-- Indicateur gestuel discret en bas -->
+        <div id="mrosLauncherFooter" class="mros-launcher-footer">
+          <span class="mros-lf-dot"></span>
+          <span id="mrosLauncherHint" class="mros-lf-text">Glissez le pouce à droite · Relâchez pour ouvrir</span>
+        </div>
+
+        <!-- Garde de verrouillage portrait strict sur le Home (empêche tout mode paysage sur l'accueil) -->
+        <div id="mrosPortraitGuard" class="mros-portrait-guard" aria-hidden="true" role="alert">
+          <div class="mros-pg-card">
+            <div class="mros-pg-ico" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="11" y="4" width="14" height="26" rx="3"/>
+                <line x1="16" y1="26.5" x2="20" y2="26.5"/>
+                <path d="M5 18a13 13 0 0 1 3-8.4"/>
+                <polyline points="5.2 9.5 8.2 9.4 8.3 12.4"/>
+              </svg>
+            </div>
+            <div class="mros-pg-title">PORTRAIT VERROUILLÉ</div>
+            <div class="mros-pg-sub">L'accueil My Reality reste strictement en mode vertical. Redressez votre appareil.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENEUR DU LOGICIEL PC RÉEL EN PAYSAGE BORD À BORD (ANIMATION 1.0s SANS SACCADE) -->
+      <div id="mrosModuleStage" class="mros-module-stage is-real-host" aria-hidden="true">
+        <iframe
+          id="mrosRealAppFrame"
+          class="mros-real-app-frame"
+          title="My Reality — Logiciel complet adapté mobile"
+          allow="autoplay; clipboard-read; clipboard-write"
+        ></iframe>
+        <!-- Logo maison continu en bas à droite pour revenir au Home -->
+        <button
+          type="button"
+          id="mrosFloatingHomeBtn"
+          class="mros-floating-home-btn"
+          title="Retour à l'accueil Home"
+          aria-label="Retour à l'accueil Home"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 10.8L12 3.8l8.5 7"/>
+            <path d="M5.8 9.6V19.5a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.6"/>
+            <path d="M9.8 20.5v-5.6h4.4v5.6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- FEUILLE MODALE / BOTTOM SHEET MONOCHROME -->
+      <div id="mrosSheetBackdrop" class="mros-sheet-backdrop" aria-hidden="true">
+        <div id="mrosSheetPanel" class="mros-sheet-panel" role="dialog" aria-modal="true">
+          <div class="mros-sheet-grabber" aria-hidden="true"></div>
+          <div class="mros-sheet-head">
+            <span id="mrosSheetTitle" class="mros-sheet-title">Édition</span>
+            <button type="button" id="mrosSheetCloseBtn" class="mros-sheet-close" aria-label="Fermer">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <line x1="3.5" y1="3.5" x2="12.5" y2="12.5"/>
+                <line x1="12.5" y1="3.5" x2="3.5" y2="12.5"/>
+              </svg>
+            </button>
+          </div>
+          <div id="mrosSheetBody" class="mros-sheet-body"></div>
+          <div id="mrosSheetFoot" class="mros-sheet-foot"></div>
+        </div>
+      </div>
+
+      <!-- TOAST SYSTEME MONOCHROME -->
+      <div id="mrosToastHost" class="mros-toast-host" aria-live="polite"></div>
+
+      <!-- BARRE DE GESTE ANDROID BAS -->
+      <div class="mros-home-indicator" id="mrosHomeIndicator" title="Retour au lanceur">
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS DU LANCEUR OLED & PONT VERS LE LOGICIEL PC RÉEL ADAPTÉ -->
+  <script src="./js/icons.js"></script>
+  <script src="./js/artwork-hands.js"></script>
+  <script src="./js/store-and-sync.js"></script>
+  <script src="./js/thumb-wave-engine.js"></script>
+  <script src="./js/launcher-ui.js"></script>
+  <script src="./js/app-main.js"></script>
+</body>
+</html>

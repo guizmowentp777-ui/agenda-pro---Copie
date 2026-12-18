@@ -1,0 +1,320 @@
+MY REALITY — Document de centralisation des idées et projets
+Objectif : organiser toutes les idées exprimées, les classer par domaine et préciser les fonctionnalités envisagées, sans inventer de nouveaux projets ni présenter les idées non validées comme des décisions définitives.
+
+1. AGENDA MY REALITY
+1.1 Compteur principal de temps
+Créer un compteur général situé en haut à droite de l'agenda.
+
+Objectif quotidien : 3 heures.
+
+Fonctionnement :
+- Chaque seconde écoulée pendant un sprint est automatiquement comptabilisée.
+- Le temps des sprints est ajouté au compteur principal.
+- Exemple : un sprint de 10 secondes ajoute 10 secondes au compteur.
+- Le compteur principal additionne les temps de toutes les sessions.
+- Affichage du temps réalisé et du temps restant.
+- Barre de progression quotidienne.
+- Affichage du pourcentage d'avancement.
+- Historique de progression par journée.
+- Indication lorsque les 3 heures quotidiennes sont atteintes.
+1.2 Refonte graphique
+Passer l'intégralité de l'agenda en thème sombre.
+
+Cela concerne principalement :
+- L'arrière-plan général.
+- Les différentes pages.
+- Les menus.
+- Les panneaux.
+- Les catégories.
+- Les fenêtres et espaces de travail.
+L'objectif est d'avoir un thème sombre cohérent sur l'ensemble de l'application.
+1.3 Modification des catégories
+- Supprimer la catégorie « Sprints OKR ».
+- Supprimer la catégorie « Activité PC ».
+- Remplacer « Activité PC » par une catégorie « Notes » beaucoup plus complète.
+- Repenser la catégorie « Roue de la vie » pour en faire un système de progression spirituelle.
+
+2. CATÉGORIE NOTES — ESPACE DE CRÉATION
+Créer un espace documentaire avancé, inspiré de LibreOffice et Canva.
+
+L'objectif est de pouvoir écrire, organiser et compléter tous les projets directement dans l'agenda.
+Fonctionnalités souhaitées
+- Création de documents.
+- Ajout de pages.
+- Suppression de pages.
+- Pages libres.
+- Écriture et mise en forme du texte.
+- Ajout d'images.
+- Ajout d'éléments graphiques.
+- Organisation des documents.
+- Classement par projet.
+- Possibilité de compléter et modifier les documents.
+Système de notes interactives
+Créer un outil permettant d'afficher des citations ou des phrases auxquelles l'utilisateur peut répondre.
+
+Fonctionnement :
+- Une citation apparaît dans l'agenda.
+- L'utilisateur peut écrire une réponse.
+- Il peut laisser une note personnelle.
+- La réponse est enregistrée.
+- Les réflexions peuvent être retrouvées ultérieurement.
+
+3. ROUE DE LA VIE — PROGRESSION SPIRITUELLE
+Transformer complètement cette catégorie.
+
+Ne plus utiliser le système classique basé sur les habitudes de vie.
+
+Créer un système permettant de suivre son évolution dans différents domaines spirituels et personnels.
+Domaines identifiés
+Spiritualité
+- Niveau de spiritualité.
+- Exploration des concepts spirituels.
+- Compréhension de différentes philosophies.
+Abondance
+- Rapport à l'abondance.
+- Évolution personnelle autour de cette notion.
+Manifestation
+- Apprentissage de la manifestation.
+- Développement des intentions.
+- Exercices et réflexions.
+Conscience
+- Compréhension de la conscience.
+- Exploration de la connaissance de soi.
+Rêves lucides
+- Apprentissage du rêve lucide.
+- Exploration des expériences liées aux rêves.
+Lois de l'univers
+
+- Étude et exploration des différentes lois et philosophies associées à l'univers.
+
+Ego
+- Compréhension de son ego.
+- Communication intérieure.
+- Exercices d'introspection.
+Chaque domaine doit pouvoir être développé progressivement.
+
+4. PROJET MAJEUR — ÉCOLE DE DÉVELOPPEMENT DES CAPACITÉS HUMAINES
+Projet important à approfondir avant le développement
+L'idée principale est de créer une école destinée à accompagner les individus dans le développement de leurs capacités humaines.
+
+Le concept repose sur plusieurs sujets :
+- Rêves lucides.
+- Conscience de soi.
+- Spiritualité.
+- Manifestation.
+- Abondance.
+- Lois de l'univers.
+- Compréhension de l'ego.
+Fonctionnement envisagé
+Créer un programme d'apprentissage progressif directement intégré à MY REALITY.
+
+L'utilisateur pourrait recevoir régulièrement des cours sur différents sujets.
+
+Organisation envisagée :
+- Cours organisés par niveau.
+- Apprentissage progressif.
+- Contenus réguliers.
+- Exercices pratiques.
+- Suivi de progression.
+- Découverte de nouveaux sujets.
+- Développement continu des connaissances.
+L'objectif est que les cours deviennent une partie intégrante de l'utilisation quotidienne de l'agenda.
+
+Point à approfondir : construire le programme pédagogique, définir les niveaux et déterminer comment accompagner réellement l'utilisateur avant de commencer à coder cette fonctionnalité.
+
+5. OUTILS INTÉGRÉS À L'AGENDA
+5.1 Outil de communication intérieure : parler à son ego
+Créer un outil permettant de communiquer avec son ego et de diriger ses réflexions.
+
+Objectif :
+- Dialoguer avec son ego.
+- Explorer ses pensées.
+- Développer une communication intérieure.
+- Organiser ses réflexions.
+- Centraliser les échanges.
+5.2 CRM
+Intégrer un CRM directement dans la catégorie des outils.
+
+Fonctionnalités envisagées :
+- Gestion des prospects.
+- Suivi des clients.
+- Organisation des contacts.
+- Suivi commercial.
+- Gestion des ventes.
+- Suivi des opportunités.
+5.3 Générateur de mandalas et géométrie sacrée
+Remplacer la catégorie actuelle « Fleurs et plantes ».
+
+Créer un outil permettant de générer des mandalas et des compositions géométriques sacrées.
+
+Objectif : proposer une activité créative en rapport avec l'univers visuel et spirituel de MY REALITY.
+5.4 Stockage personnel
+Créer un espace de stockage intégré à l'agenda.
+
+Éléments identifiés :
+- Images.
+- Mots de passe.
+- Autres informations personnelles à définir.
+5.5 Compétences
+Créer une catégorie consacrée aux compétences.
+
+Permettre de centraliser les compétences acquises et celles à développer.
+
+6. PROJETS PERSONNELS ET COMMERCIAUX
+6.1 Projet textile — Boutique de jeans et pantalons
+Éléments à étudier :
+- Boutique de jeans.
+- Fermetures éclair.
+- Recherche d'une machine à coudre.
+- Modification de pantalons.
+- Recherche de fermetures et accessoires.
+- Personnalisation des vêtements.
+6.2 Moyen de déplacement
+Rechercher et organiser un projet de moyen de déplacement.
+6.3 Achat-revente intelligent
+Développer une activité d'achat-revente sur Leboncoin.
+
+Idées :
+- Identifier des produits intéressants.
+- Trouver des opportunités commerciales.
+- Étudier la possibilité de revendre sans avoir acheté préalablement le produit.
+- Organiser les ventes.
+- Créer un CRM pour gérer l'activité.
+6.4 Application mobile
+Développer un projet d'application mobile.
+
+Le concept reste à définir.
+6.5 Projet informatique — Abri et redirection PC
+Projet comprenant :
+- Un abri ou une installation informatique.
+- Un système de lien ou de redirection vers le PC.
+- Budget estimé : 1 900 €.
+6.6 Tiny house — Autonomie énergétique
+Étudier les équipements nécessaires à l'alimentation électrique de la Tiny House.
+
+Éléments identifiés :
+- Panneaux solaires.
+- Onduleur.
+- Batteries.
+- Installation énergétique.
+- Alimentation des appareils du quotidien.
+
+7. BOUTIQUE DE TABLEAUX IMPRIMÉS ET ACTIVITÉ COMMERCIALE
+Reprendre le projet de boutique de tableaux imprimés spirituels.
+Concept initial
+Créer des tableaux décoratifs avec de belles phrases et citations inspirantes, notamment des phrases adaptées aux tendances TikTok.
+Évolution envisagée
+Ne pas limiter la boutique aux tableaux spirituels.
+
+Étudier la possibilité de créer une boutique plus large, capable de s'adapter à différents publics et à différentes publicités Facebook.
+Travail à réaliser
+- Trouver un concept commercial intéressant.
+- Définir les produits.
+- Étudier les publics ciblés.
+- Trouver un imprimeur.
+- Étudier l'impression à la demande.
+- Trouver un prestataire capable d'imprimer et de livrer directement.
+- Étudier la vente sur Vinted et Leboncoin.
+- Étudier la possibilité de compléter la boutique avec d'autres produits.
+
+8. IDENTITÉ ET ORGANISATION DE MY REALITY
+8.1 Paramètres
+Ajouter une photo pour personnaliser la catégorie des paramètres.
+
+Revoir la présentation générale de cette catégorie.
+8.2 Navigation entre les catégories
+Repenser le système d'accroche et de navigation entre les différentes catégories.
+
+Objectifs :
+- Faciliter les changements de catégorie.
+- Organiser les espaces.
+- Rendre les projets accessibles.
+- Améliorer la rédaction et le classement des projets.
+- Éviter une interface désorganisée.
+8.3 Organisation des projets
+L'agenda doit permettre de retrouver facilement :
+- Les projets personnels.
+- Les projets commerciaux.
+- Les idées.
+- Les notes.
+- Les informations importantes.
+- Les objectifs.
+- Les compétences.
+
+9. COMMERCIALISATION DE L'AGENDA
+Développer MY REALITY comme un produit numérique commercialisable.
+Objectifs
+- Vendre l'agenda à un prix accessible.
+- Utiliser son prix attractif comme moyen de faire connaître le produit.
+- Développer une stratégie commerciale.
+- Proposer une version Premium.
+- Intégrer des fonctionnalités supplémentaires dans l'offre Premium.
+Boutique et publicité
+- Développer une identité commerciale.
+- Créer des publicités Facebook.
+- Utiliser TikTok pour présenter le concept.
+- Montrer les fonctionnalités de l'agenda.
+- Développer une stratégie de vente.
+- Étudier les différentes offres commerciales.
+
+10. PRIORITÉS DE TRAVAIL
+Voici l'ordre de traitement proposé à partir des idées exprimées.
+Priorité	Projet	Travail à réaliser
+1	Agenda	Compteur principal et sprints
+2	Design	Thème sombre complet
+3	Catégories	Suppressions et réorganisation
+4	Notes	Espace documentaire avancé
+5	Roue de la vie	Système spirituel évolutif
+6	École numérique	Programme pédagogique à concevoir
+7	Outils	Ego, CRM, mandalas, stockage
+8	Projets	Textile, achat-revente, application
+9	Énergie	Tiny house et panneaux solaires
+10	Boutique	Tableaux imprimés et autres produits
+11	Commercialisation	Vente de MY REALITY et Premium
+
+
+11. VISION FINALE
+MY REALITY doit devenir un agenda numérique qui dépasse la simple organisation du temps.
+
+Il doit réunir trois dimensions principales :
+
+Organisation : gérer son quotidien, son temps, ses projets et ses objectifs.
+
+Évolution : développer ses connaissances, explorer sa spiritualité, comprendre sa conscience et progresser personnellement.
+
+Création : développer des idées, organiser des activités commerciales, construire des projets et exploiter ses compétences.
+
+L'ambition est de réunir ces dimensions dans un seul environnement numérique cohérent, accessible et commercialisable.
+
+Principe central : MY REALITY doit permettre de transformer ses pensées, ses ambitions et ses idées en actions concrètes.
+
+
+info :Au lieu de mettre ta clé API dans ton code, tu laisses l'utilisateur coller sa propre clé (par exemple une clé gratuite d'une plateforme qui propose un free tier ou sa propre clé) dans les paramètres de l'agenda, stockée uniquement dans son localStorage.
+
+Avantage : Tu peux proposer une IA puissante dans ton interface sans jamais payer la consommation de tes utilisateurs.
+
+Limite réelle : C'est un peu plus technique pour un public grand public qui ne sait pas ce qu'est une clé API. agent ia qui on dans les note il son prompté spirituelle pour qui soit fait pour propulser vraiment lactivité il doit aider aganet qui redige ect des mail des LinkedIn tout depuis l'appli on peux dans l'aaplication prompt notre agent et tout faut voir si avec le tuto abonement ilimité lia que jai telecharger en local je peux la prendre et la metre dans mon code creee plein de truck 
+
+pas oublier de faire mes carte plein sur feuille  en couleur pour ensuite bien ls coller sur des feuille cartoner 
+a
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

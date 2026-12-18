@@ -1,0 +1,33 @@
+======================================================================
+MY REALITY — DOSSIER PRÊT À UPLOADER SUR GITHUB (ZERO ERREUR)
+======================================================================
+
+TOUT CE QUI SE TROUVE À L'INTÉRIEUR DE CE DOSSIER ("A_UPLOADER_SUR_GITHUB")
+DOIT ÊTRE IMPORTÉ DIRECTEMENT À LA RACINE DE TON DÉPÔT GITHUB :
+
+  - .nojekyll
+  - index.html
+  - My_Reality_Mobile/
+  - Mon_Systeme_De_Vie/
+
+ÉTAPES RAPIDES SUR GITHUB :
+1. Crée (ou ouvre) ton dépôt GitHub.
+2. Glisse-dépose TOUT le contenu de ce dossier à la racine du dépôt
+   (ne glisse pas le dossier parent "A_UPLOADER_SUR_GITHUB" lui-même,
+   mais bien les fichiers/dossiers qu'il contient : .nojekyll, index.html,
+   My_Reality_Mobile et Mon_Systeme_De_Vie).
+3. Valide avec "Commit changes".
+4. Va dans Settings -> Pages -> Source : "Deploy from a branch" ->
+   Branch : "main" · Folder : "/ (root)" -> Save.
+
+LIENS DIRECTS UNE FOIS EN LIGNE :
+- Lien principal (ouvre toujours l'accueil Home tactile -> pages internes paysage) :
+  https://TON-PSEUDO.github.io/TON-DEPOT/
+- Lien direct Application Mobile (Home portrait + Pages internes paysage) :
+  https://TON-PSEUDO.github.io/TON-DEPOT/My_Reality_Mobile/index.html
+- Lien direct Agenda PC :
+  https://TON-PSEUDO.github.io/TON-DEPOT/Mon_Systeme_De_Vie/00_TABLEAU_DE_BORD.html
+
+Note : Les deux versions partagent automatiquement la même base locale
+(localStorage) sur ton navigateur. Aucun fichier .bak ni fichier inutile
+n'est présent dans ce dossier.

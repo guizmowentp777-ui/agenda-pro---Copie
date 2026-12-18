@@ -1,0 +1,875 @@
+/* ==========================================================================
+   CENTRE D'ALERTES & RAPPELS — DESIGN EXÉCUTIF SOBRE (OBSIDIAN / GRAPHITE)
+   Indépendant du thème bleu de l'Agenda : sérieux, lisible, structuré
+   ========================================================================== */
+
+#tab-alerts-drawer.tab-content.is-alerts-drawer {
+    background: #0a0b0d !important;
+    color: #f3f4f6 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.ar-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: #0a0b0d;
+    color: #f3f4f6;
+    overflow: hidden;
+}
+
+/* ---------- 1. EN-TÊTE EXÉCUTIF ---------- */
+.ar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 24px 14px 36px;
+    background: #0e1013;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.ar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.ar-brand-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #171a20;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e5e7eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ar-brand-copy h2 {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #f9fafb;
+    line-height: 1.2;
+}
+
+.ar-brand-copy p {
+    margin: 3px 0 0 0;
+    font-size: 0.77rem;
+    color: #8b929e;
+    line-height: 1.3;
+}
+
+.ar-header-acts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Boutons sobriété institutionnelle */
+.ar-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #15181e;
+    color: #d1d5db;
+    font-size: 0.76rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    white-space: nowrap;
+}
+
+.ar-btn:hover {
+    background: #1d212a;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.ar-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ar-btn.is-primary {
+    background: #f3f4f6;
+    border-color: #f3f4f6;
+    color: #0a0b0d;
+    font-weight: 700;
+}
+
+.ar-btn.is-primary:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+}
+
+.ar-btn.is-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #9ca3af;
+}
+
+.ar-btn.is-ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f3f4f6;
+}
+
+.ar-btn.is-danger {
+    background: transparent;
+    border-color: rgba(239, 68, 68, 0.24);
+    color: #f87171;
+}
+
+.ar-btn.is-danger:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+}
+
+.ar-btn.is-sm {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+}
+
+.ar-btn.is-icon {
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+}
+
+.ar-topic-btn {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #111317;
+    color: #9ca3af;
+    font-size: 0.73rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.ar-topic-btn:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #f3f4f6;
+}
+
+.ar-topic-btn code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #e5e7eb;
+    font-weight: 600;
+}
+
+.ar-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+    flex-shrink: 0;
+}
+
+.ar-status-dot.is-warn {
+    background: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18);
+}
+
+/* ---------- 2. BANDEAU KPI SYNTHÉTIQUE ---------- */
+.ar-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 24px;
+    background: #0c0d10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.ar-kpi-card {
+    background: #111317;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ar-kpi-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6b7280;
+}
+
+.ar-kpi-value {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #f9fafb;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ar-kpi-sub {
+    font-size: 0.72rem;
+    color: #8b929e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 3. NAVIGATION ONGLETS & FILTRES ---------- */
+.ar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 24px;
+    background: #0a0b0d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+.ar-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 7px;
+    background: #111317;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ar-tab-btn {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 0.76rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ar-tab-btn:hover {
+    color: #e5e7eb;
+}
+
+.ar-tab-btn.is-active {
+    background: #1f232b;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ar-tab-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+}
+
+.ar-tab-btn.is-active .ar-tab-count {
+    background: rgba(255, 255, 255, 0.14);
+    color: #f9fafb;
+}
+
+.ar-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ar-search-input {
+    height: 30px;
+    width: 210px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #111317;
+    color: #f3f4f6;
+    font-size: 0.76rem;
+    outline: none;
+    transition: border-color 0.14s ease;
+}
+
+.ar-search-input:focus {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ar-search-input::placeholder {
+    color: #6b7280;
+}
+
+/* Barre de filtres par catégorie */
+.ar-cat-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 9px 24px;
+    background: #0a0b0d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+}
+
+.ar-cat-pill {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #111317;
+    color: #9ca3af;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.13s ease;
+}
+
+.ar-cat-pill:hover {
+    color: #f3f4f6;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.ar-cat-pill.is-active {
+    background: #232730;
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+}
+
+/* ---------- 4. ZONE PRINCIPALE SCROLLABLE ---------- */
+.ar-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ---------- 5. FORMULAIRE DE CRÉATION / ÉDITION ---------- */
+.ar-editor-panel {
+    background: #111317;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ar-editor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ar-editor-head h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f9fafb;
+}
+
+.ar-editor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 16px;
+}
+
+.ar-editor-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ar-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ar-label {
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8b929e;
+}
+
+.ar-input,
+.ar-textarea,
+.ar-select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #0a0b0d;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 6px;
+    color: #f3f4f6;
+    font-family: inherit;
+    font-size: 0.82rem;
+    padding: 8px 11px;
+    outline: none;
+    transition: border-color 0.14s ease;
+}
+
+.ar-input:focus,
+.ar-textarea:focus,
+.ar-select:focus {
+    border-color: rgba(255, 255, 255, 0.34);
+}
+
+.ar-textarea {
+    min-height: 82px;
+    resize: vertical;
+    line-height: 1.48;
+}
+
+.ar-select option {
+    background: #111317;
+    color: #f3f4f6;
+}
+
+.ar-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ar-quick-times {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.ar-qtime-btn {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #171a21;
+    color: #9ca3af;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.ar-qtime-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ar-days-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.ar-day-pill {
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0a0b0d;
+    color: #9ca3af;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.13s ease;
+}
+
+.ar-day-pill.is-selected {
+    background: #f3f4f6;
+    border-color: #f3f4f6;
+    color: #0a0b0d;
+}
+
+.ar-editor-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ar-editor-foot-hint {
+    font-size: 0.72rem;
+    color: #6b7280;
+}
+
+.ar-editor-foot-acts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- 6. LISTE STRUCTURÉE DES RAPPELS ---------- */
+.ar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: #111317;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    transition: border-color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.ar-row:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: #14171d;
+}
+
+.ar-row.is-disabled {
+    opacity: 0.62;
+    background: #0e1014;
+}
+
+.ar-row-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+/* Switch sobre & sérieux */
+.ar-switch {
+    position: relative;
+    display: inline-flex;
+    width: 36px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.ar-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.ar-switch-track {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #232730;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+    position: relative;
+}
+
+.ar-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #9ca3af;
+    transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.ar-switch input:checked + .ar-switch-track {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.ar-switch input:checked + .ar-switch-track::after {
+    transform: translateX(16px);
+    background: #ffffff;
+}
+
+/* Sélecteur d'heure en ligne directement modifiable */
+.ar-inline-time {
+    width: 92px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #0a0b0d;
+    color: #f9fafb;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    flex-shrink: 0;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease;
+}
+
+.ar-inline-time:hover,
+.ar-inline-time:focus {
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ar-inline-time::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+}
+
+.ar-time-static {
+    min-width: 78px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0a0b0d;
+    color: #f3f4f6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ar-row-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.ar-row-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ar-row-title {
+    font-size: 0.89rem;
+    font-weight: 700;
+    color: #f9fafb;
+    letter-spacing: -0.01em;
+}
+
+.ar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 4px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #181b22;
+    color: #9ca3af;
+    white-space: nowrap;
+}
+
+.ar-badge.is-freq {
+    color: #d1d5db;
+    background: #1a1e26;
+}
+
+.ar-badge.is-prio-urgent {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.32);
+    color: #fca5a5;
+}
+
+.ar-badge.is-prio-high {
+    background: rgba(217, 119, 6, 0.14);
+    border-color: rgba(217, 119, 6, 0.34);
+    color: #fcd34d;
+}
+
+.ar-badge.is-active-next {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.28);
+    color: #6ee7b7;
+}
+
+.ar-badge.is-past {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.26);
+    color: #fcd34d;
+}
+
+.ar-row-msg {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.42;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.ar-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.71rem;
+    color: #6b7280;
+}
+
+.ar-row-meta strong {
+    color: #d1d5db;
+    font-weight: 600;
+}
+
+.ar-row-acts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* ---------- 7. BIBLIOTHÈQUE DE MODÈLES RAPIDES ---------- */
+.ar-tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+}
+
+.ar-tpl-card {
+    background: #111317;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.ar-tpl-card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: #14171d;
+}
+
+.ar-tpl-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ar-tpl-card h4 {
+    margin: 0;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: #f9fafb;
+}
+
+.ar-tpl-card p {
+    margin: 6px 0 0 0;
+    font-size: 0.76rem;
+    color: #9ca3af;
+    line-height: 1.45;
+}
+
+.ar-tpl-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- 8. ÉTAT VIDE SOBRE ---------- */
+.ar-empty {
+    margin: 28px auto;
+    max-width: 460px;
+    text-align: center;
+    padding: 32px 24px;
+    border-radius: 10px;
+    background: #111317;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.ar-empty h3 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #f9fafb;
+}
+
+.ar-empty p {
+    margin: 0;
+    font-size: 0.79rem;
+    line-height: 1.5;
+    color: #8b929e;
+}
+
+@media (max-width: 980px) {
+    .ar-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ar-editor-grid {
+        grid-template-columns: 1fr;
+    }
+    .ar-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .ar-row-acts {
+        justify-content: flex-end;
+    }
+}

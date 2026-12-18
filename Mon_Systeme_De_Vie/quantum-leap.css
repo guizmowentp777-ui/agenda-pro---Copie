@@ -1,0 +1,1022 @@
+/* ==========================================================================
+   MY REALITY · PROFIL STATS & PILOTAGE — STUDIO « SAUT QUANTIQUE »
+   Fusion exacte : Colonne Gauche (#040810 · Pills 20px · Filets 0.08)
+                 + Catégories Haut (#091019→#020508 · Filet Or Champagne 2.5px · Cinzel)
+                 + Énergie Lumineuse du Portail de Verre
+   ========================================================================== */
+
+#profileModal {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(2, 5, 10, 0.8) !important;
+    padding: 14px !important;
+    z-index: 9500;
+}
+
+#profileModal .modal.ql-studio-modal {
+    position: relative;
+    width: min(1280px, 96vw) !important;
+    max-width: 1280px !important;
+    height: min(91vh, 880px);
+    max-height: 92vh !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+    background-color: #040810 !important;
+    background-image:
+        radial-gradient(ellipse 55% 38% at 50% 24%, rgba(216, 190, 138, 0.07) 0%, transparent 70%),
+        linear-gradient(180deg, #070d17 0%, #040810 48%, #020508 100%) !important;
+    border: 1px solid rgba(197, 164, 103, 0.3) !important;
+    box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.82),
+        0 0 40px rgba(216, 190, 138, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    color: #e8eaed;
+    font-family: -apple-system, BlinkMacSystemFont, "Google Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Filet supérieur métallique Or Champagne (signature catégories du haut) */
+#profileModal .modal.ql-studio-modal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, rgba(166, 132, 70, 0.3) 0%, #c9a66b 18%, #edd4a1 50%, #c9a66b 82%, rgba(166, 132, 70, 0.3) 100%);
+    box-shadow: 0 1px 12px rgba(237, 212, 161, 0.4);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.ql-studio-modal *,
+.ql-studio-modal *::before,
+.ql-studio-modal *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- 1. BARRE SUPÉRIEURE PROFIL · STATS & PILOTAGE ---------- */
+.ql-topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 18px;
+    background-color: #020508;
+    background-image: linear-gradient(180deg, #091019 0%, #04080e 54%, #020508 100%);
+    border-bottom: 1px solid rgba(197, 164, 103, 0.24);
+    flex-wrap: wrap;
+}
+
+.ql-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.ql-avatar-emblem {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(216, 190, 138, 0.2) 0%, rgba(166, 132, 70, 0.07) 100%);
+    border: 1px solid rgba(226, 199, 146, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 244, 219, 0.2), 0 2px 10px rgba(0, 0, 0, 0.45);
+    color: #ebd29f;
+    flex-shrink: 0;
+}
+
+.ql-avatar-emblem svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ql-brand-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ql-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ql-brand-kicker {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #e6cc98;
+    padding-right: 8px;
+    border-right: 1px solid rgba(197, 164, 103, 0.3);
+    line-height: 1;
+}
+
+.ql-brand-title {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #fbf9f4;
+}
+
+.ql-brand-sub {
+    font-size: 0.68rem;
+    color: #8e918f;
+}
+
+/* KPIs consolidés compacts */
+.ql-kpi-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ql-kpi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #040810;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.69rem;
+}
+
+.ql-kpi-pill span {
+    color: #8e918f;
+    font-weight: 500;
+}
+
+.ql-kpi-pill strong {
+    color: #fbf9f4;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ql-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.ql-top-btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    color: #c4c7c5;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.ql-top-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(216, 190, 138, 0.45);
+    color: #ffffff;
+}
+
+.ql-close-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0b121c;
+    color: #c4c7c5;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ql-close-btn:hover {
+    background: rgba(224, 82, 82, 0.18);
+    border-color: rgba(224, 82, 82, 0.5);
+    color: #ffffff;
+}
+
+/* ---------- 2. CONTENEUR PRINCIPAL DU PROTOCOLE SAUT QUANTIQUE ---------- */
+.ql-mount {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.ql-mount::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ql-mount::-webkit-scrollbar-thumb {
+    background: rgba(197, 164, 103, 0.25);
+    border-radius: 999px;
+}
+
+/* Ruban de navigation 4 étapes (Pills sidebar + Cinzel or) */
+.ql-steps-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background-color: #020508;
+    background-image: linear-gradient(180deg, #091019 0%, #04080e 55%, #020508 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+}
+
+.ql-steps-pills {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.ql-step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 29px;
+    padding: 0 13px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #c4c7c5;
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ql-step-pill:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+
+.ql-step-pill.is-active {
+    background: #0b121c;
+    border-color: rgba(216, 190, 138, 0.5);
+    color: #fbf9f4;
+    font-weight: 600;
+    box-shadow: inset 0 14px 20px -16px rgba(216, 190, 138, 0.28);
+}
+
+.ql-step-num {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: rgba(197, 164, 103, 0.75);
+    padding-right: 6px;
+    border-right: 1px solid rgba(197, 164, 103, 0.25);
+    line-height: 1;
+}
+
+.ql-step-pill.is-active .ql-step-num {
+    color: #edd4a1;
+    border-right-color: rgba(237, 212, 161, 0.55);
+}
+
+.ql-step-cnt {
+    font-size: 0.63rem;
+    font-weight: 700;
+    color: #6b788b;
+    font-variant-numeric: tabular-nums;
+}
+
+.ql-step-pill.is-active .ql-step-cnt {
+    color: #ebd29f;
+}
+
+.ql-step-sep {
+    color: rgba(197, 164, 103, 0.35);
+    font-size: 0.72rem;
+    user-select: none;
+}
+
+.ql-energy-quote {
+    font-size: 0.72rem;
+    color: #b8c2d0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ql-energy-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #edd4a1;
+    box-shadow: 0 0 10px rgba(237, 212, 161, 0.85);
+}
+
+/* ---------- 3. TRIPTYQUE : ANCIENNE VERSION ⇄ PORTAIL ⇄ NOUVELLE VERSION ---------- */
+.ql-triptych {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 292px minmax(0, 1fr);
+    gap: 13px;
+    align-items: stretch;
+}
+
+.ql-triptych.is-single-focus {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ql-sheet {
+    position: relative;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #091019 0%, #050a12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 26px rgba(0, 0, 0, 0.4);
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.ql-sheet.is-new-self {
+    border-color: rgba(197, 164, 103, 0.28);
+    background:
+        radial-gradient(ellipse 80% 45% at 85% 0%, rgba(216, 190, 138, 0.075) 0%, transparent 65%),
+        linear-gradient(180deg, #0a121e 0%, #050a12 100%);
+}
+
+.ql-sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.ql-sheet-kicker {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #8e918f;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.ql-sheet.is-new-self .ql-sheet-kicker {
+    color: #e6cc98;
+}
+
+.ql-sheet-title {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fbf9f4;
+    letter-spacing: 0.01em;
+}
+
+.ql-sheet-cue {
+    margin: 2px 0 0;
+    font-size: 0.7rem;
+    color: #8e918f;
+    line-height: 1.35;
+}
+
+.ql-sheet-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #040810;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #c4c7c5;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.ql-sheet.is-new-self .ql-sheet-badge {
+    border-color: rgba(216, 190, 138, 0.38);
+    color: #edd4a1;
+}
+
+/* Filtres de dimensions (Feuille II) */
+.ql-dim-chips {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.ql-dim-chip {
+    height: 23px;
+    padding: 0 9px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: #040810;
+    color: #9aa0a6;
+    font-size: 0.64rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.ql-dim-chip:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ql-dim-chip.is-active {
+    background: #0b121c;
+    border-color: rgba(216, 190, 138, 0.5);
+    color: #f6e2b8;
+    font-weight: 600;
+}
+
+/* Barre d'ajout rapide */
+.ql-add-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ql-select {
+    height: 31px;
+    padding: 0 9px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #020508;
+    color: #d8be8a;
+    font-size: 0.69rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    max-width: 132px;
+}
+
+.ql-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 31px;
+    padding: 0 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #020508;
+    color: #f4f1ea;
+    font-size: 0.75rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.ql-input:focus {
+    border-color: rgba(216, 190, 138, 0.58);
+}
+
+.ql-input::placeholder {
+    color: #647084;
+}
+
+.ql-add-btn {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 190, 138, 0.48);
+    background: linear-gradient(180deg, rgba(216, 190, 138, 0.22) 0%, rgba(166, 132, 70, 0.1) 100%);
+    color: #fbf9f4;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.ql-add-btn:hover {
+    border-color: #edd4a1;
+    transform: scale(1.05);
+}
+
+/* Liste des caractéristiques */
+.ql-trait-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 270px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.ql-triptych.is-single-focus .ql-trait-list {
+    max-height: 430px;
+}
+
+.ql-trait-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.ql-trait-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+}
+
+.ql-trait-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: #040810;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.2s ease;
+}
+
+.ql-trait-row:hover {
+    border-color: rgba(197, 164, 103, 0.32);
+}
+
+/* Ancienne version relâchée : dissolution douce */
+.ql-trait-row.is-released {
+    opacity: 0.54;
+    background: #020508;
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+.ql-trait-row.is-released .ql-trait-inp {
+    text-decoration: line-through;
+    color: #7b8494;
+}
+
+/* Nouvelle version intégrée : rayonnement or doux */
+.ql-trait-row.is-integrated {
+    background: linear-gradient(90deg, rgba(216, 190, 138, 0.1) 0%, #060c16 100%);
+    border-color: rgba(226, 199, 146, 0.46);
+}
+
+.ql-trait-row.is-practicing {
+    border-color: rgba(96, 165, 250, 0.36);
+}
+
+.ql-state-btn {
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: #091019;
+    color: #c4c7c5;
+    font-size: 0.62rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+}
+
+.ql-state-btn:hover {
+    border-color: #edd4a1;
+    color: #ffffff;
+}
+
+.ql-state-btn.is-released {
+    border-color: rgba(75, 206, 151, 0.42);
+    background: rgba(75, 206, 151, 0.12);
+    color: #7ee2b8;
+}
+
+.ql-state-btn.is-practicing {
+    border-color: rgba(96, 165, 250, 0.45);
+    background: rgba(96, 165, 250, 0.14);
+    color: #93c5fd;
+}
+
+.ql-state-btn.is-integrated {
+    border-color: rgba(237, 212, 161, 0.65);
+    background: rgba(216, 190, 138, 0.2);
+    color: #fbf2dc;
+}
+
+.ql-cat-tag {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: rgba(255, 255, 255, 0.05);
+    color: #9aa7b8;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ql-sheet.is-new-self .ql-cat-tag {
+    background: rgba(216, 190, 138, 0.1);
+    color: #e6cc98;
+    border-color: rgba(216, 190, 138, 0.25);
+}
+
+.ql-trait-inp {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #eceef2;
+    font-size: 0.76rem;
+    padding: 2px 0;
+}
+
+.ql-del-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #647084;
+    font-size: 0.88rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ql-del-btn:hover {
+    background: rgba(224, 82, 82, 0.16);
+    color: #fca5a5;
+}
+
+.ql-empty {
+    padding: 18px 12px;
+    text-align: center;
+    border-radius: 9px;
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    color: #7d899c;
+    font-size: 0.73rem;
+}
+
+/* ---------- 4. COLONNE CENTRALE : LE PORTAIL DE VERRE & LÂCHER-PRISE ---------- */
+.ql-portal-card {
+    position: relative;
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 50% 34%, rgba(237, 212, 161, 0.15) 0%, rgba(56, 189, 248, 0.05) 38%, transparent 70%),
+        linear-gradient(180deg, #0a1220 0%, #040810 55%, #020508 100%);
+    border: 1px solid rgba(226, 199, 146, 0.38);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 248, 230, 0.14),
+        0 12px 32px rgba(0, 0, 0, 0.52);
+    padding: 14px 14px 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.ql-portal-card.is-crossed {
+    border-color: rgba(237, 212, 161, 0.72);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 250, 236, 0.25),
+        0 0 28px rgba(237, 212, 161, 0.16),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.ql-portal-card.is-leaping::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 244, 214, 0.42) 0%, rgba(237, 212, 161, 0.12) 45%, transparent 75%);
+    animation: qlPortalFlash 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: none;
+}
+
+@keyframes qlPortalFlash {
+    0% { opacity: 0; transform: scale(0.72); }
+    35% { opacity: 1; transform: scale(1.04); }
+    100% { opacity: 0; transform: scale(1.35); }
+}
+
+.ql-portal-kicker {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #edd4a1;
+}
+
+.ql-portal-ring-wrap {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ql-portal-svg {
+    width: 146px;
+    height: 146px;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 10px rgba(237, 212, 161, 0.22));
+}
+
+.ql-portal-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+}
+
+.ql-portal-pct {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fbf9f4;
+    line-height: 1;
+}
+
+.ql-portal-state {
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e6cc98;
+}
+
+.ql-ego-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+}
+
+.ql-ego-lbl {
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #b6c1d1;
+}
+
+.ql-ego-inp {
+    width: 100%;
+    height: 31px;
+    padding: 0 11px;
+    border-radius: 20px;
+    border: 1px solid rgba(216, 190, 138, 0.32);
+    background: rgba(2, 5, 8, 0.85);
+    color: #fbf9f4;
+    font-size: 0.72rem;
+    outline: none;
+}
+
+.ql-ego-inp:focus {
+    border-color: #edd4a1;
+}
+
+.ql-leap-btn {
+    width: 100%;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(237, 212, 161, 0.75);
+    background: linear-gradient(180deg, rgba(237, 212, 161, 0.28) 0%, rgba(180, 142, 74, 0.16) 100%);
+    color: #fffdf7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(216, 190, 138, 0.2), inset 0 1px 0 rgba(255, 250, 235, 0.28);
+    transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.ql-leap-btn:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, rgba(237, 212, 161, 0.38) 0%, rgba(180, 142, 74, 0.24) 100%);
+    box-shadow: 0 6px 22px rgba(237, 212, 161, 0.32), inset 0 1px 0 rgba(255, 250, 235, 0.4);
+}
+
+.ql-leap-meta {
+    font-size: 0.64rem;
+    color: #8e918f;
+    line-height: 1.3;
+}
+
+.ql-leap-meta strong {
+    color: #edd4a1;
+}
+
+/* ---------- 5. ÉTAPE 04 : STABILISATION DANS LA NOUVELLE RÉALITÉ ---------- */
+.ql-stab-panel {
+    border-radius: 12px;
+    background: linear-gradient(180deg, #091019 0%, #050a12 100%);
+    border: 1px solid rgba(197, 164, 103, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.38);
+    padding: 13px 16px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.ql-stab-panel.is-day-complete {
+    border-color: rgba(75, 206, 151, 0.48);
+}
+
+.ql-stab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ql-stab-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ql-stab-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ql-stab-complete-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(75, 206, 151, 0.14);
+    border: 1px solid rgba(75, 206, 151, 0.42);
+    color: #7ee2b8;
+    font-size: 0.64rem;
+    font-weight: 700;
+}
+
+.ql-stab-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ql-recenter-btn {
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 20px;
+    border: 1px solid rgba(216, 190, 138, 0.45);
+    background: #0b121c;
+    color: #f6e2b8;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+
+.ql-recenter-btn:hover {
+    border-color: #edd4a1;
+    background: rgba(216, 190, 138, 0.18);
+    color: #ffffff;
+}
+
+.ql-stab-stat {
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #040810;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.67rem;
+    color: #9aa7b8;
+}
+
+.ql-stab-stat strong {
+    color: #edd4a1;
+}
+
+.ql-stab-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ql-anchor-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #040810;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.ql-anchor-card.is-checked {
+    background: linear-gradient(160deg, rgba(216, 190, 138, 0.1) 0%, #040810 70%);
+    border-color: rgba(226, 199, 146, 0.5);
+}
+
+.ql-anchor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.ql-anchor-name {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #e6cc98;
+}
+
+.ql-anchor-chk {
+    height: 22px;
+    padding: 0 9px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #091019;
+    color: #c4c7c5;
+    font-size: 0.62rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.ql-anchor-card.is-checked .ql-anchor-chk {
+    border-color: rgba(75, 206, 151, 0.5);
+    background: rgba(75, 206, 151, 0.16);
+    color: #86efac;
+}
+
+.ql-anchor-inp {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    outline: none;
+    background: transparent;
+    color: #e8eaed;
+    font-size: 0.74rem;
+    padding: 3px 0 5px;
+    line-height: 1.35;
+}
+
+.ql-anchor-inp:focus {
+    border-bottom-color: #edd4a1;
+}
+
+.ql-toast-msg {
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #86efac;
+    animation: qlToastIn 0.25s ease;
+}
+
+@keyframes qlToastIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1120px) {
+    .ql-triptych {
+        grid-template-columns: 1fr;
+    }
+    .ql-stab-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

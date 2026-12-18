@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Temporaire</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0b101b;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 48px 16px;
+        }
+        .app {
+            width: 100%;
+            max-width: 520px;
+            background: #131a29;
+            border: 1px solid #243047;
+            border-radius: 14px;
+            padding: 24px;
+            height: fit-content;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .count {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #94a3b8;
+        }
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #2c3a54;
+            background: #0b101b;
+            color: #ffffff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #3b82f6;
+        }
+        button.add-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        button.add-btn:hover { background: #1d4ed8; }
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #0f1522;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+        }
+        li.done span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+        li input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+        li span {
+            flex: 1;
+            font-size: 0.92rem;
+            word-break: break-word;
+            cursor: pointer;
+        }
+        li button.del {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        li button.del:hover {
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.12);
+        }
+        .footer {
+            margin-top: 16px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .clear-btn {
+            background: transparent;
+            border: 1px solid #2c3a54;
+            color: #94a3b8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .clear-btn:hover { color: #ffffff; border-color: #475569; }
+        .empty {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.88rem;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>To-Do Temporaire <span class="count" id="count">0 tâche</span></h1>
+        <div class="add-row">
+            <input type="text" id="todoInput" placeholder="Ajouter une tâche..." autofocus>
+            <button class="add-btn" onclick="addTodo()">Ajouter</button>
+        </div>
+        <ul id="todoList"></ul>
+        <div class="footer" id="footer" style="display:none;">
+            <button class="clear-btn" onclick="clearDone()">Supprimer les tâches terminées</button>
+        </div>
+    </div>
+
+    <script>
+        const KEY = 'todo_temporaire_v1';
+        let todos = [];
+
+        try {
+            todos = JSON.parse(localStorage.getItem(KEY) || '[]');
+            if (!Array.isArray(todos)) todos = [];
+        } catch (e) { todos = []; }
+
+        function save() {
+            localStorage.setItem(KEY, JSON.stringify(todos));
+        }
+
+        function render() {
+            const list = document.getElementById('todoList');
+            const count = document.getElementById('count');
+            const footer = document.getElementById('footer');
+
+            const remaining = todos.filter(t => !t.done).length;
+            count.textContent = remaining + (remaining > 1 ? ' restantes' : ' restante');
+            footer.style.display = todos.some(t => t.done) ? 'flex' : 'none';
+
+            if (!todos.length) {
+                list.innerHTML = '<div class="empty">Aucune tâche pour le moment.</div>';
+                return;
+            }
+
+            list.innerHTML = '';
+            todos.forEach((t, idx) => {
+                const li = document.createElement('li');
+                if (t.done) li.className = 'done';
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = !!t.done;
+                cb.onchange = () => toggleTodo(idx);
+
+                const span = document.createElement('span');
+                span.textContent = t.text;
+                span.onclick = () => toggleTodo(idx);
+
+                const del = document.createElement('button');
+                del.className = 'del';
+                del.textContent = '✕';
+                del.onclick = () => deleteTodo(idx);
+
+                li.append(cb, span, del);
+                list.appendChild(li);
+            });
+        }
+
+        function addTodo() {
+            const inp = document.getElementById('todoInput');
+            const text = inp.value.trim();
+            if (!text) return;
+            todos.unshift({ text, done: false });
+            inp.value = '';
+            save();
+            render();
+            inp.focus();
+        }
+
+        function toggleTodo(idx) {
+            todos[idx].done = !todos[idx].done;
+            save();
+            render();
+        }
+
+        function deleteTodo(idx) {
+            todos.splice(idx, 1);
+            save();
+            render();
+        }
+
+        function clearDone() {
+            todos = todos.filter(t => !t.done);
+            save();
+            render();
+        }
+
+        document.getElementById('todoInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        render();
+    </script>
+</body>
+</html>

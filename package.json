@@ -1,0 +1,12 @@
+{
+  "name": "mon-agenda-ntfy-pro",
+  "version": "1.0.0",
+  "description": "Serveur local Node.js et planificateur persistant de notifications push ntfy.sh pour My Reality Agenda",
+  "main": "ntfy-server.js",
+  "scripts": {
+    "start": "node ntfy-server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

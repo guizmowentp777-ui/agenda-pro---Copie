@@ -1,0 +1,1112 @@
+/* ==========================================================================
+   MY REALITY — ASSISTANT D'INSTALLATION WINDOWS (.EXE), SPLASH & PROFIL
+   Esthétique authentique logiciel Windows Desktop (Win11 / Inno Setup / MSI)
+   ========================================================================== */
+
+#mrExeOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99950;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(22, 46, 88, 0.42) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(12, 24, 52, 0.55) 0%, transparent 55%),
+        rgba(5, 8, 15, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1a1a1a;
+    user-select: none;
+}
+
+#mrExeOverlay.is-open {
+    display: flex;
+}
+
+/* Fenêtre Windows Setup classique claire */
+.mrexe-win {
+    width: 680px;
+    max-width: 100%;
+    background: #f5f6f7;
+    border: 1px solid #5a6270;
+    border-radius: 6px;
+    box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: mrexeWinIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mrexeWinIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Barre de titre système Windows */
+.mrexe-titlebar {
+    height: 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #dcdFE4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0 10px;
+    font-size: 12px;
+    color: #1f2328;
+}
+
+.mrexe-tb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mrexe-tb-ico {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mrexe-tb-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 400;
+}
+
+.mrexe-tb-controls {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+}
+
+.mrexe-tb-btn {
+    width: 44px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: #333333;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.mrexe-tb-btn:hover {
+    background: #e5e7eb;
+}
+
+.mrexe-tb-btn.is-close:hover {
+    background: #e81123;
+    color: #ffffff;
+}
+
+/* En-tête blanc d'assistant d'installation */
+.mrexe-header {
+    background: #ffffff;
+    border-bottom: 1px solid #d5d8de;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mrexe-header-text h2 {
+    margin: 0 0 3px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.mrexe-header-text p {
+    margin: 0;
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.35;
+}
+
+.mrexe-header-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #090e1a;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.mrexe-header-badge img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Corps principal de l'assistant */
+.mrexe-body {
+    padding: 20px 24px;
+    min-height: 318px;
+    max-height: 74vh;
+    overflow-y: auto;
+    background: #f5f6f7;
+    font-size: 12.5px;
+    color: #1f2937;
+    line-height: 1.48;
+    box-sizing: border-box;
+    user-select: text;
+}
+
+/* Vue Bienvenue avec colonne latérale type InstallShield / Inno Setup */
+.mrexe-welcome-layout {
+    display: grid;
+    grid-template-columns: 164px 1fr;
+    margin: -20px -24px;
+    min-height: 358px;
+}
+
+.mrexe-welcome-side {
+    background: linear-gradient(180deg, #070d1c 0%, #0f1f3d 62%, #081121 100%);
+    color: #f8fafc;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #d1d5db;
+}
+
+.mrexe-welcome-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mrexe-welcome-logo-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: #000314;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mrexe-welcome-logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.mrexe-welcome-prod {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+}
+
+.mrexe-welcome-ver {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+.mrexe-welcome-meta {
+    font-size: 10.5px;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+    line-height: 1.45;
+}
+
+.mrexe-welcome-main {
+    background: #ffffff;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.mrexe-welcome-main h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.3;
+}
+
+.mrexe-welcome-main p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #374151;
+}
+
+/* Encadré officiel d'avertissement sur les données locales */
+.mrexe-warn-box {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #d97706;
+    border-radius: 4px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #78350f;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.mrexe-warn-ico {
+    width: 18px;
+    height: 18px;
+    color: #d97706;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.mrexe-warn-box strong {
+    color: #451a03;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12.2px;
+}
+
+/* Téléchargement initial .exe */
+.mrexe-dl-card {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.mrexe-dl-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.mrexe-exe-file-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 6px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0067c0;
+    flex-shrink: 0;
+}
+
+.mrexe-dl-filemeta {
+    flex: 1;
+    min-width: 0;
+}
+
+.mrexe-dl-filename {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #111827;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.mrexe-dl-sub {
+    font-size: 11.5px;
+    color: #4b5563;
+    margin-top: 2px;
+}
+
+/* Barre de progression Windows authentique */
+.mrexe-progress-wrap {
+    margin: 10px 0 6px 0;
+}
+
+.mrexe-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+.mrexe-progress-pct {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.mrexe-progress-track {
+    width: 100%;
+    height: 18px;
+    background: #e5e7eb;
+    border: 1px solid #bcbcbc;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mrexe-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(180deg, #33b857 0%, #169a39 55%, #128831 100%);
+    transition: width 0.16s linear;
+    position: relative;
+}
+
+.mrexe-progress-fill.is-blue {
+    background: linear-gradient(180deg, #2884d8 0%, #0067c0 60%, #00549e 100%);
+}
+
+.mrexe-progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+    animation: mrexeShimmer 1.4s linear infinite;
+}
+
+@keyframes mrexeShimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* Licence, dossier et cases à cocher */
+.mrexe-field-group {
+    margin-bottom: 14px;
+}
+
+.mrexe-field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 5px;
+}
+
+.mrexe-license-box {
+    background: #ffffff;
+    border: 1px solid #c4c9d0;
+    border-radius: 3px;
+    padding: 9px 11px;
+    height: 82px;
+    overflow-y: auto;
+    font-size: 11.5px;
+    color: #374151;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.mrexe-path-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.mrexe-input {
+    flex: 1;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12.5px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    border: 1px solid #8a929e;
+    border-radius: 3px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.mrexe-input.is-mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+}
+
+.mrexe-input:focus {
+    border-color: #0067c0;
+    box-shadow: 0 0 0 1px #0067c0;
+}
+
+.mrexe-disk-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #4b5563;
+    margin-top: 4px;
+}
+
+.mrexe-checks-card {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mrexe-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12.2px;
+    color: #111827;
+}
+
+.mrexe-check-row input[type="checkbox"] {
+    margin-top: 2px;
+    width: 15px;
+    height: 15px;
+    accent-color: #0067c0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mrexe-check-sub {
+    display: block;
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 1px;
+}
+
+/* Sélecteur de dossier Windows miniature */
+.mrexe-folder-picker {
+    margin-top: 8px;
+    background: #ffffff;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    padding: 8px;
+    display: none;
+}
+
+.mrexe-folder-picker.is-open {
+    display: block;
+}
+
+.mrexe-folder-item {
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #1f2937;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+.mrexe-folder-item:hover {
+    background: #e5f1fb;
+    color: #00549e;
+}
+
+/* Journal de copie des fichiers (.dll / .exe) */
+.mrexe-log-box {
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #c4c9d0;
+    border-radius: 3px;
+    height: 155px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.2px;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+.mrexe-log-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mrexe-log-line.is-ok {
+    color: #166534;
+}
+
+/* Étape Création de Compte / Profil (Authentique Logiciel Pro) */
+.mrexe-auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.mrexe-auth-mode-btn {
+    padding: 9px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.mrexe-auth-mode-btn:hover {
+    border-color: #94a3b8;
+}
+
+.mrexe-auth-mode-btn.is-active {
+    background: #eff6ff;
+    border-color: #0067c0;
+    box-shadow: inset 0 0 0 1px #0067c0;
+}
+
+.mrexe-auth-mode-title {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.mrexe-auth-mode-desc {
+    display: block;
+    font-size: 11px;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.mrexe-subtabs {
+    display: inline-flex;
+    background: #e5e7eb;
+    padding: 2px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.mrexe-subtab {
+    border: none;
+    background: transparent;
+    padding: 4px 12px;
+    font-size: 11.8px;
+    font-weight: 600;
+    color: #4b5563;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.mrexe-subtab.is-active {
+    background: #ffffff;
+    color: #0067c0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.mrexe-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+}
+
+.mrexe-form-full {
+    grid-column: 1 / -1;
+}
+
+.mrexe-avatar-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.mrexe-avatar-preview {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid #cbd5e1;
+}
+
+.mrexe-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mrexe-color-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mrexe-color-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.mrexe-color-dot.is-selected {
+    border-color: #111827;
+    box-shadow: 0 0 0 1px #ffffff inset;
+}
+
+.mrexe-status-msg {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: none;
+}
+
+.mrexe-status-msg.is-error {
+    display: block;
+    background: #fef2f2;
+    border: 1px solid #f87171;
+    color: #991b1b;
+}
+
+.mrexe-status-msg.is-ok {
+    display: block;
+    background: #f0fdf4;
+    border: 1px solid #4ade80;
+    color: #166534;
+}
+
+/* Pied de fenêtre Windows Setup avec boutons standards */
+.mrexe-footer {
+    background: #ebebed;
+    border-top: 1px solid #d0d4dc;
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mrexe-footer-left {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.mrexe-footer-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mrexe-btn {
+    min-width: 88px;
+    height: 28px;
+    padding: 0 14px;
+    font-size: 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #111827;
+    background: #fdfdfd;
+    border: 1px solid #9ca3af;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.mrexe-btn:hover:not(:disabled) {
+    background: #e5f1fb;
+    border-color: #0067c0;
+}
+
+.mrexe-btn.is-primary {
+    background: #0067c0;
+    border-color: #00549e;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.mrexe-btn.is-primary:hover:not(:disabled) {
+    background: #0057a3;
+}
+
+.mrexe-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   SPLASH SCREEN LOGICIEL AU LANCEMENT DE L'AGENDA (.EXE LAUNCH)
+   ========================================================================== */
+#mrDesktopSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 99960;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3, 6, 14, 0.88);
+    backdrop-filter: blur(8px);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+}
+
+#mrDesktopSplash.is-open {
+    display: flex;
+}
+
+.mrds-card {
+    width: 520px;
+    max-width: calc(100vw - 32px);
+    background: linear-gradient(145deg, #070b16 0%, #030611 60%, #091226 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    color: #f8fafc;
+}
+
+.mrds-top {
+    padding: 28px 30px 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.mrds-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mrds-logo {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+}
+
+.mrds-meta-ver {
+    font-size: 11px;
+    color: #94a3b8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mrds-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: #e2e8f0;
+}
+
+.mrds-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.mrds-dot.is-guest {
+    background: #f59e0b;
+}
+
+.mrds-bottom {
+    padding: 12px 30px 18px 30px;
+    background: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mrds-step-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.mrds-bar-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.mrds-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    transition: width 0.18s ease;
+}
+
+/* ==========================================================================
+   MODAL PROFIL UTILISATEUR RÉEL DANS L'AGENDA + BOUTON SIDEBAR
+   ========================================================================== */
+.sidebar-profile-btn .profile-avatar-circle.has-custom-avatar {
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    color: #ffffff !important;
+    letter-spacing: 0.02em !important;
+}
+
+.sidebar-profile-btn .profile-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+#mrUserProfileModal {
+    position: fixed;
+    inset: 0;
+    z-index: 99800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(3, 6, 14, 0.76);
+    backdrop-filter: blur(8px);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#mrUserProfileModal.is-open {
+    display: flex;
+}
+
+.mrup-dialog {
+    width: 540px;
+    max-width: 100%;
+    background: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.8);
+    color: #f8fafc;
+    overflow: hidden;
+}
+
+.mrup-head {
+    padding: 18px 22px;
+    background: #060913;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mrup-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mrup-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.mrup-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.mrup-body {
+    padding: 20px 22px;
+    max-height: 78vh;
+    overflow-y: auto;
+}
+
+.mrup-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 16px;
+}
+
+.mrup-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.mrup-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mrup-ident {
+    flex: 1;
+    min-width: 0;
+}
+
+.mrup-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mrup-handle {
+    font-size: 12.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.mrup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mrup-badge.is-cloud {
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+}
+
+.mrup-badge.is-guest {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fcd34d;
+}
+
+.mrup-field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mrup-field label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.mrup-field input {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.mrup-field input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.mrup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mrup-btn {
+    height: 33px;
+    padding: 0 14px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #162033;
+    color: #f1f5f9;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mrup-btn:hover {
+    background: #1e2c45;
+}
+
+.mrup-btn.is-primary {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.mrup-btn.is-primary:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 640px) {
+    .mrexe-welcome-layout {
+        grid-template-columns: 1fr;
+    }
+    .mrexe-welcome-side {
+        padding: 14px 18px;
+    }
+    .mrexe-form-grid,
+    .mrup-field-grid,
+    .mrexe-auth-tabs {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,1042 @@
+/* ==========================================================================
+   MY REALITY · SUIVI DES DÉPENSES — STUDIO EXÉCUTIF (5 PASTILLES PRIORITÉ)
+   Thème statuaire Agenda / To-Do Liste · Zéro backdrop-filter · Zéro transition: all
+   ========================================================================== */
+
+#tab-expenses {
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #090e1a !important;
+}
+
+.exp-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(170deg, #0d1424 0%, #080d18 100%);
+    color: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+}
+
+.exp-shell * {
+    box-sizing: border-box;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent !important;
+}
+
+.exp-shell *::-webkit-scrollbar {
+    width: 5px !important;
+    height: 5px !important;
+}
+
+.exp-shell *::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.exp-shell *::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.28) !important;
+    border-radius: 999px !important;
+}
+
+/* Rail spectre 5 priorités en tête */
+.exp-top-rail {
+    height: 3px;
+    width: 100%;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 25%, #3b82f6 50%, #10b981 75%, #8b5cf6 100%);
+}
+
+/* ---------- BARRE SUPÉRIEURE STATUAIRE ---------- */
+.exp-topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 22px;
+    background: rgba(15, 23, 42, 0.85);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    flex-wrap: wrap;
+}
+
+.exp-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.exp-cal-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #162033;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.exp-cal-m {
+    height: 16px;
+    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exp-cal-y {
+    flex: 1;
+    color: #f8fafc;
+    font-size: 0.88rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exp-brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.exp-kicker {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #60a5fa;
+    text-transform: uppercase;
+}
+
+.exp-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.015em;
+}
+
+/* Sélecteur de mois Agenda */
+.exp-month-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 9px;
+    background: #0b111e;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    margin-left: 6px;
+}
+
+.exp-month-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-month-btn:hover {
+    background: rgba(59, 130, 246, 0.18);
+    color: #ffffff;
+}
+
+.exp-month-label {
+    min-width: 132px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    text-transform: capitalize;
+}
+
+.exp-all-btn {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-all-btn:hover {
+    color: #ffffff;
+}
+
+.exp-all-btn.is-active {
+    background: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+}
+
+/* Barre d'actions à droite */
+.exp-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.exp-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.exp-search-ico {
+    position: absolute;
+    left: 10px;
+    font-size: 0.78rem;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.exp-search-input {
+    width: 195px;
+    height: 34px;
+    padding: 0 10px 0 30px;
+    border-radius: 8px;
+    background: #0b111e;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #f8fafc;
+    font-size: 0.8rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.14s ease, width 0.18s ease;
+}
+
+.exp-search-input:focus {
+    border-color: #3b82f6;
+    width: 225px;
+}
+
+.exp-search-input::placeholder {
+    color: #64748b;
+}
+
+.exp-tool-btn {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #cbd5e1;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-tool-btn:hover {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(59, 130, 246, 0.42);
+    color: #ffffff;
+}
+
+.exp-tool-btn.is-active {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
+
+.exp-btn-new {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    border: 1px solid rgba(147, 197, 253, 0.48);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.exp-btn-new:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    border-color: #bfdbfe;
+    transform: translateY(-1px);
+}
+
+/* ---------- CORPS PRINCIPAL ---------- */
+.exp-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 16px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+}
+
+/* 4 KPI Cards Statuaires */
+.exp-kpi-grid {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1020px) {
+    .exp-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.exp-kpi-card {
+    position: relative;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #131c2e 0%, #0f1727 100%);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.exp-kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--kpi-accent, #3b82f6);
+}
+
+.exp-kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.exp-kpi-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.exp-kpi-pill {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--kpi-soft, rgba(59, 130, 246, 0.14));
+    color: var(--kpi-accent, #60a5fa);
+}
+
+.exp-kpi-val {
+    font-size: 1.56rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+
+.exp-kpi-sub {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.exp-kpi-bar {
+    height: 4px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14);
+    overflow: hidden;
+    margin-top: 3px;
+}
+
+.exp-kpi-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--kpi-accent, #10b981);
+    transition: width 0.25s ease;
+}
+
+/* ---------- WORKSPACE 2 COLONNES ---------- */
+.exp-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) minmax(300px, 0.74fr);
+    gap: 16px;
+    overflow: hidden;
+}
+
+@media (max-width: 1060px) {
+    .exp-workspace {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+}
+
+/* Carte Registre des Dépenses (Gauche) */
+.exp-ledger-card {
+    background: linear-gradient(180deg, #131c2e 0%, #0f1727 100%);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.exp-ledger-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.exp-ledger-title-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.exp-step-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(59, 130, 246, 0.36);
+    color: #60a5fa;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exp-section-title {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f1f5f9;
+}
+
+.exp-type-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: #0b111e;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.exp-type-tab {
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-type-tab:hover {
+    color: #f8fafc;
+}
+
+.exp-type-tab.is-active {
+    background: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+}
+
+/* Barre des 5 Pastilles de Couleurs (Filtre + Somme par priorité) */
+.exp-prio-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    flex-shrink: 0;
+}
+
+.exp-prio-pill {
+    height: 27px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(11, 17, 30, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #94a3b8;
+    font-size: 0.71rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-prio-pill:hover {
+    color: #ffffff;
+    border-color: rgba(148, 163, 184, 0.42);
+}
+
+.exp-prio-pill.is-active {
+    background: var(--p-soft, rgba(59, 130, 246, 0.18));
+    border-color: var(--p-color, #3b82f6);
+    color: #ffffff;
+}
+
+.exp-prio-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.exp-prio-sum {
+    font-size: 0.66rem;
+    opacity: 0.76;
+    font-variant-numeric: tabular-nums;
+}
+
+/* En-tête colonnes discret */
+.exp-cols-bar {
+    display: grid;
+    grid-template-columns: 28px 32px 104px minmax(0, 1fr) 120px 66px 102px 96px 28px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 6px 14px;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.exp-cols-bar .is-right {
+    text-align: right;
+}
+
+/* Liste scrollable des dépenses */
+.exp-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+}
+
+.exp-empty {
+    flex: 1;
+    min-height: 180px;
+    border: 1px dashed rgba(148, 163, 184, 0.24);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #64748b;
+    font-size: 0.84rem;
+}
+
+.exp-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 32px 104px minmax(0, 1fr) 120px 66px 102px 96px 28px;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px 7px 14px;
+    border-radius: 9px;
+    background: #0b111e;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.exp-row:hover,
+.exp-row:focus-within {
+    background: #0e1628;
+    border-color: rgba(148, 163, 184, 0.3);
+}
+
+.exp-row.is-paid {
+    background: rgba(11, 17, 30, 0.65);
+}
+
+.exp-row.is-paid .exp-row-title {
+    color: #94a3b8;
+}
+
+.exp-row-rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+/* Checkbox circulaire To-Do / Pointé */
+.exp-check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.6px solid rgba(148, 163, 184, 0.38);
+    background: transparent;
+    color: transparent;
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-check-btn:hover {
+    border-color: #10b981;
+}
+
+.exp-check-btn.is-checked {
+    background: #10b981;
+    border-color: #10b981;
+    color: #052e16;
+}
+
+.exp-p-tag {
+    width: 28px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.4px solid;
+    background: var(--prio-soft, rgba(59, 130, 246, 0.14));
+    font-size: 0.63rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exp-date-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: rgba(30, 41, 59, 0.62);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: #93c5fd;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+    color-scheme: dark;
+}
+
+.exp-date-input:focus {
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.exp-row-title {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #f8fafc;
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+}
+
+.exp-row-title:focus {
+    background: rgba(15, 23, 42, 0.92);
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.exp-row-title::placeholder {
+    color: #475569;
+    font-weight: 500;
+}
+
+.exp-cat-select {
+    width: 100%;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+}
+
+.exp-cat-select:focus {
+    border-color: #3b82f6;
+}
+
+.exp-rec-btn {
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(15, 23, 42, 0.7);
+    color: #64748b;
+    font-size: 0.66rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-rec-btn:hover {
+    color: #e2e8f0;
+    border-color: rgba(148, 163, 184, 0.4);
+}
+
+.exp-rec-btn.is-rec {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.42);
+    color: #fbbf24;
+}
+
+/* 5 Pastilles de Couleurs Cliquables sur chaque ligne */
+.exp-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.exp-dot-btn {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--dot-color);
+    opacity: 0.34;
+    cursor: pointer;
+    transition: opacity 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.exp-dot-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.22);
+}
+
+.exp-dot-btn.is-selected {
+    opacity: 1;
+    transform: scale(1.16);
+    box-shadow: 0 0 0 2px #0b111e, 0 0 0 3.6px var(--dot-color);
+}
+
+.exp-amount-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.exp-amount-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 22px 0 6px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #f8fafc;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: inherit;
+    outline: none;
+}
+
+.exp-amount-input:focus {
+    border-color: #3b82f6;
+    background: #131f36;
+}
+
+.exp-eur {
+    position: absolute;
+    right: 7px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #64748b;
+    pointer-events: none;
+}
+
+.exp-del-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.74rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.exp-del-btn:hover {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.36);
+    color: #f87171;
+}
+
+/* ---------- COLONNE DROITE : ANALYTICS & BUDGET ---------- */
+.exp-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.exp-side-card {
+    background: linear-gradient(180deg, #131c2e 0%, #0f1727 100%);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.exp-side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.exp-side-title {
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+}
+
+.exp-budget-edit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #0b111e;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.exp-budget-edit-row label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.exp-budget-input-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.exp-budget-input {
+    width: 92px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #131c2e;
+    border: 1px solid rgba(59, 130, 246, 0.36);
+    color: #f8fafc;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+}
+
+.exp-budget-input:focus {
+    border-color: #60a5fa;
+}
+
+.exp-budget-meter-track {
+    height: 9px;
+    width: 100%;
+    border-radius: 999px;
+    background: #0b111e;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    overflow: hidden;
+    display: flex;
+}
+
+.exp-budget-seg {
+    height: 100%;
+    transition: width 0.25s ease;
+}
+
+.exp-budget-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+/* Barres de répartition 5 couleurs */
+.exp-bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exp-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.exp-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+}
+
+.exp-bar-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.exp-bar-amt {
+    font-weight: 800;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+}
+
+.exp-bar-pct {
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 5px;
+    font-size: 0.69rem;
+}
+
+.exp-bar-track {
+    height: 6px;
+    width: 100%;
+    border-radius: 999px;
+    background: #0b111e;
+    overflow: hidden;
+}
+
+.exp-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+/* Mini graphique SVG */
+.exp-chart-svg {
+    width: 100%;
+    height: 118px;
+    display: block;
+}
+
+/* Boutons d'action colonne droite */
+.exp-side-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.exp-side-btn {
+    width: 100%;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.exp-side-btn:hover {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: rgba(59, 130, 246, 0.45);
+    color: #ffffff;
+}

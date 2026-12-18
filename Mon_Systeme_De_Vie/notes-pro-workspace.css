@@ -1,0 +1,4650 @@
+/* ==========================================================================
+   MY REALITY · NOTES PRO WORKSPACE (ÉDITION SAAS VENDABLE)
+   1. Explorateur hiérarchique : 4 Catégories -> Dossiers & Feuilles seules + Drag & Drop
+   2. Barre d'outils exécutive épurée 2 lignes + Sélecteur de Tableaux + Studio Formes & Blocs
+   3. Barre flottante intelligente d'édition de tableaux + Menu rapide "/"
+   4. Navigateur de transfert multi-pages vers Projets de Vie & Workflows
+   ========================================================================== */
+
+/* ---------- 1. EXPLORATEUR GAUCHE "MES PAGES" (HIÉRARCHIE CLAIRE & PRO) ---------- */
+#tab-notes #notesSidebar {
+    width: 286px !important;
+    min-width: 268px !important;
+    max-width: 300px !important;
+    background: #0a0d14 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 0 !important;
+    padding: 12px 11px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+    max-height: none !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    user-select: none;
+}
+
+.npw-sb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 2px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.npw-sb-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.npw-sb-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.npw-sb-title svg {
+    width: 14px;
+    height: 14px;
+    color: #60a5fa;
+    flex-shrink: 0;
+}
+
+.npw-sb-stats {
+    font-size: 0.67rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.npw-sb-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.npw-sb-transfer-btn {
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    background: rgba(37, 99, 235, 0.14);
+    color: #93c5fd;
+    font-size: 0.68rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+}
+
+.npw-sb-transfer-btn:hover {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.npw-sb-transfer-btn svg {
+    width: 12px;
+    height: 12px;
+}
+
+.npw-sb-search-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.npw-sb-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.npw-sb-search-ico {
+    position: absolute;
+    left: 9px;
+    width: 13px;
+    height: 13px;
+    color: #64748b;
+    pointer-events: none;
+}
+
+#tab-notes #notesSearchInput {
+    width: 100% !important;
+    height: 31px !important;
+    padding: 0 26px 0 28px !important;
+    margin: 0 !important;
+    font-size: 0.76rem !important;
+    border-radius: 7px !important;
+    background: #111622 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    color: #f1f5f9 !important;
+    outline: none !important;
+    transition: border-color 0.14s ease, background 0.14s ease !important;
+}
+
+#tab-notes #notesSearchInput:focus {
+    border-color: rgba(96, 165, 250, 0.55) !important;
+    background: #141b2a !important;
+}
+
+.npw-sb-filter-pills {
+    display: flex;
+    gap: 4px;
+}
+
+.npw-sb-fpill {
+    flex: 1;
+    height: 23px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: #0f141f;
+    color: #94a3b8;
+    font-size: 0.67rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.13s ease;
+}
+
+.npw-sb-fpill:hover {
+    color: #e2e8f0;
+    background: #161d2d;
+}
+
+.npw-sb-fpill.is-active {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #ffffff;
+}
+
+/* Arbre des catégories */
+#notesPagesTree {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+    padding-right: 2px;
+}
+
+.npw-cat-block {
+    --cat-accent: #3b82f6;
+    border-radius: 9px;
+    background: #0e131d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: visible;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.npw-cat-block.is-drop-target {
+    border-color: var(--cat-accent);
+    box-shadow: 0 0 0 1px var(--cat-accent), 0 0 16px rgba(59, 130, 246, 0.25);
+}
+
+.npw-cat-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 8px 7px 10px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    border-left: 3px solid var(--cat-accent);
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+}
+
+.npw-cat-block.is-collapsed .npw-cat-head {
+    border-radius: 8px;
+}
+
+.npw-cat-head:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.npw-cat-head-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.npw-cat-chev {
+    width: 13px;
+    height: 13px;
+    color: #64748b;
+    transition: transform 0.16s ease;
+    flex-shrink: 0;
+}
+
+.npw-cat-block.is-collapsed .npw-cat-chev {
+    transform: rotate(-90deg);
+}
+
+.npw-cat-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.npw-cat-head-right {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.npw-cat-count {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Bouton "+" sur chaque catégorie (Projets, Idées, Important, Notes) */
+.npw-cat-plus-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: #161e2e;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.14s ease;
+}
+
+.npw-cat-plus-btn:hover,
+.npw-cat-plus-btn.is-open {
+    background: var(--cat-accent);
+    border-color: var(--cat-accent);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.npw-cat-plus-btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.npw-cat-body {
+    padding: 6px 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.npw-cat-block.is-collapsed .npw-cat-body {
+    display: none;
+}
+
+/* Séparateurs lisibles Dossiers vs Feuilles individuelles */
+.npw-zone-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 4px 1px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+}
+
+.npw-zone-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.npw-standalone-dropzone {
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background 0.14s ease, outline-color 0.14s ease;
+}
+
+.npw-standalone-dropzone.is-drop-over {
+    background: rgba(59, 130, 246, 0.1);
+    outline: 1px dashed rgba(96, 165, 250, 0.65);
+    padding: 3px;
+}
+
+/* Carte Dossier à l'intérieur d'une catégorie */
+.npw-folder-card {
+    --fld-color: #60a5fa;
+    border-radius: 7px;
+    background: #131926;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.npw-folder-card:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.npw-folder-card.is-drop-over {
+    background: rgba(37, 99, 235, 0.16);
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 1px #60a5fa, 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+
+.npw-folder-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 6px 7px;
+    cursor: pointer;
+}
+
+.npw-folder-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.npw-folder-chev {
+    width: 11px;
+    height: 11px;
+    color: #64748b;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.npw-folder-card.is-collapsed .npw-folder-chev {
+    transform: rotate(-90deg);
+}
+
+.npw-folder-ico {
+    width: 15px;
+    height: 15px;
+    color: var(--fld-color);
+    flex-shrink: 0;
+}
+
+.npw-folder-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.npw-folder-right {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.npw-folder-badge {
+    font-size: 0.63rem;
+    font-weight: 700;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0 5px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.npw-mini-act {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.75;
+    transition: all 0.12s ease;
+}
+
+.npw-mini-act:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.npw-mini-act svg {
+    width: 12px;
+    height: 12px;
+}
+
+.npw-folder-children {
+    margin: 0 6px 6px 13px;
+    padding-left: 8px;
+    border-left: 1.5px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.npw-folder-card.is-collapsed .npw-folder-children {
+    display: none;
+}
+
+.npw-folder-empty {
+    font-size: 0.68rem;
+    color: #64748b;
+    padding: 5px 6px;
+    border-radius: 5px;
+    border: 1px dashed rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.npw-folder-empty button {
+    border: none;
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.npw-folder-empty button:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* Ligne Feuille / Document */
+.npw-page-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.npw-page-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.npw-page-row.is-active {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: rgba(96, 165, 250, 0.55);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.npw-page-row.is-dragging {
+    opacity: 0.42;
+}
+
+.npw-page-grip {
+    color: #475569;
+    font-size: 0.68rem;
+    line-height: 1;
+    cursor: grab;
+    flex-shrink: 0;
+}
+
+.npw-page-row:hover .npw-page-grip {
+    color: #94a3b8;
+}
+
+.npw-page-doc-ico {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    color: #94a3b8;
+}
+
+.npw-page-row.is-active .npw-page-doc-ico {
+    color: #93c5fd;
+}
+
+.npw-page-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.npw-page-pin {
+    color: #f59e0b;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+}
+
+.npw-page-wf-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
+    flex-shrink: 0;
+}
+
+.npw-page-acts {
+    display: none;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.npw-page-row:hover .npw-page-acts,
+.npw-page-row.is-active .npw-page-acts {
+    display: inline-flex;
+}
+
+.npw-page-date {
+    font-size: 0.63rem;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.npw-page-row:hover .npw-page-date {
+    display: none;
+}
+
+.npw-cat-empty-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 2px 0;
+}
+
+.npw-cat-empty-btn {
+    padding: 5px 6px;
+    border-radius: 5px;
+    border: 1px dashed rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.02);
+    color: #94a3b8;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.13s ease;
+}
+
+.npw-cat-empty-btn:hover {
+    border-color: var(--cat-accent);
+    background: rgba(59, 130, 246, 0.12);
+    color: #ffffff;
+}
+
+/* ---------- 2. POPOVER MENU "+" & MENU CONTEXTUEL FLOTTANT ---------- */
+.npw-popover-menu {
+    position: fixed;
+    z-index: 10095;
+    min-width: 232px;
+    background: #0f1420;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: npwPopIn 0.13s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes npwPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.npw-pop-kicker {
+    font-size: 0.61rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #64748b;
+    padding: 4px 8px 3px;
+}
+
+.npw-pop-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 9px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.npw-pop-item:hover {
+    background: rgba(59, 130, 246, 0.18);
+    color: #ffffff;
+}
+
+.npw-pop-item.is-danger {
+    color: #f87171;
+}
+
+.npw-pop-item.is-danger:hover {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fecaca;
+}
+
+.npw-pop-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #93c5fd;
+}
+
+.npw-pop-ico svg {
+    width: 14px;
+    height: 14px;
+}
+
+.npw-pop-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.npw-pop-copy strong {
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.npw-pop-copy span {
+    font-size: 0.67rem;
+    color: #94a3b8;
+    line-height: 1.3;
+}
+
+.npw-pop-sep {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+    margin: 3px 4px;
+}
+
+/* ---------- 3. BARRE D'OUTILS NOTES ÉPURÉE EN 2 LIGNES STRUCTURÉES ---------- */
+#tab-notes #notesToolbar {
+    background: #0b0f18 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 0 !important;
+    padding: 7px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+}
+
+.npw-tb-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.npw-tb-row+.npw-tb-row {
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Ligne 2 épurée : support papier, orientation, dessin & feuille entière sur une seule ligne nette */
+#npwToolbarRow2 #notesPaperControls {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+}
+
+#npwToolbarRow2 .notes-paper-btn,
+#npwToolbarRow2 .notes-lib-trigger-btn,
+#npwToolbarRow2 .notes-hw-btn {
+    height: 27px !important;
+    padding: 0 9px !important;
+    font-size: 0.73rem !important;
+}
+
+#npwToolbarRow2 #btnNoteSheetFullscreen {
+    margin-left: auto;
+}
+
+/* Bouton Workflow dans le ruban supérieur Notes */
+.notes-rib-btn-wf {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(37, 99, 235, 0.22) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    color: #e0f2fe !important;
+    font-weight: 700 !important;
+}
+
+.notes-rib-btn-wf:hover {
+    background: linear-gradient(135deg, #059669 0%, #2563eb 100%) !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+}
+
+.npw-tb-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 4px;
+    border-radius: 7px;
+    background: #121826;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.npw-tb-btn {
+    height: 27px;
+    min-width: 27px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.13s ease;
+}
+
+.npw-tb-btn svg {
+    width: 13.5px;
+    height: 13.5px;
+    flex-shrink: 0;
+}
+
+.npw-tb-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.npw-tb-btn.is-accent {
+    background: rgba(37, 99, 235, 0.16);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #bfdbfe;
+    font-weight: 700;
+}
+
+.npw-tb-btn.is-accent:hover,
+.npw-tb-btn.is-open {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.npw-tb-btn.is-workflow {
+    margin-left: 2px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(37, 99, 235, 0.24) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+    font-weight: 700;
+    padding: 0 9px;
+}
+
+.npw-tb-btn.is-workflow:hover {
+    background: linear-gradient(135deg, #059669 0%, #2563eb 100%);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
+}
+
+.npw-tb-btn.is-workflow.is-workflow-dirty {
+    background: linear-gradient(135deg, #d97706 0%, #059669 100%);
+    border-color: #fcd34d;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+.npw-tb-btn.is-workflow.is-workflow-dirty:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.65);
+}
+
+.npw-tb-btn.is-workflow.is-workflow-synced {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+}
+
+.npw-tb-btn.is-workflow.is-workflow-synced:hover {
+    background: rgba(16, 185, 129, 0.28);
+    color: #ffffff;
+}
+
+.npw-tb-select {
+    height: 25px;
+    padding: 0 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0b0f18;
+    color: #e2e8f0;
+    font-size: 0.73rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+.npw-tb-color {
+    width: 24px;
+    height: 24px;
+    padding: 1px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0b0f18;
+    cursor: pointer;
+}
+
+/* ---------- 4. SÉLECTEUR VISUEL DE TABLEAUX (GRILLE 8x8 + MODÈLES PRO) ---------- */
+.npw-table-picker {
+    position: fixed;
+    z-index: 10096;
+    width: 320px;
+    background: #0d121d;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: npwPopIn 0.14s ease;
+}
+
+.npw-tp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.npw-tp-dim {
+    color: #60a5fa;
+    font-variant-numeric: tabular-nums;
+}
+
+.npw-tp-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 8px;
+    background: #080b12;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.npw-tp-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: #131a29;
+    cursor: pointer;
+    transition: background 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
+}
+
+.npw-tp-cell.is-lit {
+    background: rgba(37, 99, 235, 0.45);
+    border-color: #60a5fa;
+}
+
+.npw-tp-templates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.npw-tp-tpl-btn {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #141b29;
+    color: #cbd5e1;
+    font-size: 0.71rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.npw-tp-tpl-btn:hover {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: rgba(96, 165, 250, 0.5);
+    color: #ffffff;
+}
+
+/* Barre flottante contextuelle quand le curseur est dans un tableau */
+.npw-table-floatbar {
+    position: fixed;
+    z-index: 9500;
+    display: none;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 7px;
+    border-radius: 8px;
+    background: #0e131f;
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.npw-table-floatbar.is-visible {
+    display: inline-flex;
+}
+
+.npw-tf-btn {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #161e2e;
+    color: #e2e8f0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.npw-tf-btn:hover {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.npw-tf-btn.is-del {
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.npw-tf-btn.is-del:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Style propre des tableaux et blocs insérés dans la feuille #noteEditor */
+#noteEditor table.npw-pro-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.88rem;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#noteEditor table.npw-pro-table th,
+#noteEditor table.npw-pro-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 11px;
+    text-align: left;
+    vertical-align: top;
+    color: #0f172a;
+    min-width: 64px;
+}
+
+#noteEditor table.npw-pro-table th {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+}
+
+#noteEditor table.npw-pro-table.theme-emerald th {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+#noteEditor table.npw-pro-table.theme-amber th {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+#noteEditor table.npw-pro-table.theme-slate th {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+#noteEditor table.npw-pro-table tr:nth-child(even) td {
+    background: rgba(241, 245, 249, 0.65);
+}
+
+/* ---------- 5. STUDIO D'INSERTION COMPLET (FORMES, BLOCS, SCHÉMAS) ---------- */
+.npw-insert-popover {
+    position: fixed;
+    z-index: 10096;
+    width: min(540px, calc(100vw - 28px));
+    max-height: min(520px, 80vh);
+    background: #0c111c;
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    border-radius: 13px;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.82);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: npwPopIn 0.14s ease;
+}
+
+.npw-ins-head {
+    padding: 10px 14px;
+    background: #101726;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.npw-ins-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.npw-ins-tab {
+    height: 27px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.13s ease;
+}
+
+.npw-ins-tab:hover {
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.npw-ins-tab.is-active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.npw-ins-body {
+    padding: 12px 14px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.npw-ins-card {
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #131a2a;
+    color: #e2e8f0;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: all 0.13s ease;
+}
+
+.npw-ins-card:hover {
+    background: rgba(37, 99, 235, 0.2);
+    border-color: rgba(96, 165, 250, 0.55);
+    transform: translateY(-1px);
+}
+
+.npw-ins-card-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+    color: #93c5fd;
+}
+
+.npw-ins-card-ico svg {
+    width: 17px;
+    height: 17px;
+}
+
+.npw-ins-card-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.npw-ins-card-txt strong {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.npw-ins-card-txt span {
+    font-size: 0.64rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 6. MODALE DE CRÉATION DOSSIER & TRANSFERT WORKFLOW ---------- */
+.npw-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10100;
+    background: rgba(3, 7, 16, 0.78);
+    backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.npw-dialog {
+    width: 100%;
+    max-width: 920px;
+    max-height: min(88vh, 740px);
+    background: #0c101a;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    color: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: npwPopIn 0.16s ease;
+}
+
+.npw-dialog.is-compact {
+    max-width: 440px;
+}
+
+.npw-dlg-head {
+    padding: 15px 20px;
+    background: #101624;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.npw-dlg-head-title h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.npw-dlg-head-title p {
+    margin: 3px 0 0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.npw-dlg-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.npw-dlg-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ffffff;
+}
+
+/* Grille 2 colonnes du navigateur de transfert vers Projets de Vie & Workflows */
+.npw-wf-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(280px, 0.95fr) minmax(320px, 1.25fr);
+    overflow: hidden;
+}
+
+.npw-wf-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 14px 18px;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.npw-wf-col+.npw-wf-col {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0e1320;
+}
+
+.npw-wf-step-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.npw-wf-step-title {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #93c5fd;
+}
+
+.npw-wf-tree {
+    flex: 1 1 auto;
+    min-height: 180px;
+    overflow-y: auto;
+    border-radius: 9px;
+    background: #080b12;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.npw-wf-cat-lbl {
+    font-size: 0.71rem;
+    font-weight: 800;
+    color: #cbd5e1;
+    padding: 3px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.npw-wf-chk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    transition: background 0.12s ease;
+}
+
+.npw-wf-chk-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.npw-wf-chk-row.is-folder {
+    background: rgba(255, 255, 255, 0.03);
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.npw-wf-chk-row.is-subpage {
+    margin-left: 18px;
+}
+
+.npw-wf-chk-row input[type="checkbox"] {
+    accent-color: #2563eb;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* Cartes de sélection du Projet / Workflow cible */
+.npw-proj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.npw-proj-card {
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #131a2a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.14s ease;
+}
+
+.npw-proj-card:hover {
+    border-color: rgba(96, 165, 250, 0.45);
+    background: #172034;
+}
+
+.npw-proj-card.is-selected {
+    border-color: #3b82f6;
+    background: rgba(37, 99, 235, 0.2);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+}
+
+.npw-proj-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.npw-proj-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.npw-proj-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.npw-proj-title {
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.npw-open-pill {
+    font-size: 0.59rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+}
+
+.npw-proj-sub {
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+.npw-mode-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.npw-mode-card {
+    padding: 8px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #131a2a;
+    color: #cbd5e1;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: all 0.13s ease;
+}
+
+.npw-mode-card strong {
+    font-size: 0.73rem;
+    color: #f8fafc;
+}
+
+.npw-mode-card span {
+    font-size: 0.64rem;
+    color: #94a3b8;
+    line-height: 1.3;
+}
+
+.npw-mode-card.is-selected {
+    border-color: #3b82f6;
+    background: rgba(37, 99, 235, 0.22);
+}
+
+.npw-dlg-foot {
+    padding: 12px 20px;
+    background: #101624;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.npw-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #182032;
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.14s ease;
+}
+
+.npw-btn:hover {
+    background: #222d45;
+    color: #ffffff;
+}
+
+.npw-btn.is-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.npw-btn.is-primary:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+}
+
+.npw-color-dots {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.npw-color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+.npw-color-dot.is-selected {
+    border-color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 2px #2563eb;
+}
+
+/* Badge de liaison Workflow dans le bandeau de la feuille */
+.npw-linked-wf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    color: #6ee7b7;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.13s ease;
+}
+
+.npw-linked-wf-pill:hover {
+    background: rgba(16, 185, 129, 0.26);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   FEUILLE A4 / HORIZONTALE RÉELLE INTÉGRÉE DANS LE CANVAS WORKFLOW
+   (Conserve papier, écriture manuscrite, tableaux, formes Canva et dessins,
+    avec les 4 points d'attache tout autour + bouton Modifier dans Notes)
+   ========================================================================== */
+.lp-node.is-note-sheet {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #0d1320 !important;
+    border-color: rgba(148, 163, 184, 0.32) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+}
+
+.lp-node.is-note-sheet .lp-node-head {
+    padding: 6px 10px !important;
+    flex-shrink: 0;
+}
+
+.lp-node.is-note-sheet .lp-node-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 6px 8px 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+}
+
+.lp-node.is-note-sheet .lp-node-title {
+    font-size: 0.8rem !important;
+    line-height: 1.25 !important;
+    flex-shrink: 0;
+}
+
+.lp-ns-viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 180px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #090d16;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+}
+
+.lp-ns-stage {
+    --ns-scale: calc((var(--ns-w, 340) - 18) / var(--ns-base-w, 794));
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(var(--ns-scale));
+    transform-origin: top left;
+    pointer-events: none;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.lp-ns-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #f8f9fb;
+    color: #1e293b;
+}
+
+.lp-ns-stage .notes-sheet-chrome {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lp-ns-stage.paper-blank .notes-sheet-chrome {
+    display: none !important;
+}
+
+.lp-ns-editor {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 34px 38px;
+    color: #1e293b;
+    font-size: 16px;
+    line-height: 1.72;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.lp-ns-stage.is-physical-sheet .lp-ns-editor {
+    color: #1f2a44;
+    font-size: 15.5px;
+    line-height: 32px;
+}
+
+.lp-ns-stage.is-physical-sheet .lp-ns-editor p,
+.lp-ns-stage.is-physical-sheet .lp-ns-editor div,
+.lp-ns-stage.is-physical-sheet .lp-ns-editor li,
+.lp-ns-stage.is-physical-sheet .lp-ns-editor h1,
+.lp-ns-stage.is-physical-sheet .lp-ns-editor h2,
+.lp-ns-stage.is-physical-sheet .lp-ns-editor h3 {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 32px;
+}
+
+.lp-ns-stage.paper-seyes .lp-ns-frame {
+    background-color: #fcfcfd;
+}
+
+.lp-ns-stage.paper-seyes .lp-ns-editor {
+    padding: 102px 34px 84px 158px;
+}
+
+.lp-ns-stage.paper-brouillon .lp-ns-frame {
+    background-color: #f2ebd9;
+    background-image: radial-gradient(rgba(120, 102, 74, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(84, 68, 46, 0.14) 0px, rgba(84, 68, 46, 0.03) 26px, transparent 52px);
+    background-size: 16px 16px, 100% 100%;
+    border-left: 4px solid #a83c3c;
+}
+
+.lp-ns-stage.paper-brouillon .lp-ns-editor {
+    padding: 94px 36px 72px 116px;
+}
+
+.lp-ns-stage.paper-cahier_spirale .lp-ns-frame {
+    background-color: #fbfcfe;
+}
+
+.lp-ns-stage.paper-cahier_spirale .lp-ns-editor {
+    padding: 74px 36px 68px 104px;
+}
+
+.lp-ns-stage.paper-bloc_jaune .lp-ns-frame {
+    background-color: #fbf3b8;
+    background-image: radial-gradient(rgba(160, 130, 30, 0.06) 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+
+.lp-ns-stage.paper-bloc_jaune .lp-ns-editor {
+    padding: 108px 36px 68px 128px;
+}
+
+.lp-ns-stage.paper-cahier_ecolier .lp-ns-frame {
+    background-color: #faf7ee;
+    border: 5px solid #7c5838;
+    border-left: 16px solid #593d25;
+}
+
+.lp-ns-stage.paper-cahier_ecolier .lp-ns-editor {
+    padding: 96px 36px 72px 136px;
+}
+
+.lp-ns-stage.paper-bloc_millimetre .lp-ns-frame {
+    background-color: #fffbf5;
+}
+
+.lp-ns-stage.paper-bloc_millimetre .lp-ns-editor {
+    padding: 88px 40px 64px 64px;
+}
+
+.lp-ns-stage.paper-moleskine .lp-ns-frame {
+    background-color: #f8f2e0;
+    border: 6px solid #16181e;
+    border-left: 18px solid #101217;
+}
+
+.lp-ns-stage.paper-moleskine .lp-ns-editor {
+    padding: 90px 84px 74px 66px;
+}
+
+.lp-ns-stage.paper-bullet_dot .lp-ns-frame {
+    background-color: #faf8f4;
+    border: 4px solid #334155;
+    border-left: 16px solid #1e293b;
+}
+
+.lp-ns-stage.paper-bullet_dot .lp-ns-editor {
+    padding: 74px 48px 68px 64px;
+}
+
+.lp-ns-stage.paper-carnet_cuir .lp-ns-frame {
+    background-color: #f3e6cc;
+    border: 6px solid #593116;
+    border-left: 22px solid #47250f;
+}
+
+.lp-ns-stage.paper-carnet_cuir .lp-ns-editor {
+    padding: 88px 46px 72px 72px;
+    color: #2d1e12;
+}
+
+.lp-ns-stage.paper-carnet_kraft .lp-ns-frame {
+    background-color: #d7b78e;
+    border: 3px solid #27272a;
+    border-left: 26px solid #18181b;
+}
+
+.lp-ns-stage.paper-carnet_kraft .lp-ns-editor {
+    padding: 72px 46px 68px 58px;
+    color: #1c150e;
+}
+
+.lp-ns-stage.paper-carnet_cornell .lp-ns-frame {
+    background-color: #fbfcfd;
+}
+
+.lp-ns-stage.paper-carnet_cornell .lp-ns-editor {
+    padding: 110px 36px 128px 232px;
+}
+
+/* Écriture manuscrite fidèle sur la feuille dans le workflow */
+.lp-ns-stage.is-handwriting .lp-ns-editor {
+    font-family: 'Caveat', 'Kalam', 'Segoe Print', cursive !important;
+    font-size: 26px !important;
+    font-weight: 600 !important;
+    color: var(--note-ink-color, #22305a) !important;
+    -webkit-text-stroke: 0.35px var(--note-ink-color, #22305a);
+}
+
+.lp-ns-stage.is-handwriting.pen-bille .lp-ns-editor {
+    font-family: 'Kalam', 'Caveat', cursive !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+}
+
+.lp-ns-stage.is-handwriting.pen-plume .lp-ns-editor {
+    font-family: 'Caveat', 'Shadows Into Light Two', cursive !important;
+    font-size: 28px !important;
+    font-style: italic;
+}
+
+.lp-ns-elements {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.lp-ns-el {
+    position: absolute;
+    pointer-events: none !important;
+}
+
+.lp-ns-draw-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.lp-ns-hover-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%) translateY(6px);
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(96, 165, 250, 0.55);
+    color: #e0f2fe;
+    font-size: 0.65rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+    z-index: 8;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.lp-ns-viewport:hover .lp-ns-hover-hint {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 900px) {
+    .npw-wf-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .npw-ins-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   THÈME JAUNE AGENDATIQUE DOUX PROFESSIONNEL (TYPE CARNET / NOTES)
+   Appliqué aux deux conteneurs : explorateur gauche (#notesSidebar) & barre d'outils (#notesToolbar)
+   ========================================================================== */
+#tab-notes #notesSidebar {
+    background: linear-gradient(180deg, #FDF6DA 0%, #F5E6B3 100%) !important;
+    border: 1px solid #D9C074 !important;
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-top {
+    border-bottom-color: rgba(128, 96, 24, 0.2) !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-title {
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-title svg {
+    color: #9A6700 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-stats {
+    color: #6B582C !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-transfer-btn {
+    background: #EFE0A8 !important;
+    border-color: #C9A94D !important;
+    color: #3D2E0A !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-transfer-btn:hover {
+    background: #2563EB !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-search-ico {
+    color: #7D6838 !important;
+}
+
+#tab-notes #notesSearchInput {
+    background: #FFFDF5 !important;
+    border: 1px solid #D9C179 !important;
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSearchInput::placeholder {
+    color: #8A7545 !important;
+}
+
+#tab-notes #notesSearchInput:focus {
+    background: #FFFFFF !important;
+    border-color: #B48216 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-fpill {
+    background: #EFE2B3 !important;
+    border-color: #D7BE73 !important;
+    color: #54431E !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-fpill:hover {
+    background: #E7D596 !important;
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-fpill.is-active {
+    background: #FFFDF4 !important;
+    border-color: #B88A1E !important;
+    color: #1F1A11 !important;
+    box-shadow: 0 1px 3px rgba(96, 68, 12, 0.14) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-block {
+    background: #FFFBF0 !important;
+    border: 1px solid #E2CB86 !important;
+    box-shadow: 0 1px 3px rgba(105, 78, 18, 0.08) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-head {
+    background: linear-gradient(90deg, rgba(196, 152, 42, 0.09) 0%, transparent 100%) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-head:hover {
+    background: rgba(196, 152, 42, 0.15) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-chev {
+    color: #7A6535 !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-name {
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-count {
+    background: #F3E5B6 !important;
+    color: #5A471E !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-plus-btn {
+    background: #F6E9BC !important;
+    border-color: #D5BA6E !important;
+    color: #2B2212 !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-body {
+    border-top-color: rgba(138, 106, 32, 0.14) !important;
+}
+
+#tab-notes #notesSidebar .npw-folder-card {
+    background: #FAF2D4 !important;
+    border-color: #E0C880 !important;
+}
+
+#tab-notes #notesSidebar .npw-folder-name {
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSidebar .npw-folder-count {
+    background: #EFE0AE !important;
+    color: #5C4920 !important;
+}
+
+#tab-notes #notesSidebar .npw-folder-children {
+    border-left-color: rgba(138, 106, 32, 0.25) !important;
+}
+
+#tab-notes #notesSidebar .npw-folder-empty {
+    color: #7A6535 !important;
+    border-color: rgba(138, 106, 32, 0.28) !important;
+}
+
+#tab-notes #notesSidebar .npw-page-row {
+    color: #2E2514 !important;
+}
+
+#tab-notes #notesSidebar .npw-page-row:hover {
+    background: #F4E7B8 !important;
+    color: #141008 !important;
+}
+
+#tab-notes #notesSidebar .npw-page-row.is-active {
+    background: #FCEBA8 !important;
+    border-color: #C9961A !important;
+    color: #141008 !important;
+}
+
+#tab-notes #notesSidebar .npw-page-grip,
+#tab-notes #notesSidebar .npw-page-doc-ico,
+#tab-notes #notesSidebar .npw-page-date,
+#tab-notes #notesSidebar .npw-mini-act {
+    color: #7A6535 !important;
+}
+
+#tab-notes #notesSidebar .npw-mini-act:hover {
+    background: rgba(138, 106, 32, 0.16) !important;
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-empty-btn {
+    background: #FBF4D9 !important;
+    border: 1px dashed #CDB367 !important;
+    color: #54431E !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-empty-btn:hover {
+    background: #F3E4AE !important;
+    color: #1F1A11 !important;
+}
+
+/* Barre d'outils (#notesToolbar) : même jaune agendatique doux professionnel */
+#tab-notes #notesToolbar {
+    background: linear-gradient(180deg, #FDF6DA 0%, #F5E6B3 100%) !important;
+    border: 1px solid #D9C074 !important;
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-row+.npw-tb-row {
+    border-top-color: rgba(128, 96, 24, 0.2) !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-cluster {
+    background: #F4E5B2 !important;
+    border: 1px solid #D9C074 !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-btn {
+    color: #2B2212 !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-btn:hover {
+    background: #EAD692 !important;
+    color: #141008 !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-btn.is-accent {
+    background: #FFFDF5 !important;
+    border-color: #CCA94F !important;
+    color: #2B2212 !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-btn.is-accent:hover,
+#tab-notes #notesToolbar .npw-tb-btn.is-open {
+    background: #2563EB !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-btn.is-workflow {
+    background: linear-gradient(135deg, #0D9488 0%, #1D4ED8 100%) !important;
+    border-color: #0F766E !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-select,
+#tab-notes #notesToolbar .npw-tb-color {
+    background: #FFFDF5 !important;
+    border-color: #D4BA6E !important;
+    color: #1F1A11 !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-seg {
+    background: #F4E5B2 !important;
+    border-color: #D9C074 !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-btn,
+#tab-notes #notesToolbar .notes-lib-trigger-btn,
+#tab-notes #notesToolbar .notes-hw-btn {
+    background: #FFFDF5 !important;
+    border-color: #D4BA6E !important;
+    color: #2B2212 !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-btn:hover,
+#tab-notes #notesToolbar .notes-lib-trigger-btn:hover,
+#tab-notes #notesToolbar .notes-hw-btn:hover {
+    background: #EFE0A8 !important;
+    color: #141008 !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-btn.is-active,
+#tab-notes #notesToolbar .notes-hw-btn.is-active,
+#tab-notes #notesToolbar .notes-lib-trigger-btn.is-active {
+    background: #2563EB !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   ARCHITECTURE COULEURS PRO NOTES — HIÉRARCHIE 3 NIVEAUX (CONFORT VISUEL & COHÉRENCE)
+   1. Page Background      (--npw-page-bg)  : Fond général & bureau de lecture (#0C1018 / #0E131D)
+   2. Card Background      (--npw-card-bg)  : Fond des panneaux & cartes (#131924 / #171F2E)
+   3. Component Background (--npw-comp-bg)  : Fond des champs, groupes, dossiers & boutons (#1D2738)
+   (Aucune modification de structure, dimensions, espacements ou géométrie.)
+   ========================================================================== */
+#tab-notes,
+.npw-modal-backdrop,
+.npw-insert-popover,
+.npw-table-picker,
+.npw-table-floatbar,
+.npw-cat-add-pop,
+.npw-row-menu-pop {
+    --npw-page-bg: #0C1018;
+    --npw-page-stage: #0E131D;
+    --npw-card-bg: #131924;
+    --npw-card-elevated: #171F2E;
+    --npw-card-border: #222C3D;
+    --npw-comp-bg: #1D2738;
+    --npw-comp-hover: #253248;
+    --npw-comp-active: #2554C7;
+    --npw-comp-active-soft: rgba(59, 130, 246, 0.17);
+    --npw-comp-border: #2B3950;
+    --npw-comp-border-hover: #3B4E6D;
+    --npw-text-primary: #ECF1F8;
+    --npw-text-secondary: #9BA9BE;
+    --npw-text-muted: #6C7B91;
+    --npw-sheet-ivory: #FAF9F5;
+    --npw-sheet-ink: #192230;
+}
+
+/* ---------- 1. PAGE BACKGROUND (FOND GÉNÉRAL DE LA PAGE & BUREAU DE LA FEUILLE) ---------- */
+#tab-notes #notePaperStage.notes-paper-stage {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(79, 134, 247, 0.06) 0%, rgba(12, 16, 24, 0.96) 72%),
+        var(--npw-page-stage) !important;
+    border-color: var(--npw-card-border) !important;
+    scrollbar-color: #314059 var(--npw-page-bg);
+}
+
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-track,
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-corner {
+    background: var(--npw-page-bg);
+}
+
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-thumb {
+    background: #314059;
+    border-color: var(--npw-page-bg);
+}
+
+#tab-notes #notePaperStage.notes-paper-stage::-webkit-scrollbar-thumb:hover {
+    background: #4B6387;
+}
+
+/* Feuille blanche A4 (21 × 29,7 cm = 794 × 1123 px) : teinte d'origine #F4E799 + couleur personnalisable */
+#tab-notes #notePaperStage.paper-blank #noteSheetFrame {
+    background: var(--note-custom-sheet-bg, #F4E799) !important;
+    background-color: var(--note-custom-sheet-bg, #F4E799) !important;
+    box-shadow:
+        0 20px 50px rgba(4, 7, 14, 0.62),
+        0 4px 14px rgba(4, 7, 14, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+#tab-notes #notePaperStage #noteSheetFrame.has-custom-sheet-color {
+    background-color: var(--note-custom-sheet-bg) !important;
+}
+
+#tab-notes #notePaperStage.paper-blank #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage.paper-blank #noteEditor,
+body.notes-fullscreen #tab-notes #notePaperStage.paper-blank #noteEditor {
+    color: #1C1709 !important;
+}
+
+#tab-notes #notePaperStage #noteSheetFrame.is-dark-sheet #noteEditor,
+body.mr-block-fullscreen #tab-notes #notePaperStage #noteSheetFrame.is-dark-sheet #noteEditor,
+body.notes-fullscreen #tab-notes #notePaperStage #noteSheetFrame.is-dark-sheet #noteEditor {
+    color: #F1F5F9 !important;
+    caret-color: #60A5FA !important;
+}
+
+/* ---------- 2. CARD BACKGROUND (FOND DES CARTES, PANNEAUX & BARRES STRUCTURANTES) ---------- */
+#tab-notes .notes-unified-ribbon,
+#tab-notes #notesSidebar,
+#tab-notes #notesToolbar,
+#tab-notes .notes-doc-statusbar,
+#tab-notes .nds-dock,
+#tab-notes .notes-elements-drawer {
+    background: var(--npw-card-bg) !important;
+    background-image: none !important;
+    border-color: var(--npw-card-border) !important;
+    color: var(--npw-text-primary) !important;
+}
+
+body.mr-note-sheet-fullscreen #tab-notes #noteDocStatusBar,
+body.mr-note-sheet-fullscreen .nds-dock.is-open {
+    background: rgba(19, 25, 36, 0.96) !important;
+    border-color: var(--npw-comp-border) !important;
+}
+
+#tab-notes .notes-elements-drawer .ned-head {
+    background: var(--npw-card-elevated) !important;
+    border-bottom-color: var(--npw-card-border) !important;
+}
+
+/* Vue quand aucune page n'est ouverte : même bureau sombre + feuille A4 exacte 21 × 29,7 cm (794 × 1123 px) #F4E799 */
+#tab-notes #noteEditorPlaceholder {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: scroll !important;
+    overflow-x: auto !important;
+    padding: 24px 28px 54px !important;
+    box-sizing: border-box !important;
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(79, 134, 247, 0.06) 0%, rgba(12, 16, 24, 0.96) 72%),
+        var(--npw-page-stage) !important;
+    border: 1px solid var(--npw-card-border) !important;
+    border-radius: 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: #314059 var(--npw-page-bg);
+}
+
+#tab-notes #noteEditorPlaceholder::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+
+#tab-notes #noteEditorPlaceholder::-webkit-scrollbar-track,
+#tab-notes #noteEditorPlaceholder::-webkit-scrollbar-corner {
+    background: var(--npw-page-bg);
+}
+
+#tab-notes #noteEditorPlaceholder::-webkit-scrollbar-thumb {
+    background: #314059;
+    border-radius: 99px;
+    border: 2px solid var(--npw-page-bg);
+}
+
+#tab-notes #noteEditorPlaceholder .notes-placeholder-sheet {
+    width: 794px !important;
+    max-width: 100%;
+    flex: 0 0 auto !important;
+    min-height: 1123px !important;
+    background: #F4E799 !important;
+    border-radius: 0 !important;
+    box-shadow:
+        0 20px 50px rgba(4, 7, 14, 0.62),
+        0 4px 14px rgba(4, 7, 14, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 40px 32px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#tab-notes #noteEditorPlaceholder svg {
+    stroke: #3A3114 !important;
+}
+
+#tab-notes #noteEditorPlaceholder p {
+    color: #1C1709 !important;
+}
+
+/* Cartes Catégories (Projets, Idées, Important, Notes) & Modales / Popovers */
+#tab-notes #notesSidebar .npw-cat-block,
+.npw-dialog,
+.npw-insert-popover,
+.npw-table-picker,
+.npw-table-floatbar,
+.npw-cat-add-pop,
+.npw-row-menu-pop {
+    background: var(--npw-card-elevated) !important;
+    border-color: var(--npw-card-border) !important;
+    color: var(--npw-text-primary) !important;
+}
+
+.npw-dlg-head,
+.npw-ins-head {
+    background: var(--npw-card-bg) !important;
+    border-bottom-color: var(--npw-card-border) !important;
+}
+
+.npw-wf-col+.npw-wf-col,
+.npw-wf-tree,
+.npw-tp-grid {
+    background: var(--npw-card-bg) !important;
+    border-color: var(--npw-card-border) !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-top,
+#tab-notes #notesSidebar .npw-cat-body,
+#tab-notes #notesToolbar .npw-tb-row+.npw-tb-row,
+#tab-notes .notes-ribbon-actions {
+    border-color: var(--npw-card-border) !important;
+}
+
+#tab-notes .notes-ribbon-brand h2,
+#tab-notes #notesSidebar .npw-sb-title,
+#tab-notes #notesSidebar .npw-cat-name {
+    color: var(--npw-text-primary) !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-title svg {
+    color: #6EA1FF !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-stats,
+#tab-notes .notes-rib-date,
+#tab-notes .nds-sb-meta {
+    color: var(--npw-text-muted) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-head {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0%, transparent 100%) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-head:hover {
+    background: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* ---------- 3. COMPONENT BACKGROUND (FOND DES ÉLÉMENTS, CHAMPS, GROUPES & BOUTONS) ---------- */
+/* Champs de saisie & menus déroulants */
+#tab-notes #notesSearchInput,
+#tab-notes .notes-rib-title,
+#tab-notes .notes-rib-folder,
+#tab-notes .notes-rib-tags,
+#tab-notes #notesToolbar .npw-tb-select,
+#tab-notes #notesToolbar .npw-tb-color,
+#tab-notes #notesToolbar .form-control,
+#tab-notes .nds-color-custom {
+    background: var(--npw-comp-bg) !important;
+    border-color: var(--npw-comp-border) !important;
+    color: var(--npw-text-primary) !important;
+}
+
+#tab-notes #notesSearchInput::placeholder,
+#tab-notes .notes-rib-title::placeholder,
+#tab-notes .notes-rib-tags::placeholder {
+    color: var(--npw-text-muted) !important;
+}
+
+#tab-notes #notesSearchInput:focus,
+#tab-notes .notes-rib-title:focus,
+#tab-notes .notes-rib-folder:focus,
+#tab-notes .notes-rib-tags:focus,
+#tab-notes #notesToolbar .npw-tb-select:focus {
+    background: var(--npw-comp-hover) !important;
+    border-color: #4F86F7 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-search-ico,
+#tab-notes #notesSidebar .npw-cat-chev {
+    color: var(--npw-text-muted) !important;
+}
+
+/* Groupes / Clusters d'outils */
+#tab-notes #notesToolbar .npw-tb-cluster,
+#tab-notes #notesToolbar .notes-paper-seg,
+#tab-notes .nds-group,
+#tab-notes .nds-sb-zoom-grp {
+    background: var(--npw-comp-bg) !important;
+    border-color: var(--npw-comp-border) !important;
+}
+
+/* Filtres, pastilles, compteurs, dossiers & actions rapides */
+#tab-notes #notesSidebar .npw-sb-fpill,
+#tab-notes #notesSidebar .npw-cat-plus-btn,
+#tab-notes #notesSidebar .npw-folder-card,
+#tab-notes #notesSidebar .npw-cat-empty-btn,
+#tab-notes .nds-sb-pill,
+#tab-notes .nds-sb-navbtn,
+#tab-notes .nds-sb-fitbtn,
+#tab-notes .nds-sb-zbtn,
+#tab-notes .nds-quick-sz,
+.npw-ins-card,
+.npw-tp-tpl-btn,
+.npw-tf-btn,
+.npw-proj-card,
+.npw-mode-card {
+    background: var(--npw-comp-bg) !important;
+    border-color: var(--npw-comp-border) !important;
+    color: var(--npw-text-secondary) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-empty-btn {
+    border-style: dashed !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-count,
+#tab-notes #notesSidebar .npw-folder-count {
+    background: var(--npw-comp-bg) !important;
+    color: var(--npw-text-secondary) !important;
+}
+
+#tab-notes #notesSidebar .npw-folder-name {
+    color: var(--npw-text-primary) !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-fpill:hover,
+#tab-notes #notesSidebar .npw-cat-empty-btn:hover,
+#tab-notes .nds-sb-pill:hover,
+#tab-notes .nds-sb-navbtn:hover,
+#tab-notes .nds-sb-fitbtn:hover,
+#tab-notes .nds-sb-zbtn:hover,
+#tab-notes .nds-quick-sz:hover,
+.npw-ins-card:hover,
+.npw-tp-tpl-btn:hover,
+.npw-tf-btn:hover,
+.npw-proj-card:hover {
+    background: var(--npw-comp-hover) !important;
+    border-color: var(--npw-comp-border-hover) !important;
+    color: var(--npw-text-primary) !important;
+}
+
+#tab-notes #notesSidebar .npw-cat-plus-btn:hover,
+#tab-notes #notesSidebar .npw-cat-plus-btn.is-open {
+    background: var(--cat-accent) !important;
+    border-color: var(--cat-accent) !important;
+    color: #FFFFFF !important;
+}
+
+/* Lignes de feuilles dans l'explorateur */
+#tab-notes #notesSidebar .npw-page-row {
+    color: #D5DFEC !important;
+}
+
+#tab-notes #notesSidebar .npw-page-row:hover {
+    background: var(--npw-comp-bg) !important;
+    color: var(--npw-text-primary) !important;
+}
+
+#tab-notes #notesSidebar .npw-page-row.is-active,
+#tab-notes #notesSidebar .npw-sb-fpill.is-active,
+.npw-proj-card.is-selected {
+    background: var(--npw-comp-active-soft) !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes #notesSidebar .npw-page-doc-ico,
+#tab-notes #notesSidebar .npw-page-date,
+#tab-notes #notesSidebar .npw-page-grip,
+#tab-notes #notesSidebar .npw-mini-act {
+    color: var(--npw-text-muted) !important;
+}
+
+#tab-notes #notesSidebar .npw-page-row.is-active .npw-page-doc-ico {
+    color: #7FB0FF !important;
+}
+
+/* Boutons de la barre d'outils & du ruban supérieur */
+#tab-notes #notesToolbar .npw-tb-btn {
+    color: #D2DCEB !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-btn:hover,
+#tab-notes .nds-tool-btn:hover {
+    background: var(--npw-comp-hover) !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes #notesToolbar .notes-lib-trigger-btn,
+#tab-notes #notesToolbar .notes-hw-btn,
+#tab-notes #notesToolbar .npw-tb-btn.is-accent,
+#tab-notes .notes-rib-btn-dl,
+#tab-notes #noteEditorPlaceholder .btn:not(.btn-primary) {
+    background: var(--npw-comp-bg) !important;
+    border-color: var(--npw-comp-border) !important;
+    color: var(--npw-text-primary) !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-btn:not(.is-active) {
+    color: #000000 !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-btn:not(.is-active) svg {
+    color: #000000 !important;
+    stroke: #000000 !important;
+}
+
+#tab-notes #notesToolbar .notes-paper-btn:hover,
+#tab-notes #notesToolbar .notes-lib-trigger-btn:hover,
+#tab-notes #notesToolbar .notes-hw-btn:hover,
+#tab-notes #notesToolbar .npw-tb-btn.is-accent:hover,
+#tab-notes .notes-rib-btn-dl:hover,
+#tab-notes #noteEditorPlaceholder .btn:not(.btn-primary):hover {
+    background: var(--npw-comp-hover) !important;
+    border-color: var(--npw-comp-border-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* États actifs cohérents (bleu saphir professionnel doux) */
+#tab-notes #notesToolbar .notes-paper-btn.is-active,
+#tab-notes #notesToolbar .notes-hw-btn.is-active,
+#tab-notes #notesToolbar .notes-lib-trigger-btn.is-active,
+#tab-notes #notesToolbar .npw-tb-btn.is-open,
+#tab-notes .notes-rib-btn-primary,
+#tab-notes #noteEditorPlaceholder .btn-primary,
+#tab-notes .nds-tool-btn.is-active,
+#tab-notes .nds-sb-fitbtn.is-active,
+#tab-notes .nds-quick-sz.is-active,
+.npw-ins-tab.is-active {
+    background: var(--npw-comp-active) !important;
+    border-color: #4A7AF0 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Boutons Workflow & IA harmonisés dans la même gamme sobre */
+#tab-notes #notesSidebar .npw-sb-transfer-btn,
+#tab-notes #notesToolbar .npw-tb-btn.is-workflow,
+#tab-notes .notes-rib-btn-wf {
+    background: rgba(20, 184, 166, 0.14) !important;
+    border-color: rgba(45, 212, 191, 0.34) !important;
+    color: #99F6E4 !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-transfer-btn:hover,
+#tab-notes #notesToolbar .npw-tb-btn.is-workflow:hover,
+#tab-notes .notes-rib-btn-wf:hover {
+    background: #0F766E !important;
+    border-color: #2DD4BF !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes .mth-notes-ai-btn {
+    background: rgba(139, 92, 246, 0.14) !important;
+    border-color: rgba(167, 139, 250, 0.32) !important;
+    color: #DDD6FE !important;
+}
+
+#tab-notes .mth-notes-ai-btn:hover {
+    background: rgba(124, 58, 237, 0.32) !important;
+    border-color: rgba(196, 181, 253, 0.55) !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes .nds-sb-slider,
+#tab-notes .nds-slider {
+    accent-color: #3B82F6 !important;
+}
+
+/* Suppression de la bande supérieure Notes (tout déplacé dans le menu ☰ à droite de la barre d'outils) */
+#tab-notes #notesUnifiedRibbon,
+#tab-notes .notes-unified-ribbon {
+    display: none !important;
+}
+
+#tab-notes #notesSidebar .npw-sb-top {
+    padding-left: 28px !important;
+}
+
+/* Bouton 3 traits (☰) tout à droite de la ligne 1 de la barre d'outils */
+#tab-notes #notesToolbar .npw-tb-menu-btn {
+    margin-left: auto !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 29px !important;
+    padding: 0 !important;
+    background: var(--npw-comp-bg) !important;
+    border: 1px solid var(--npw-comp-border) !important;
+    color: var(--npw-text-primary) !important;
+    border-radius: 6px !important;
+    flex-shrink: 0 !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-menu-btn:hover,
+#tab-notes #notesToolbar .npw-tb-menu-btn.is-open {
+    background: var(--npw-comp-active) !important;
+    border-color: #4A7AF0 !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes #notesToolbar .npw-tb-menu-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+/* Menu déroulant ☰ contenant les propriétés de la page + actions du ruban */
+.npw-ribbon-menu-pop {
+    position: fixed;
+    z-index: 10098;
+    width: 310px;
+    max-width: calc(100vw - 20px);
+    background: #171F2E;
+    border: 1px solid #2B3950;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    color: #ECF1F8;
+    box-sizing: border-box;
+    animation: npwPopIn 0.14s ease;
+}
+
+.npw-ribbon-menu-pop.is-open {
+    display: flex;
+}
+
+.npw-rmp-sec {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.npw-rmp-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8BA0BD;
+}
+
+.npw-rmp-sep {
+    height: 1px;
+    background: #222C3D;
+}
+
+.npw-rmp-doc-empty {
+    font-size: 0.74rem;
+    color: #6C7B91;
+    padding: 4px 2px;
+}
+
+.npw-ribbon-menu-pop #notePageHeader.notes-ribbon-doc {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    height: auto !important;
+    flex: none !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-title,
+.npw-ribbon-menu-pop .notes-rib-folder,
+.npw-ribbon-menu-pop .notes-rib-tags {
+    width: 100% !important;
+    max-width: none !important;
+    flex: none !important;
+    height: 31px !important;
+    padding: 0 10px !important;
+    font-size: 0.78rem !important;
+    background: #1D2738 !important;
+    border: 1px solid #2B3950 !important;
+    border-radius: 6px !important;
+    color: #ECF1F8 !important;
+    box-sizing: border-box !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-title {
+    font-weight: 700 !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-date {
+    font-size: 0.68rem !important;
+    color: #8BA0BD !important;
+    max-width: none !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-del-btn {
+    width: 100% !important;
+    height: 30px !important;
+    gap: 6px !important;
+    border-radius: 6px !important;
+    background: rgba(220, 38, 38, 0.16) !important;
+    border: 1px solid rgba(248, 113, 113, 0.35) !important;
+    color: #FCA5A5 !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-del-btn::after {
+    content: ' Supprimer cette page';
+}
+
+.npw-ribbon-menu-pop .notes-rib-del-btn:hover {
+    background: #DC2626 !important;
+    border-color: #F87171 !important;
+    color: #FFFFFF !important;
+}
+
+.npw-ribbon-menu-pop .notes-ribbon-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 7px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-btn {
+    width: 100% !important;
+    height: 32px !important;
+    justify-content: center !important;
+    padding: 0 10px !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-btn-primary {
+    background: #2554C7 !important;
+    border: 1px solid #4A7AF0 !important;
+    color: #FFFFFF !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-btn-wf {
+    background: #142A2E !important;
+    border: 1px solid #1F5B61 !important;
+    color: #99F6E4 !important;
+}
+
+.npw-ribbon-menu-pop .mth-notes-ai-btn {
+    background: #231D38 !important;
+    border: 1px solid #4C3A7A !important;
+    color: #DDD6FE !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-btn-dl {
+    background: #1D2738 !important;
+    border: 1px solid #2B3950 !important;
+    color: #ECF1F8 !important;
+}
+
+.npw-ribbon-menu-pop .notes-rib-btn:hover {
+    filter: brightness(1.14);
+}
+
+/* ==========================================================================
+   BOUTON "+" PRO EN BAS À DROITE DE #notesSidebar + MODALE CRÉATION DE BLOC 1:1
+   ========================================================================== */
+#tab-notes #notesSidebar .npw-sb-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 8px;
+    margin-top: auto;
+    border-top: 1px solid var(--npw-card-border, #222C3D);
+    flex-shrink: 0;
+}
+
+#tab-notes #notesSidebar .npw-sb-add-cat-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #355084;
+    background: linear-gradient(180deg, #2554C7 0%, #1D43A6 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 6px 16px rgba(15, 34, 84, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+#tab-notes #notesSidebar .npw-sb-add-cat-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+#tab-notes #notesSidebar .npw-sb-add-cat-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(37, 84, 199, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+#tab-notes #notesSidebar .npw-sb-add-cat-btn:active {
+    transform: translateY(0);
+}
+
+#tab-notes #notesSidebar .npw-cat-edit-btn {
+    opacity: 0;
+    transition: opacity 0.13s ease, background 0.13s ease, color 0.13s ease;
+}
+
+#tab-notes #notesSidebar .npw-cat-head:hover .npw-cat-edit-btn {
+    opacity: 1;
+}
+
+/* Modale de création de bloc catégorie avec aperçu 1:1 en direct */
+.npw-cat-creator-dlg {
+    max-width: 460px !important;
+}
+
+.npw-cat-creator-body {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.npw-cat-preview-label {
+    font-size: 0.67rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8BA0BD;
+    margin-bottom: -6px;
+}
+
+.npw-cat-live-preview {
+    background: #171F2E !important;
+    border: 1px solid #2B3950 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+}
+
+.npw-cat-live-preview .npw-cat-head {
+    cursor: default;
+    padding: 9px 10px 9px 12px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    border-left: 3.5px solid var(--cat-accent, #3b82f6);
+}
+
+.npw-cat-prev-emoji {
+    font-size: 0.96rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.npw-cat-inline-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    border-radius: 5px;
+    padding: 3px 8px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    outline: none;
+    transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.npw-cat-inline-input:focus {
+    background: rgba(37, 84, 199, 0.16);
+    border-color: #60A5FA;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+}
+
+.npw-cat-inline-input::placeholder {
+    color: #7E8FA6;
+    font-weight: 500;
+}
+
+.npw-cat-live-preview .npw-cat-body {
+    padding: 8px 10px 10px;
+    border-top: 1px solid #222C3D;
+}
+
+.npw-cat-live-preview .npw-cat-empty-btn {
+    pointer-events: none;
+    background: #1D2738 !important;
+    border: 1px dashed #2B3950 !important;
+    color: #9BA9BE !important;
+}
+
+.npw-cat-live-preview .npw-cat-plus-btn {
+    pointer-events: none;
+    background: #1D2738;
+    border-color: #2B3950;
+    color: #9BA9BE;
+}
+
+.npw-cat-picker-sec {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.npw-cat-picker-sec label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #CBD5E1;
+}
+
+.npw-cat-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+}
+
+.npw-cat-emoji-btn {
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid #2B3950;
+    background: #1D2738;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.npw-cat-emoji-btn:hover {
+    background: #253248;
+    border-color: #4A7AF0;
+    transform: translateY(-1px);
+}
+
+.npw-cat-emoji-btn.is-selected {
+    background: rgba(37, 84, 199, 0.32);
+    border-color: #60A5FA;
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.5);
+}
+
+.npw-btn-danger {
+    background: rgba(220, 38, 38, 0.16) !important;
+    border-color: rgba(248, 113, 113, 0.35) !important;
+    color: #FCA5A5 !important;
+}
+
+.npw-btn-danger:hover {
+    background: #DC2626 !important;
+    border-color: #F87171 !important;
+    color: #FFFFFF !important;
+}
+
+#tab-notes .nds-sb-mode,
+#tab-notes .nds-sb-zpct {
+    color: #8AB4F8 !important;
+}
+
+/* ==========================================================================
+   V401 — NETTOYAGE BARRE D'OUTILS, COULEUR DE FEUILLE LIBRE, APERÇUS VISUELS
+          ENCASÉS DANS FORMES & BLOCS, GALERIE 12 SUPPORTS À LA CRÉATION &
+          VRAIS CARNETS OUVRABLES PAGE PAR PAGE AVEC ANIMATION 3D RÉALISTE
+   ========================================================================== */
+
+/* 1. Suppression stricte des boutons retirés de la barre d'outils */
+#btnNoteElementsDrawer,
+#nsfsElementsBtn,
+#noteElementsDrawer,
+#notesPaperControls .notes-paper-seg[aria-label="Type de feuille"],
+#btnNotePaperBlank,
+#btnNotePaperSeyes,
+#btnNotePaperLibrary,
+#btnNoteHandwriting,
+#nsfsHwBtn {
+    display: none !important;
+}
+
+/* 2. Bouton & Popover Couleur de la Feuille */
+#tab-notes #notesToolbar .notes-sheet-color-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    height: 29px;
+    padding: 0 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.notes-sheet-color-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.notes-sheet-color-popover {
+    position: fixed;
+    z-index: 10250;
+    width: 274px;
+    background: #141B29;
+    border: 1px solid #2B3950;
+    border-radius: 11px;
+    padding: 12px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.82);
+    color: #ECF1F8;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: npwPopIn 0.14s ease;
+}
+
+.nscp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #F8FAFC;
+}
+
+.nscp-reset-btn {
+    background: #1D2738;
+    border: 1px solid #30415C;
+    color: #CBD5E1;
+    font-size: 0.69rem;
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+.nscp-reset-btn:hover {
+    background: #2554C7;
+    border-color: #4A7AF0;
+    color: #FFFFFF;
+}
+
+.nscp-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+}
+
+.nscp-swatch {
+    height: 28px;
+    border-radius: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nscp-swatch:hover {
+    transform: translateY(-1px) scale(1.05);
+    border-color: #FFFFFF;
+}
+
+.nscp-swatch.is-selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 2px #3B82F6;
+}
+
+.nscp-custom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #222C3D;
+}
+
+.nscp-picker-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #CBD5E1;
+    cursor: pointer;
+}
+
+.nscp-picker-lbl input[type="color"] {
+    width: 28px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #394D6D;
+    border-radius: 5px;
+    background: #1D2738;
+    cursor: pointer;
+}
+
+.nscp-hex-inp {
+    width: 82px;
+    height: 27px;
+    background: #0F141F;
+    border: 1px solid #2B3950;
+    border-radius: 5px;
+    color: #F8FAFC;
+    font-family: monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.nscp-all-nb-chk {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.71rem;
+    color: #9FB0C7;
+    cursor: pointer;
+    padding-top: 4px;
+    border-top: 1px solid #222C3D;
+}
+
+.nscp-all-nb-chk input {
+    accent-color: #3B82F6;
+}
+
+/* 3. Modale de création de Nouvelle Page : Galerie complète des 12 feuilles & carnets */
+.nnpm-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.nnpm-tab {
+    height: 27px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #28354B;
+    background: #161E2D;
+    color: #9FB0C7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.13s ease;
+}
+
+.nnpm-tab:hover {
+    background: #1F2A3E;
+    color: #FFFFFF;
+}
+
+.nnpm-tab.is-active {
+    background: #2554C7;
+    border-color: #4A7AF0;
+    color: #FFFFFF;
+}
+
+.notes-modal-paper-grid.nnpm-grid-12 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+@media (max-width: 760px) {
+    .notes-modal-paper-grid.nnpm-grid-12 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+.notes-modal-paper-opt.nnpm-card12 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 9px !important;
+    border-radius: 9px !important;
+    background: #151C2B !important;
+    border: 1.5px solid #263348 !important;
+    text-align: left !important;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.notes-modal-paper-opt.nnpm-card12:hover {
+    background: #1B2538 !important;
+    border-color: #4A7AF0 !important;
+    transform: translateY(-1px);
+}
+
+.notes-modal-paper-opt.nnpm-card12.is-selected {
+    background: rgba(37, 84, 199, 0.22) !important;
+    border-color: #60A5FA !important;
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.45) !important;
+}
+
+.nnpm-card12-preview {
+    position: relative;
+    height: 86px;
+    border-radius: 7px;
+    background: #0B0F18;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.nnpm-card12-preview .notes-modal-paper-thumb {
+    width: 48px !important;
+    height: 68px !important;
+    border-radius: 1px !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.nnpm-card12-preview .notes-modal-paper-thumb.p-blank {
+    background: #F4E799 !important;
+}
+
+/* Miniatures réalistes des 10 couvertures de carnets dans la modale Nouvelle Page */
+.nnpm-mini-book {
+    position: relative;
+    width: 52px;
+    height: 70px;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), 2px 0 0 #E5DEC9, 3px 0 0 rgba(0, 0, 0, 0.35);
+    display: block;
+    overflow: hidden;
+}
+
+.nnpm-mb-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 7px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,255,255,0.12) 65%, rgba(0,0,0,0.35));
+}
+
+.nnpm-mb-plaque {
+    position: absolute;
+    top: 16px;
+    left: 12px;
+    right: 9px;
+    height: 20px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.nnpm-mb-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 6px;
+    width: 3px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.nnpm-mini-book.mc-moleskine { background: linear-gradient(135deg, #1E2128, #0E1015); }
+.nnpm-mini-book.mc-moleskine .nnpm-mb-plaque { background: rgba(244, 231, 153, 0.16); border: 1px solid rgba(244, 231, 153, 0.55); }
+.nnpm-mini-book.mc-moleskine .nnpm-mb-band { background: #090A0D; box-shadow: -1px 0 0 rgba(255,255,255,0.08); }
+
+.nnpm-mini-book.mc-bullet_dot { background: linear-gradient(135deg, #22303C, #131C24); }
+.nnpm-mini-book.mc-bullet_dot .nnpm-mb-plaque { background: rgba(167, 243, 208, 0.18); border: 1px solid rgba(110, 231, 183, 0.55); }
+
+.nnpm-mini-book.mc-carnet_cuir { background: linear-gradient(135deg, #7C3F18, #4D240B); border: 1px dashed rgba(245, 222, 179, 0.45); }
+.nnpm-mini-book.mc-carnet_cuir .nnpm-mb-plaque { background: rgba(251, 234, 198, 0.2); border: 1px solid rgba(251, 191, 36, 0.6); }
+.nnpm-mini-book.mc-carnet_cuir .nnpm-mb-band { top: 28px; bottom: auto; left: 0; right: 0; width: auto; height: 6px; background: #3B1A06; }
+
+.nnpm-mini-book.mc-carnet_kraft { background: linear-gradient(135deg, #B98E63, #966D45); }
+.nnpm-mini-book.mc-carnet_kraft .nnpm-mb-spine { width: 9px; background: #18181B; }
+.nnpm-mini-book.mc-carnet_kraft .nnpm-mb-plaque { background: transparent; border: 1.5px solid #1C1917; }
+.nnpm-mini-book.mc-carnet_kraft .nnpm-mb-band { display: none; }
+
+.nnpm-mini-book.mc-carnet_cornell { background: linear-gradient(135deg, #153E35, #0B231E); }
+.nnpm-mini-book.mc-carnet_cornell .nnpm-mb-plaque { background: #FAF6EA; border: 1px solid #D97706; }
+.nnpm-mini-book.mc-carnet_cornell .nnpm-mb-band { display: none; }
+
+.nnpm-mini-book.mc-cahier_ecolier { background: linear-gradient(135deg, #C81E2B, #93131E); }
+.nnpm-mini-book.mc-cahier_ecolier .nnpm-mb-plaque { background: #FFFFFF; border: 1.5px solid #1E3A8A; border-radius: 4px; }
+.nnpm-mini-book.mc-cahier_ecolier .nnpm-mb-band { display: none; }
+
+.nnpm-mini-book.mc-cahier_spirale { background: linear-gradient(135deg, #1E40AF, #172554); }
+.nnpm-mini-book.mc-cahier_spirale .nnpm-mb-spine { background: repeating-linear-gradient(180deg, #CBD5E1 0 2px, transparent 2px 6px); width: 6px; }
+.nnpm-mini-book.mc-cahier_spirale .nnpm-mb-band { display: none; }
+
+.nnpm-mini-book.mc-bloc_jaune { background: linear-gradient(180deg, #581C1C 0 11px, #F3D766 11px 100%); }
+.nnpm-mini-book.mc-bloc_jaune .nnpm-mb-spine,
+.nnpm-mini-book.mc-bloc_jaune .nnpm-mb-band { display: none; }
+.nnpm-mini-book.mc-bloc_jaune .nnpm-mb-plaque { top: 24px; left: 8px; right: 8px; background: rgba(185, 28, 28, 0.12); border: 1px solid rgba(185, 28, 28, 0.45); }
+
+.nnpm-mini-book.mc-brouillon { background: linear-gradient(135deg, #8B7D6B, #695D4E); }
+.nnpm-mini-book.mc-brouillon .nnpm-mb-spine { background: #7F1D1D; width: 7px; }
+.nnpm-mini-book.mc-brouillon .nnpm-mb-band { display: none; }
+
+.nnpm-mini-book.mc-bloc_millimetre {
+    background-color: #0F2942;
+    background-image: linear-gradient(rgba(56,189,248,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.22) 1px, transparent 1px);
+    background-size: 6px 6px;
+}
+.nnpm-mini-book.mc-bloc_millimetre .nnpm-mb-band { display: none; }
+.nnpm-mini-book.mc-bloc_millimetre .nnpm-mb-plaque { top: auto; bottom: 7px; height: 13px; background: rgba(15, 23, 42, 0.9); border: 1px solid #38BDF8; }
+
+.nnpm-card12-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-style: normal;
+    font-size: 0.58rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+}
+
+.nnpm-card12-badge.is-book {
+    background: rgba(217, 119, 6, 0.92);
+    color: #FFFBEB;
+}
+
+.nnpm-card12-badge.is-a4 {
+    background: rgba(37, 99, 235, 0.88);
+    color: #EFF6FF;
+}
+
+.nnpm-card12-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.nnpm-card12-meta strong {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nnpm-card12-meta small {
+    font-size: 0.64rem;
+    color: #94A3B8;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.nnpm-cswatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    background: #1D2738;
+    color: #CBD5E1;
+    font-size: 0.62rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nnpm-cswatch[data-nnc=""] {
+    width: auto;
+    padding: 0 8px;
+}
+
+.nnpm-cswatch.is-selected {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 2px #3B82F6;
+}
+
+/* 4. Catalogue Visuel Complet "Formes & Blocs" avec aperçu exact encasé avant insertion */
+.npw-insert-popover.is-visual-studio {
+    width: min(860px, calc(100vw - 24px)) !important;
+    max-width: 860px !important;
+    max-height: min(80vh, 660px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 12px !important;
+    box-shadow: 0 28px 76px rgba(0, 0, 0, 0.86) !important;
+    overflow: hidden !important;
+}
+
+.npw-ins-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #111724;
+    border-bottom: 1px solid #222C3D;
+    flex-wrap: wrap;
+}
+
+.npw-ins-top-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.npw-ins-top-title strong {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.npw-ins-top-title span {
+    font-size: 0.7rem;
+    color: #8BA0BD;
+}
+
+.npw-ins-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.npw-ins-search {
+    width: 240px;
+    max-width: 55vw;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid #2B3950;
+    background: #1A2334;
+    color: #F8FAFC;
+    font-size: 0.76rem;
+    outline: none;
+}
+
+.npw-ins-search:focus {
+    border-color: #4F86F7;
+}
+
+.npw-ins-close {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    border: 1px solid #2B3950;
+    background: #1A2334;
+    color: #CBD5E1;
+    cursor: pointer;
+    font-size: 0.86rem;
+}
+
+.npw-ins-close:hover {
+    background: #DC2626;
+    border-color: #F87171;
+    color: #FFFFFF;
+}
+
+.npw-ins-body.is-visual-grid {
+    padding: 14px 16px !important;
+    overflow-y: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.npw-ins-body.is-visual-grid.is-compact-cols {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 780px) {
+    .npw-ins-body.is-visual-grid,
+    .npw-ins-body.is-visual-grid.is-compact-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+.npw-ins-vcard {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid #2A384E;
+    background: #161E2E;
+    color: #ECF1F8;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.npw-ins-vcard:hover {
+    border-color: #5B8DEF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.npw-ins-vstage {
+    position: relative;
+    width: 100%;
+    height: 114px;
+    background-color: #FAF7EE;
+    background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+    background-size: 12px 12px;
+    border-bottom: 1px solid #263348;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.npw-ins-vstage.is-compact-stage {
+    height: 88px;
+}
+
+.npw-ins-block-mini {
+    width: 470px;
+    flex-shrink: 0;
+    transform: scale(0.49);
+    transform-origin: center center;
+    color: #0F172A;
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: left;
+    pointer-events: none;
+}
+
+.npw-ins-block-mini.is-inline-sample {
+    width: 320px;
+    transform: scale(0.76);
+    text-align: center;
+}
+
+.npw-ins-canva-mini {
+    position: relative;
+    flex-shrink: 0;
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0F172A;
+    pointer-events: none;
+}
+
+.npw-ins-canva-mini > * {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.npw-ins-vfoot {
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #161E2E;
+}
+
+.npw-ins-vmeta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.npw-ins-vmeta strong {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.npw-ins-vmeta span {
+    font-size: 0.64rem;
+    color: #8BA0BD;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.npw-ins-vcta {
+    font-style: normal;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: rgba(37, 84, 199, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    color: #93C5FD;
+    flex-shrink: 0;
+    transition: all 0.13s ease;
+}
+
+.npw-ins-vcard:hover .npw-ins-vcta {
+    background: #2563EB;
+    border-color: #60A5FA;
+    color: #FFFFFF;
+}
+
+.npw-ins-empty {
+    grid-column: 1 / -1;
+    padding: 32px;
+    text-align: center;
+    color: #8BA0BD;
+    font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   5. VRAIS CARNETS OUVRABLES PAGE PAR PAGE (COUVERTURE → PAGES → FIN)
+      AVEC TRANCHES DE PAPIER, RELIURE & ANIMATION 3D RÉALISTE
+   ========================================================================== */
+
+/* Barre de navigation du carnet posée au-dessus du carnet */
+.notebook-nav-bar {
+    width: 794px;
+    max-width: 100%;
+    margin: 0 auto 14px !important;
+    padding: 7px 12px;
+    background: #141B29;
+    border: 1px solid #29374E;
+    border-radius: 9px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    z-index: 12;
+}
+
+#notePaperStage.is-landscape .notebook-nav-bar {
+    width: 1123px;
+}
+
+.nbn-left,
+.nbn-center,
+.nbn-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nbn-book-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #FDE68A;
+    background: rgba(217, 119, 6, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.nbn-btn,
+.nbn-arrow {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #2B3950;
+    background: #1D2738;
+    color: #DCE5F2;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.13s ease;
+    white-space: nowrap;
+}
+
+.nbn-btn:hover:not(:disabled),
+.nbn-arrow:hover:not(:disabled) {
+    background: #27354C;
+    border-color: #4F86F7;
+    color: #FFFFFF;
+}
+
+.nbn-arrow:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.nbn-btn.is-active {
+    background: #2554C7;
+    border-color: #60A5FA;
+    color: #FFFFFF;
+}
+
+.nbn-btn.is-add {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.38);
+    color: #A7F3D0;
+}
+
+.nbn-btn.is-add:hover {
+    background: #059669;
+    border-color: #34D399;
+    color: #FFFFFF;
+}
+
+.nbn-btn.is-del {
+    padding: 0 8px;
+    background: rgba(220, 38, 38, 0.14);
+    border-color: rgba(248, 113, 113, 0.32);
+    color: #FCA5A5;
+}
+
+.nbn-btn.is-del:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+}
+
+.nbn-page-select {
+    height: 28px;
+    min-width: 175px;
+    max-width: 240px;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid #324460;
+    background: #0F1522;
+    color: #F8FAFC;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Décor physique autour du carnet : tranches de feuilles, pliure centrale, numéro de page & coins cornés */
+.notebook-physical-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.nb-paper-stack {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #EAE2CE 0px,
+        #EAE2CE 1.5px,
+        #BFB59E 1.5px,
+        #BFB59E 2.6px
+    );
+    box-shadow: 2px 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.nb-paper-stack.is-right {
+    left: 100%;
+    border-radius: 0 3px 3px 0;
+    border-right: 1px solid #968B74;
+}
+
+.nb-paper-stack.is-left {
+    right: 100%;
+    border-radius: 3px 0 0 3px;
+    border-left: 1px solid #968B74;
+}
+
+.nb-paper-stack-bottom {
+    position: absolute;
+    left: 4px;
+    right: 2px;
+    top: 100%;
+    height: 6px;
+    background: repeating-linear-gradient(
+        180deg,
+        #E5DEC9 0px,
+        #E5DEC9 1.5px,
+        #B5AB95 1.5px,
+        #B5AB95 2.5px
+    );
+    border-radius: 0 0 3px 3px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.nb-open-spine-gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 34px;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 14, 24, 0.34) 0%,
+        rgba(15, 23, 42, 0.12) 42%,
+        rgba(255, 255, 255, 0.14) 68%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.nb-folio-badge {
+    position: absolute;
+    bottom: 16px;
+    right: 24px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(51, 65, 85, 0.68);
+    font-family: 'EB Garamond', Georgia, serif;
+    pointer-events: none;
+}
+
+#noteSheetFrame.is-dark-sheet .nb-folio-badge {
+    color: rgba(226, 232, 240, 0.65);
+}
+
+/* Coins interactifs cornés pour tourner les pages à la souris comme un vrai carnet */
+.nb-corner-hotspot {
+    position: absolute;
+    bottom: 0;
+    width: 54px;
+    height: 54px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 0;
+    transition: transform 0.18s ease;
+}
+
+.nb-corner-hotspot.is-next {
+    right: 0;
+    background: linear-gradient(315deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.08) 44%, transparent 50%);
+}
+
+.nb-corner-hotspot.is-next::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #DFD6C0 55%, #B8AE97 100%);
+    box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.24);
+    clip-path: polygon(0 0, 0 100%, 100% 0);
+    transition: width 0.18s ease, height 0.18s ease;
+}
+
+.nb-corner-hotspot.is-next:hover::after {
+    width: 36px;
+    height: 36px;
+}
+
+.nb-corner-hotspot.is-prev {
+    left: 0;
+}
+
+.nb-corner-hotspot.is-prev::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(225deg, #FFFFFF 0%, #DFD6C0 55%, #B8AE97 100%);
+    box-shadow: 3px -3px 8px rgba(0, 0, 0, 0.22);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    opacity: 0.72;
+    transition: width 0.18s ease, height 0.18s ease, opacity 0.18s ease;
+}
+
+.nb-corner-hotspot.is-prev:hover::after {
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+}
+
+/* Couverture Avant & Couverture Arrière réalistes des 10 Carnets */
+.notebook-cover-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 38;
+    display: flex;
+    flex-direction: column;
+}
+
+.nb-cover-surface {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 1123px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 58px;
+    overflow: hidden;
+    user-select: none;
+}
+
+#notePaperStage.is-landscape .nb-cover-surface {
+    min-height: 794px;
+}
+
+.nb-cover-surface.is-front {
+    border-radius: 3px 14px 14px 3px;
+    cursor: pointer;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.45),
+        0 26px 64px rgba(0, 0, 0, 0.78);
+}
+
+.nb-cover-surface.is-back {
+    border-radius: 14px 3px 3px 14px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 26px 64px rgba(0, 0, 0, 0.78);
+}
+
+/* Dos / Reliure sculptée 3D de la couverture */
+.nb-cov-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 34px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.nb-cov-spine.is-left {
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(255, 255, 255, 0.14) 35%,
+        rgba(0, 0, 0, 0.42) 76%,
+        rgba(255, 255, 255, 0.08) 84%,
+        transparent 100%
+    );
+    border-right: 1px solid rgba(0, 0, 0, 0.38);
+}
+
+.nb-cov-spine.is-right {
+    right: 0;
+    background: linear-gradient(
+        270deg,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(255, 255, 255, 0.14) 35%,
+        rgba(0, 0, 0, 0.42) 76%,
+        rgba(255, 255, 255, 0.08) 84%,
+        transparent 100%
+    );
+    border-left: 1px solid rgba(0, 0, 0, 0.38);
+}
+
+/* Matières réalistes sur-mesure pour les 10 modèles de carnets */
+.nb-cover-surface.cover-moleskine {
+    background-color: #14161B;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
+        linear-gradient(140deg, #20242D 0%, #12141A 55%, #0B0D11 100%);
+    background-size: 5px 5px, 100% 100%;
+    color: #F4EFE3;
+}
+
+.nb-cover-surface.cover-bullet_dot {
+    background-color: #16222D;
+    background-image:
+        radial-gradient(rgba(167, 243, 208, 0.18) 1.3px, transparent 0),
+        linear-gradient(145deg, #203242 0%, #131E28 65%, #0D151D 100%);
+    background-size: 22px 22px, 100% 100%;
+    color: #ECFDF5;
+}
+
+.nb-cover-surface.cover-carnet_cuir {
+    background-color: #5C2C10;
+    background-image:
+        radial-gradient(ellipse at 35% 22%, rgba(194, 114, 56, 0.34) 0%, transparent 62%),
+        linear-gradient(145deg, #7C3D18 0%, #52250C 58%, #3A1806 100%);
+    color: #FDF3DF;
+}
+
+.nb-cover-surface.cover-carnet_cuir::before {
+    content: '';
+    position: absolute;
+    inset: 16px 18px 16px 42px;
+    border: 2px dashed rgba(245, 218, 172, 0.48);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.nb-cover-surface.cover-carnet_kraft {
+    background-color: #B48A5E;
+    background-image:
+        radial-gradient(rgba(68, 44, 22, 0.11) 1px, transparent 0),
+        linear-gradient(140deg, #C69C70 0%, #AD8257 58%, #936B43 100%);
+    background-size: 9px 9px, 100% 100%;
+    color: #1C1610;
+}
+
+.nb-cover-surface.cover-carnet_kraft .nb-cov-spine {
+    width: 48px;
+    background: linear-gradient(90deg, #111215 0%, #24262D 55%, #121317 100%);
+}
+
+.nb-cover-surface.cover-carnet_cornell {
+    background: linear-gradient(145deg, #133A32 0%, #0D2923 58%, #071915 100%);
+    color: #FAF5E8;
+}
+
+.nb-cover-surface.cover-carnet_cornell::before {
+    content: '';
+    position: absolute;
+    inset: 22px 24px 22px 48px;
+    border: 1.5px solid rgba(217, 169, 78, 0.55);
+    box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(217, 169, 78, 0.25);
+    pointer-events: none;
+}
+
+.nb-cover-surface.cover-cahier_ecolier {
+    background: linear-gradient(140deg, #C9202D 0%, #A71622 55%, #84101A 100%);
+    color: #FFFFFF;
+}
+
+.nb-cover-surface.cover-cahier_spirale {
+    background: linear-gradient(140deg, #1E3A8A 0%, #172B69 55%, #0F1D4A 100%);
+    border-radius: 2px 10px 10px 2px;
+    color: #EFF6FF;
+}
+
+.nb-cover-surface.cover-bloc_jaune {
+    background: linear-gradient(180deg, #54161B 0px, #3E0F13 56px, #E8C547 56px, #D4AD2F 100%);
+    border-radius: 3px;
+    color: #291D06;
+}
+
+.nb-cover-surface.cover-bloc_jaune .nb-cov-spine {
+    display: none;
+}
+
+.nb-cover-surface.cover-brouillon {
+    background-color: #7D705F;
+    background-image:
+        radial-gradient(rgba(30, 24, 18, 0.14) 1px, transparent 0),
+        linear-gradient(140deg, #8F816F 0%, #736656 60%, #5E5345 100%);
+    background-size: 7px 7px, 100% 100%;
+    color: #1F1A14;
+}
+
+.nb-cover-surface.cover-brouillon .nb-cov-spine {
+    width: 40px;
+    background: linear-gradient(90deg, #5C161B 0%, #7D2027 55%, #4A1014 100%);
+}
+
+.nb-cover-surface.cover-bloc_millimetre {
+    background-color: #0D253C;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    color: #E0F2FE;
+}
+
+/* Accessoires physiques des couvertures : élastique, anneaux spirales, rivets laiton, coins bronze */
+.nb-cov-elastic {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 46px;
+    width: 15px;
+    background: linear-gradient(90deg, #07080A, #232730 48%, #07080A);
+    box-shadow: -2px 0 6px rgba(0, 0, 0, 0.55), 2px 0 6px rgba(0, 0, 0, 0.45);
+    z-index: 4;
+}
+
+.nb-cov-elastic.is-back {
+    right: auto;
+    left: 46px;
+}
+
+.nb-cov-ribbon-tail {
+    position: absolute;
+    bottom: -4px;
+    left: 120px;
+    width: 16px;
+    height: 36px;
+    background: linear-gradient(90deg, #6D131F, #9B1C2C, #5E0F1A);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.nb-spiral-rails {
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    width: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.nb-spiral-rails.is-left { left: -9px; }
+.nb-spiral-rails.is-right { right: -9px; }
+
+.nb-spiral-loop {
+    display: block;
+    width: 26px;
+    height: 11px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #F8FAFC 0%, #94A3B8 48%, #334155 82%, #CBD5E1 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.nb-cov-legal-head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 90px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+}
+
+.nb-cov-legal-head i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FDE68A, #B45309 70%, #78350F 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nb-cov-brass {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #FDE68A 0%, #CA8A04 52%, #713F12 100%);
+    z-index: 4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+.nb-cov-brass.is-tl { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.nb-cov-brass.is-tr { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.nb-cov-brass.is-bl { bottom: 0; left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.nb-cov-brass.is-br { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+.nb-cov-leather-strap {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 84px;
+    height: 44px;
+    background: linear-gradient(180deg, #4A2009, #2E1304);
+    border: 1.5px dashed rgba(245, 218, 172, 0.48);
+    border-right: none;
+    border-radius: 22px 0 0 22px;
+    box-shadow: -4px 6px 14px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    padding-left: 16px;
+    z-index: 5;
+}
+
+.nb-cov-leather-strap i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FEF08A, #B45309 75%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+.nb-cov-stitch-thread {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 14px;
+    width: 3px;
+    background: repeating-linear-gradient(180deg, #FAF6EA 0 10px, transparent 10px 18px);
+    opacity: 0.85;
+    z-index: 4;
+}
+
+.nb-cov-staples {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 180px 0;
+    z-index: 4;
+}
+
+.nb-cov-staples i {
+    display: block;
+    width: 5px;
+    height: 36px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #F1F5F9, #94A3B8, #E2E8F0);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Mise en page centrale de la Couverture Avant */
+.nb-front-inner {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    text-align: center;
+}
+
+.nb-cov-brand {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.72;
+}
+
+.nb-cov-plaque {
+    width: 100%;
+    padding: 28px 26px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: default;
+}
+
+/* Étiquette d'écolier authentique blanche à double filet bleu sur Cahier Cousu & Brouillon & Kraft */
+.cover-cahier_ecolier .nb-cov-plaque {
+    background: #FDFBF5;
+    border: 3px double #1E3A8A;
+    border-radius: 14px;
+    color: #1E293B;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.cover-carnet_kraft .nb-cov-plaque,
+.cover-brouillon .nb-cov-plaque,
+.cover-bloc_jaune .nb-cov-plaque {
+    background: rgba(253, 250, 241, 0.92);
+    border: 2px solid #292524;
+    color: #1C1917;
+}
+
+.cover-moleskine .nb-cov-plaque {
+    background: rgba(244, 231, 153, 0.05);
+    border: 1px solid rgba(244, 231, 153, 0.36);
+}
+
+.cover-carnet_cuir .nb-cov-plaque {
+    background: rgba(34, 14, 4, 0.38);
+    border: 1.5px solid rgba(251, 191, 36, 0.48);
+}
+
+.nb-cov-kicker {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.78;
+}
+
+.nb-cov-title-inp {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px dashed rgba(148, 163, 184, 0.45);
+    padding: 6px 4px;
+    font-family: 'Cinzel', 'EB Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    text-align: center;
+    color: inherit;
+    outline: none;
+}
+
+.nb-cov-title-inp:focus {
+    border-bottom-style: solid;
+    border-bottom-color: #60A5FA;
+}
+
+.nb-cov-plaque-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    opacity: 0.82;
+    flex-wrap: wrap;
+}
+
+.nb-cov-open-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.nb-cov-open-btn {
+    height: 42px;
+    padding: 0 24px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(15, 23, 42, 0.72);
+    color: #FFFFFF;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nb-cov-open-btn:hover {
+    background: #2563EB;
+    border-color: #93C5FD;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.55);
+}
+
+.nb-cov-open-arr {
+    transition: transform 0.16s ease;
+}
+
+.nb-cov-open-btn:hover .nb-cov-open-arr {
+    transform: translateX(4px);
+}
+
+.nb-cov-hint {
+    font-size: 0.71rem;
+    opacity: 0.72;
+}
+
+.nb-cov-corner-turn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(315deg, rgba(255, 255, 255, 0.28) 0%, transparent 52%);
+    z-index: 6;
+    cursor: pointer;
+}
+
+/* Couverture Arrière (Fin du carnet) */
+.nb-back-center {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    max-width: 460px;
+}
+
+.nb-back-emblem {
+    font-size: 2.3rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+.nb-back-stamp {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    padding: 4px 14px;
+    border-radius: 99px;
+    border: 1px solid currentColor;
+    opacity: 0.85;
+}
+
+.nb-back-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.28rem;
+    font-weight: 700;
+}
+
+.nb-back-meta {
+    font-size: 0.78rem;
+    opacity: 0.78;
+}
+
+.nb-back-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nb-cov-btn {
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(15, 23, 42, 0.68);
+    color: #FFFFFF;
+    transition: all 0.14s ease;
+}
+
+.nb-cov-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.nb-cov-btn.is-accent {
+    background: #059669;
+    border-color: #34D399;
+}
+
+.nb-cov-btn.is-primary {
+    background: #2563EB;
+    border-color: #60A5FA;
+}
+
+.nb-back-colophon {
+    position: absolute;
+    bottom: 28px;
+    left: 40px;
+    right: 40px;
+    text-align: center;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    opacity: 0.58;
+    z-index: 6;
+}
+
+/* ==========================================================================
+   6. ANIMATION 3D ULTRA-RÉALISTE DE TOURNAGE DE PAGE (PERSPECTIVE + OMBRE PORTÉE)
+   ========================================================================== */
+.notebook-flip-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    perspective: 2400px;
+    perspective-origin: 15% 50%;
+    display: none;
+}
+
+.notebook-flip-layer.is-animating {
+    display: block;
+}
+
+.nb-flip-underlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.nb-flip-cast-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.nb-flip-cast-shadow.is-forward {
+    animation: nbCastShadowFwd 0.55s cubic-bezier(0.30, 0.72, 0.16, 1) forwards;
+}
+
+.nb-flip-cast-shadow.is-backward {
+    animation: nbCastShadowBwd 0.55s cubic-bezier(0.30, 0.72, 0.16, 1) forwards;
+}
+
+.nb-flip-leaf {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.nb-flip-leaf.is-turning-forward {
+    animation: nbLeafTurnForward 0.55s cubic-bezier(0.30, 0.72, 0.16, 1) forwards;
+}
+
+.nb-flip-leaf.is-turning-backward {
+    animation: nbLeafTurnBackward 0.55s cubic-bezier(0.30, 0.72, 0.16, 1) forwards;
+}
+
+.nb-flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.nb-flip-face.is-front {
+    z-index: 2;
+}
+
+.nb-flip-face.is-front::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, transparent 18%, rgba(255,255,255,0.12) 64%, rgba(0,0,0,0.18) 100%);
+    pointer-events: none;
+}
+
+.nb-flip-face.is-back {
+    transform: rotateY(180deg);
+    background-color: #EFE7D3;
+    border-radius: 10px 3px 3px 10px;
+    box-shadow: -14px 0 32px rgba(0, 0, 0, 0.42);
+}
+
+.nb-flip-face.is-back.is-endpaper {
+    background: linear-gradient(135deg, #EAE0C8 0%, #D9CCB0 100%);
+    border-right: 6px solid rgba(20, 22, 28, 0.65);
+}
+
+.nb-flip-back-grain {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.24) 0%,
+        rgba(255, 255, 255, 0.28) 28%,
+        transparent 62%,
+        rgba(0, 0, 0, 0.28) 100%
+    );
+}
+
+.nb-flip-cov-clone,
+.nb-flip-sheet-clone {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.nb-flip-sheet-text {
+    position: relative;
+    z-index: 2;
+    padding: 84px 48px 72px 118px;
+    font-size: 15.5px;
+    line-height: 32px;
+    overflow: hidden;
+}
+
+@keyframes nbLeafTurnForward {
+    0% {
+        transform: rotateY(0deg);
+    }
+    45% {
+        transform: rotateY(-92deg) skewY(-0.8deg);
+    }
+    100% {
+        transform: rotateY(-179deg);
+    }
+}
+
+@keyframes nbLeafTurnBackward {
+    0% {
+        transform: rotateY(-179deg);
+    }
+    55% {
+        transform: rotateY(-84deg) skewY(0.8deg);
+    }
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+@keyframes nbCastShadowFwd {
+    0% {
+        background: linear-gradient(90deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0.12) 100%);
+        opacity: 0.9;
+    }
+    55% {
+        background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.16) 24%, transparent 60%);
+        opacity: 0.75;
+    }
+    100% {
+        background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, transparent 14%);
+        opacity: 0;
+    }
+}
+
+@keyframes nbCastShadowBwd {
+    0% {
+        background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, transparent 18%);
+        opacity: 0.35;
+    }
+    55% {
+        background: linear-gradient(90deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.2) 38%, transparent 75%);
+        opacity: 0.85;
+    }
+    100% {
+        background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.2) 100%);
+        opacity: 0;
+    }
+}

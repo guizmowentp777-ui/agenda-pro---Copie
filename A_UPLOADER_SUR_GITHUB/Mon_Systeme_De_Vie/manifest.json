@@ -1,0 +1,19 @@
+{
+  "name": "Life OS • Bugatti Chiron Luxury Cockpit",
+  "short_name": "Life OS",
+  "description": "Système intégral de pilotage stratégique personnel et d'exécution quotidienne",
+  "start_url": "./00_TABLEAU_DE_BORD.html",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

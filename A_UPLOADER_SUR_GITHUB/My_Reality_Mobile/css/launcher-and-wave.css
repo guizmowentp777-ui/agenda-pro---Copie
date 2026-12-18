@@ -1,0 +1,970 @@
+/* ==========================================================================
+   MY REALITY MOBILE OS — LANCEUR FLAGSHIP OLED & VAGUE VERTICALE VERROUILLÉE
+   Finition ultra-premium fidèle aux images de référence :
+     - Noir OLED profond (#040406) + gravures anatomiques HD 3 plans à droite
+     - En-tête typographique vertical platine (-90°) en haut à gauche
+     - Colonne des 10 catégories PC 100 % FIXE pendant le glissement du doigt
+       (emblèmes titane/champagne sculptés, relief spéculaire, zéro décalage)
+     - Vague semi-circulaire verticale verrouillée sur X à droite (glisse
+       exclusivement de haut en bas) + médaillon circulaire givré au sommet
+     - Ouverture STRICTEMENT au relâchement du doigt
+   ========================================================================== */
+
+/* ---------- VUE LANCEUR OLED ---------- */
+.mros-launcher-view {
+  position: absolute;
+  inset: 0;
+  background: #040406;
+  overflow: hidden;
+  z-index: 10;
+  opacity: 0;
+  transform: scale(0.975);
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  transition:
+    opacity 0.34s var(--ease-spring),
+    transform 0.38s var(--ease-spring);
+  will-change: opacity, transform;
+}
+
+.mros-launcher-view.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* ---------- ILLUSTRATION ANATOMIQUE HD (MAINS SQUELETTIQUES 3 PLANS) ---------- */
+.mros-hands-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+/* ---------- EN-TÊTE TYPOGRAPHIQUE VERTICAL (-90° HAUT GAUCHE — REF 1) ---------- */
+.mros-vertical-header {
+  position: absolute;
+  top: calc(var(--statusbar-h) + var(--safe-top) + 12px);
+  left: 20px;
+  height: 176px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+/* Reste calme et parfaitement fixe pendant le glissement (aucun saut) */
+.mros-launcher-view.is-scrubbing .mros-vertical-header {
+  opacity: 0.52;
+}
+
+.mros-vh-meta-left,
+.mros-vh-meta-right {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.49rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.96);
+}
+
+.mros-vh-meta-left {
+  color: rgba(240, 240, 244, 0.68);
+}
+
+.mros-vh-meta-right {
+  color: rgba(216, 190, 138, 0.62);
+}
+
+.mros-vh-day {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: clamp(1.62rem, 5.6vw, 2.04rem);
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: #FAFAFA;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFECE6 62%, #C9C5BC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.94));
+  white-space: nowrap;
+}
+
+/* ---------- MENU VERTICAL FIXE DES 10 CATÉGORIES À GAUCHE ---------- */
+/* IMPORTANT : position 100 % FIXE (aucun déplacement lors du glissement du pouce) */
+.mros-applist-viewport {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--statusbar-h) + var(--safe-top) + 196px);
+  bottom: calc(36px + var(--safe-bottom));
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mros-applist-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Chaque catégorie reste ancrée à gauche, intégrée sans bloc opaque massif */
+.mros-app-row {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  width: 246px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 0 6px;
+  border-radius: 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: opacity;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+/* Filet vertical champagne subtil révélé sur place pour la catégorie ciblée */
+.mros-app-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(216, 190, 138, 0) 0%, #E8CFA0 50%, rgba(216, 190, 138, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.mros-app-row.is-focused {
+  background: linear-gradient(
+    90deg,
+    rgba(216, 190, 138, 0.11) 0%,
+    rgba(255, 255, 255, 0.045) 48%,
+    rgba(255, 255, 255, 0) 96%
+  );
+  border-color: rgba(216, 190, 138, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.08);
+}
+
+.mros-app-row.is-focused::before {
+  opacity: 1;
+}
+
+.mros-app-row.is-confirming {
+  z-index: 20;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 207, 160, 0.22) 0%,
+    rgba(255, 255, 255, 0.07) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* ---------- EMBLÈMES CORPORATE PC HAUTE HORLOGERIE (01 | AGENDA → 10) ---------- */
+.mros-corp-row {
+  height: 46px;
+  gap: 10px;
+  max-width: 248px;
+}
+
+.mros-corp-emblem {
+  position: relative;
+  width: 31px;
+  height: 31px;
+  min-width: 31px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #DFC694;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 250, 238, 0.105) 0%,
+    rgba(19, 19, 24, 0.88) 44%,
+    rgba(5, 5, 7, 0.97) 100%
+  );
+  border: 1px solid rgba(212, 182, 126, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 247, 228, 0.20),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.78),
+    0 4px 12px rgba(0, 0, 0, 0.86);
+  flex-shrink: 0;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.18s ease;
+}
+
+.mros-corp-emblem svg {
+  width: 16.5px;
+  height: 16.5px;
+  filter: drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.92));
+}
+
+.mros-corp-row:hover .mros-corp-emblem,
+.mros-corp-row.is-focused .mros-corp-emblem {
+  color: #F6E2B8;
+  border-color: rgba(235, 209, 158, 0.86);
+  background: linear-gradient(
+    148deg,
+    rgba(232, 206, 154, 0.28) 0%,
+    rgba(128, 102, 54, 0.16) 46%,
+    rgba(10, 10, 14, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 235, 0.42),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(216, 190, 138, 0.24),
+    0 6px 16px rgba(0, 0, 0, 0.92);
+}
+
+.mros-corp-row.is-confirming .mros-corp-emblem {
+  color: #FFF7E5;
+  border-color: #FFF0CE;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 24px rgba(226, 199, 146, 0.52);
+}
+
+.mros-corp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.mros-corp-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mros-corp-index {
+  position: relative;
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  color: rgba(226, 199, 146, 0.84);
+  padding-right: 7px;
+  line-height: 1;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+  transition: color 0.14s ease;
+}
+
+.mros-corp-index::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(216, 190, 138, 0.08) 0%,
+    rgba(216, 190, 138, 0.56) 50%,
+    rgba(216, 190, 138, 0.08) 100%
+  );
+}
+
+.mros-corp-row.is-focused .mros-corp-index {
+  color: #F6E1B4;
+}
+
+.mros-corp-row.is-focused .mros-corp-index::after {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 225, 180, 0.15) 0%,
+    rgba(246, 225, 180, 0.92) 50%,
+    rgba(246, 225, 180, 0.15) 100%
+  );
+}
+
+.mros-corp-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.15;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #EAE8E2;
+  text-shadow: 0 1px 7px rgba(0, 0, 0, 0.98), 0 0 14px rgba(0, 0, 0, 0.9);
+  transition: color 0.14s ease, text-shadow 0.14s ease;
+}
+
+.mros-corp-row.is-focused .mros-corp-title {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.22), 0 1px 7px rgba(0, 0, 0, 0.98);
+}
+
+.mros-app-badge {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(212, 216, 224, 0.78);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.mros-app-row.is-focused .mros-app-badge {
+  color: #F6E2B8;
+  background: rgba(216, 190, 138, 0.14);
+  border-color: rgba(216, 190, 138, 0.36);
+}
+
+.mros-corp-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.575rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: #8A919E;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+  transition: color 0.14s ease;
+}
+
+.mros-corp-row.is-focused .mros-corp-sub {
+  color: #D2D7E0;
+}
+
+/* ---------- ZONE TACTILE VERTICALE DU POUCE (DROITE — AXE X VERROUILLÉ) ---------- */
+.mros-thumb-zone {
+  position: absolute;
+  top: calc(var(--statusbar-h) + var(--safe-top));
+  right: 0;
+  bottom: calc(20px + var(--safe-bottom));
+  width: 52%;
+  z-index: 14;
+  overflow: visible;
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+/* Rail vertical de précision au repos sur l'extrême bord droit */
+.mros-idle-index-rail {
+  position: absolute;
+  right: 11px;
+  top: 56%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0.52;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-spring);
+}
+
+.mros-launcher-view.is-scrubbing .mros-idle-index-rail {
+  opacity: 0;
+  transform: translateY(-50%) translateX(6px);
+}
+
+.mros-rail-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(245, 245, 245, 0.55);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.mros-rail-dot.is-current {
+  background: #E8CFA0;
+  transform: scale(1.7);
+  box-shadow: 0 0 8px rgba(232, 207, 160, 0.55);
+}
+
+/* Halo spéculaire doux verrouillé sur l'axe vertical (zéro dérive X) */
+.mros-thumb-wave-aura {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 210px;
+  margin-left: -75px;
+  margin-top: -105px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(216, 190, 138, 0.025) 44%,
+    rgba(4, 4, 6, 0) 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.16s ease;
+}
+
+.mros-launcher-view.is-scrubbing .mros-thumb-wave-aura {
+  opacity: 1;
+}
+
+/* Vague pointillée verticale semi-circulaire continue (effleure les catégories à gauche) */
+.mros-thumb-arc {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.mros-launcher-view.is-scrubbing .mros-thumb-arc {
+  opacity: 1;
+}
+
+.mros-arc-glyph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 16px;
+  margin-left: -10px;
+  margin-top: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.mros-arc-glyph.is-major {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(250, 250, 252, 0.94);
+  text-shadow:
+    0 1px 5px rgba(0, 0, 0, 1),
+    0 0 12px rgba(0, 0, 0, 0.98);
+}
+
+.mros-arc-glyph.is-tick {
+  font-size: 0.42rem;
+  font-weight: 700;
+  color: rgba(244, 244, 248, 0.86);
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 1),
+    0 0 8px rgba(0, 0, 0, 0.95);
+}
+
+.mros-arc-glyph.is-active {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.72),
+    0 1px 5px rgba(0, 0, 0, 0.98);
+}
+
+/* Médaillon circulaire givré au sommet gauche de la vague (EXACTEMENT la pastille blanche de la capture) */
+.mros-thumb-magnifier {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 26%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(232, 230, 226, 0.9) 68%,
+    rgba(206, 203, 198, 0.84) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(0, 0, 0, 0.42);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.14s ease;
+}
+
+.mros-launcher-view.is-scrubbing .mros-thumb-magnifier {
+  opacity: 1;
+}
+
+.mros-mag-glyph {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #0A0A0D;
+  line-height: 1;
+}
+
+/* Étiquette micro-verre sombre flottant discrètement sous le médaillon circulaire */
+.mros-mag-label {
+  position: absolute;
+  top: 43px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(10, 10, 14, 0.86);
+  border: 1px solid rgba(232, 207, 160, 0.28);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.88);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F4EFE6;
+  white-space: nowrap;
+}
+
+/* Anneau de confirmation cristallin au relâchement du doigt */
+.mros-confirm-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+  border: 1.5px solid #F6E2B8;
+  box-shadow: 0 0 16px rgba(232, 207, 160, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.mros-confirm-burst.is-firing {
+  animation: mrosReleaseRing 0.34s var(--ease-spring) forwards;
+}
+
+@keyframes mrosReleaseRing {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(2.55);
+  }
+}
+
+/* Indication gestuelle discrète en bas */
+.mros-launcher-footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: calc(14px + var(--safe-bottom));
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.mros-launcher-view.is-scrubbing .mros-launcher-footer {
+  opacity: 0.72;
+}
+
+.mros-lf-dot {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #DFC694;
+  box-shadow: 0 0 8px rgba(223, 198, 148, 0.65);
+}
+
+.mros-lf-text {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(190, 195, 204, 0.68);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+}
+
+/* ---------- STAGE MODULE (TRANSITION OUVERTURE / FERMETURE) ---------- */
+.mros-module-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--bg-void);
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--statusbar-h) + var(--safe-top));
+  padding-bottom: calc(var(--homebar-h) + var(--safe-bottom));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 26px, 0) scale(0.975);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.28s var(--ease-spring),
+    transform 0.34s var(--ease-spring),
+    visibility 0s linear 0.34s;
+}
+
+.mros-module-stage.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.28s var(--ease-spring),
+    transform 0.34s var(--ease-spring),
+    visibility 0s linear 0s;
+}
+
+.mros-mod-topbar {
+  flex: 0 0 auto;
+  height: var(--topbar-h);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line-hair);
+  background: var(--bg-void);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mros-mod-back-btn {
+  height: 32px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.mros-mod-back-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mros-mod-back-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--line-strong);
+}
+
+.mros-mod-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mros-mod-index {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  padding-right: 8px;
+  border-right: 1px solid var(--line-subtle);
+}
+
+.mros-mod-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mros-mod-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mros-mod-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mros-edge-back-zone {
+  position: absolute;
+  left: 0;
+  top: calc(var(--statusbar-h) + var(--topbar-h));
+  bottom: calc(var(--homebar-h) + var(--safe-bottom));
+  width: 18px;
+  z-index: 40;
+  touch-action: pan-y;
+}
+
+/* ---------- HÔTE DU LOGICIEL PC RÉEL EN PAYSAGE BORD À BORD (ÉCHELLE ANIMATION 1.0s SANS SACCADE) ---------- */
+.mros-module-stage.is-real-host {
+  position: absolute;
+  inset: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #060913;
+  overflow: hidden;
+  contain: layout paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(0.965);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 1s;
+}
+
+.mros-module-stage.is-real-host.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+/* Sur smartphone tenu encore en portrait lors de l'ouverture d'une page interne :
+   basculer la scène en vrai PAYSAGE bord à bord (rotation 90° GPU pure, 0 saccade) */
+.mros-module-stage.is-real-host.is-auto-rotated {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: var(--mros-vh, 100dvh) !important;
+  height: var(--mros-vw, 100vw) !important;
+  transform-origin: center center !important;
+  transform: translate3d(-50%, -50%, 0) rotate(90deg) scale(0.965) !important;
+}
+
+.mros-module-stage.is-real-host.is-auto-rotated.is-open {
+  transform: translate3d(-50%, -50%, 0) rotate(90deg) scale(1) !important;
+}
+
+.mros-real-app-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #060913;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* LOGO MAISON CONTINU EN BAS À DROITE (RETOUR HOME PERMANENT SUR TOUTES LES PAGES) */
+.mros-floating-home-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 95;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 207, 160, 0.52);
+  background: linear-gradient(148deg, rgba(24, 24, 32, 0.9) 0%, rgba(6, 7, 12, 0.94) 100%);
+  color: #F6E2B8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.25),
+    0 6px 20px rgba(0, 0, 0, 0.78),
+    0 0 14px rgba(216, 190, 138, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.mros-floating-home-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.mros-floating-home-btn:hover {
+  border-color: rgba(246, 226, 184, 0.9);
+  color: #FFFFFF;
+}
+
+.mros-floating-home-btn:active {
+  transform: scale(0.92);
+}
+
+/* Plein écran bord à bord sans marge ni chevauchement quand une page interne est ouverte */
+.mros-device-shell.is-real-module-open {
+  padding: 0 !important;
+}
+
+.mros-device-shell.is-real-module-open .mros-statusbar,
+.mros-device-shell.is-real-module-open .mros-home-indicator,
+.mros-device-shell.is-real-module-open .mros-punchhole {
+  opacity: 0;
+  pointer-events: none;
+  display: none !important;
+}
+
+/* Aperçu ordinateur (>= 768px) : châssis paysage net sans animation de width/height (0 saccade) */
+@media (min-width: 768px) {
+  .mros-device-shell.is-real-landscape {
+    width: min(1040px, calc(100vw - 44px)) !important;
+    height: min(500px, calc(100vh - 76px)) !important;
+    border-radius: 26px !important;
+  }
+}
+
+/* ---------- VERROUILLAGE PORTRAIT STRICT SUR LE HOME ---------- */
+.mros-portrait-guard {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(216, 190, 138, 0.08) 0%, rgba(4, 4, 6, 0.98) 65%),
+    #040406;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+}
+
+.mros-launcher-view.is-landscape-blocked .mros-portrait-guard {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.22s ease, visibility 0s linear 0s;
+}
+
+.mros-launcher-view.is-landscape-blocked .mros-thumb-zone,
+.mros-launcher-view.is-landscape-blocked .mros-applist-viewport {
+  pointer-events: none !important;
+}
+
+.mros-pg-card {
+  max-width: 310px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(216, 190, 138, 0.34);
+  background: linear-gradient(160deg, rgba(20, 20, 26, 0.96) 0%, rgba(6, 6, 9, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.12),
+    0 20px 48px rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.mros-pg-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 190, 138, 0.42);
+  background: rgba(216, 190, 138, 0.08);
+  color: #F0D7A5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mros-pg-ico svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mros-pg-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #F6E2B8;
+}
+
+.mros-pg-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #B8BEC8;
+}

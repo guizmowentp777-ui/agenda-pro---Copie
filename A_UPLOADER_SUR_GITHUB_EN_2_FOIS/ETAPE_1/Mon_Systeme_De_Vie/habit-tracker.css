@@ -1,0 +1,1940 @@
+/* ==========================================================================
+   MY REALITY · HABIT TRACKER PRO (NOTION DARK MODE — ZERO-SCROLL CLEAN PRO)
+   Canvas #191919 · Checkboxes #2383e2 · Green Rings #4ea86d · Chart #529cca
+   ========================================================================== */
+
+.dp-corp-body.is-nht-mode {
+    background: #191919 !important;
+    padding: 8px 14px 10px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.dp-corp-container.is-nht-full {
+    max-width: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    overflow: visible !important;
+}
+
+.nht-root {
+    background: #191919;
+    color: #e6e6e6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-height: calc(100vh - 76px);
+    height: auto;
+    min-width: 0;
+    overflow: visible;
+    position: relative;
+    padding-bottom: 6px;
+    box-sizing: border-box;
+}
+
+body.mr-block-fullscreen .nht-root {
+    min-height: calc(100vh - 20px);
+}
+
+/* ---------- 1. TOP BREADCRUMB BAR ---------- */
+.nht-topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px 4px;
+    min-height: 24px;
+}
+
+.nht-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: #cfcfcf;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.nht-crumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    color: #d4d4d4;
+    white-space: nowrap;
+}
+
+.nht-crumb-sep {
+    color: #5c5c5c;
+    user-select: none;
+}
+
+.nht-month-picker-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.nht-month-nav-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: #8f8f8f;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.84rem;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nht-month-nav-btn:hover {
+    background: #262626;
+    color: #ffffff;
+}
+
+.nht-month-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+}
+
+.nht-month-btn:hover {
+    background: #262626;
+}
+
+.nht-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.74rem;
+    color: #808080;
+    flex-shrink: 0;
+}
+
+.nht-edited-label {
+    color: #7f7f7f;
+    font-size: 0.74rem;
+    white-space: nowrap;
+}
+
+/* ---------- 2. MY HABITS HEADER & TOOLBAR ---------- */
+.nht-section-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px 6px;
+}
+
+.nht-title-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 6px 2px 2px;
+    border: none;
+    background: transparent;
+    color: #ebebeb;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.14s ease;
+}
+
+.nht-title-btn:hover {
+    background: #242424;
+}
+
+.nht-title-chevron {
+    width: 14px;
+    height: 14px;
+    color: #8b8b8b;
+    transition: transform 0.2s ease;
+}
+
+.nht-title-btn.is-collapsed .nht-title-chevron {
+    transform: rotate(-90deg);
+}
+
+.nht-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    position: relative;
+}
+
+.nht-icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: #9b9b9b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nht-icon-btn:hover {
+    background: #2a2a2a;
+    color: #ededed;
+}
+
+.nht-icon-btn.is-active {
+    background: rgba(35, 131, 226, 0.16);
+    color: #529cca;
+}
+
+.nht-icon-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.nht-search-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #222222;
+    border: 1px solid #363636;
+    border-radius: 5px;
+    padding: 0 6px;
+    height: 26px;
+}
+
+.nht-search-inline input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f0f0f0;
+    font-size: 0.76rem;
+    width: 130px;
+}
+
+.nht-search-inline input::placeholder {
+    color: #707070;
+}
+
+.nht-search-clear {
+    border: none;
+    background: transparent;
+    color: #8b8b8b;
+    cursor: pointer;
+    font-size: 0.84rem;
+    padding: 0 2px;
+    line-height: 1;
+}
+
+.nht-search-clear:hover {
+    color: #ffffff;
+}
+
+/* Notion Blue Split "New v" Button */
+.nht-new-split {
+    display: inline-flex;
+    align-items: stretch;
+    margin-left: 4px;
+    position: relative;
+}
+
+.nht-new-main {
+    height: 26px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    background: #2383e2;
+    color: #ffffff;
+    font-size: 0.77rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.14s ease;
+}
+
+.nht-new-main:hover {
+    background: #1a73cc;
+}
+
+.nht-new-caret {
+    height: 26px;
+    padding: 0 6px;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0 5px 5px 0;
+    background: #2383e2;
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.14s ease;
+}
+
+.nht-new-caret:hover {
+    background: #1a73cc;
+}
+
+.nht-new-caret svg {
+    width: 11px;
+    height: 11px;
+}
+
+.nht-active-pills {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 2px 5px;
+    flex-wrap: wrap;
+}
+
+.nht-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(35, 131, 226, 0.14);
+    border: 1px solid rgba(35, 131, 226, 0.35);
+    color: #7cc0f5;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.nht-pill button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 2px;
+    font-size: 0.78rem;
+    line-height: 1;
+}
+
+/* Dropdown Popover */
+.nht-popover {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    min-width: 220px;
+    background: #252525;
+    border: 1px solid #363636;
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    padding: 5px;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nht-popover.is-left {
+    left: 0;
+    right: auto;
+}
+
+.nht-pop-head {
+    padding: 4px 9px 3px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #7f7f7f;
+}
+
+.nht-pop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 6px 9px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #dedede;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+    box-sizing: border-box;
+}
+
+.nht-pop-item:hover {
+    background: #313131;
+    color: #ffffff;
+}
+
+.nht-pop-item.is-selected {
+    color: #529cca;
+    font-weight: 600;
+}
+
+.nht-pop-item.is-danger {
+    color: #f87171;
+}
+
+.nht-pop-sep {
+    height: 1px;
+    background: #333333;
+    margin: 3px 4px;
+}
+
+.nht-month-grid-pop {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+}
+
+.nht-month-cell-btn {
+    padding: 5px 4px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cfcfcf;
+    font-size: 0.74rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+.nht-month-cell-btn:hover {
+    background: #333333;
+    color: #ffffff;
+}
+
+.nht-month-cell-btn.is-active {
+    background: #2383e2;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.nht-year-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 6px;
+    border-bottom: 1px solid #333333;
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* ---------- 3. HABITS MATRIX TABLE — CROISSANCE NATURELLE QUI POUSSE MONTHLY PROGRESS VERS LE BAS ---------- */
+.nht-table-wrap {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+    border-top: 1px solid #2c2c2c;
+    border-bottom: 1px solid #2c2c2c;
+    background: #191919;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    position: relative;
+}
+
+.nht-root.is-progress-collapsed .nht-table-wrap,
+.nht-root.is-table-focus .nht-table-wrap,
+.nht-root.is-view-calendar .nht-table-wrap,
+.nht-root.is-view-table .nht-table-wrap {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+}
+
+.nht-table-scroll {
+    flex: 0 0 auto;
+    min-height: 0;
+    width: 100%;
+    overflow-y: visible;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #363636 #191919;
+}
+
+.nht-table-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 0;
+}
+
+.nht-table-scroll::-webkit-scrollbar-track {
+    background: #191919;
+}
+
+.nht-table-scroll::-webkit-scrollbar-thumb {
+    background: #353535;
+    border-radius: 999px;
+}
+
+.nht-table {
+    --nht-row-h: 28px;
+    --nht-chk-sz: 15px;
+    --nht-font-sz: 0.81rem;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.nht-table.is-dense-md {
+    --nht-row-h: 24px;
+    --nht-chk-sz: 14px;
+    --nht-font-sz: 0.77rem;
+}
+
+.nht-table.is-dense-lg {
+    --nht-row-h: 21px;
+    --nht-chk-sz: 13px;
+    --nht-font-sz: 0.74rem;
+}
+
+.nht-table.is-dense-xl {
+    --nht-row-h: 19px;
+    --nht-chk-sz: 12px;
+    --nht-font-sz: 0.71rem;
+}
+
+.nht-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    height: 30px;
+    background: #191919;
+    color: #8f8f8f;
+    font-size: 0.63rem;
+    font-weight: 500;
+    user-select: none;
+    white-space: nowrap;
+    border-bottom: 1px solid #2b2b2b;
+    border-right: 1px solid #232323;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.nht-table tbody td {
+    box-sizing: border-box;
+    height: var(--nht-row-h);
+    border-bottom: 1px solid #242424;
+    border-right: 1px solid #212121;
+    padding: 0;
+    vertical-align: middle;
+}
+
+.nht-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nht-table th:last-child,
+.nht-table td:last-child {
+    border-right: none;
+}
+
+/* Colonne Gauche : Largeur garantie via colgroup pour 100% du nom + emoji + OPEN sans rien cacher */
+.nht-cg-habit {
+    width: 245px;
+}
+
+.nht-cg-day {
+    width: auto;
+}
+
+.nht-cg-progress {
+    width: 72px;
+}
+
+.nht-col-habit {
+    width: 245px;
+    background: #191919;
+    text-align: left;
+}
+
+.nht-table thead th.nht-col-habit {
+    padding: 0 10px;
+}
+
+.nht-habit-head-inner {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #8f8f8f;
+    font-size: 0.74rem;
+}
+
+.nht-habit-cell-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: var(--nht-row-h);
+    padding: 0 7px 0 10px;
+    min-width: 0;
+}
+
+.nht-habit-name-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1 1 auto;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.nht-habit-name {
+    font-size: var(--nht-font-sz);
+    font-weight: 500;
+    color: #ececec;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.nht-habit-emoji {
+    font-size: calc(var(--nht-font-sz) + 0.06rem);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* Pastille Notion "OPEN" */
+.nht-open-btn {
+    padding: 0 5px;
+    height: calc(var(--nht-row-h) - 8px);
+    min-height: 16px;
+    max-height: 19px;
+    border-radius: 3.5px;
+    border: 1px solid #353535;
+    background: #232323;
+    color: #9b9b9b;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.nht-open-btn:hover {
+    background: #303030;
+    border-color: #4b4b4b;
+    color: #ffffff;
+}
+
+/* Colonnes Jours 1st..31st — Auto-réparties à 100 % */
+.nht-col-day {
+    width: auto;
+    text-align: center;
+    background: #191919;
+    position: relative;
+}
+
+.nht-day-head-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 100%;
+    height: 100%;
+    padding: 1px 0;
+    font-size: 0.56rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #8f8f8f;
+    cursor: pointer;
+}
+
+.nht-day-head-inner svg {
+    width: 9.5px;
+    height: 9.5px;
+    flex-shrink: 0;
+    color: #777777;
+}
+
+.nht-table.is-compact .nht-day-head-inner svg {
+    display: none;
+}
+
+.nht-col-day.is-today {
+    background: rgba(35, 131, 226, 0.06);
+}
+
+.nht-table thead th.nht-col-day.is-today .nht-day-head-inner {
+    color: #6ab0f3;
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 #2383e2;
+}
+
+.nht-table thead th.nht-col-day.is-today .nht-day-head-inner svg {
+    color: #6ab0f3;
+}
+
+.nht-col-day.is-highlighted-day {
+    background: rgba(82, 156, 202, 0.15);
+}
+
+.nht-row:hover td {
+    background: #1f1f1f;
+}
+
+.nht-row:hover td.nht-col-day.is-today {
+    background: rgba(35, 131, 226, 0.1);
+}
+
+.nht-col-day.is-focused {
+    box-shadow: inset 0 0 0 1.5px #2383e2 !important;
+    background: rgba(35, 131, 226, 0.13) !important;
+    z-index: 2;
+}
+
+.nht-col-day.is-focused::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #191919;
+    border: 1.5px solid #2383e2;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.nht-chk-cell-btn {
+    width: 100%;
+    height: var(--nht-row-h);
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nht-chk-box {
+    width: var(--nht-chk-sz);
+    height: var(--nht-chk-sz);
+    border-radius: 3px;
+    border: 1.4px solid #6c6c6c;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    box-sizing: border-box;
+}
+
+.nht-chk-cell-btn:hover .nht-chk-box {
+    border-color: #9e9e9e;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.nht-chk-box.is-checked {
+    background: #2383e2 !important;
+    border-color: #2383e2 !important;
+    color: #ffffff;
+}
+
+.nht-chk-cell-btn:active .nht-chk-box {
+    transform: scale(0.88);
+}
+
+.nht-chk-box svg {
+    width: 10px;
+    height: 10px;
+    stroke-width: 2.7;
+}
+
+/* Colonne Droite : Progress % + Anneau Vert */
+.nht-col-progress {
+    width: 70px;
+    background: #191919;
+    border-left: 1px solid #262626;
+}
+
+.nht-table thead th.nht-col-progress {
+    padding: 0 7px;
+}
+
+.nht-prog-head-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    color: #8f8f8f;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+.nht-prog-head-inner svg {
+    width: 12px;
+    height: 12px;
+    color: #7c7c7c;
+}
+
+.nht-prog-cell-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    height: var(--nht-row-h);
+    padding: 0 8px 0 4px;
+}
+
+.nht-pct-val {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: #dcdcdc;
+    font-variant-numeric: tabular-nums;
+    min-width: 28px;
+    text-align: right;
+}
+
+.nht-ring {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    transform: rotate(-90deg);
+}
+
+.nht-ring-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.13);
+    stroke-width: 2.6;
+}
+
+.nht-ring-fill {
+    fill: none;
+    stroke: #4ea86d;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nht-ring-fill.is-goal-hit {
+    stroke: #56c27b;
+}
+
+/* "+ New page" Row — toujours épinglée en bas du tableau */
+.nht-new-page-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 10px;
+    color: #7d7d7d;
+    font-size: 0.79rem;
+    cursor: pointer;
+    border-top: 1px solid #262626;
+    background: #191919;
+    transition: background-color 0.13s ease, color 0.13s ease;
+}
+
+.nht-new-page-row:hover {
+    background: #202020;
+    color: #c9c9c9;
+}
+
+.nht-new-page-plus {
+    font-size: 0.95rem;
+    line-height: 1;
+    color: #767676;
+}
+
+.nht-inline-add-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    background: #202020;
+    border-top: 1px solid #2e2e2e;
+}
+
+.nht-inline-emoji-inp {
+    width: 34px;
+    height: 26px;
+    border-radius: 5px;
+    border: 1px solid #383838;
+    background: #191919;
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.86rem;
+    outline: none;
+}
+
+.nht-inline-name-inp {
+    flex: 1;
+    min-width: 160px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 5px;
+    border: 1px solid #2383e2;
+    background: #191919;
+    color: #f3f3f3;
+    font-size: 0.79rem;
+    outline: none;
+}
+
+.nht-inline-save-btn {
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 5px;
+    border: none;
+    background: #2383e2;
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nht-inline-save-btn:hover {
+    background: #1a73cc;
+}
+
+.nht-inline-cancel-btn {
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 5px;
+    border: 1px solid #383838;
+    background: transparent;
+    color: #9b9b9b;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.nht-inline-cancel-btn:hover {
+    color: #ffffff;
+    background: #2a2a2a;
+}
+
+.nht-empty-row {
+    padding: 18px 14px;
+    text-align: center;
+    color: #808080;
+    font-size: 0.8rem;
+}
+
+/* ---------- 4. MONTHLY PROGRESS & GOAL : 80 % (COLLÉ SOUS MY HABITS + ÉTIRÉ JUSQU'EN BAS SANS ESPACE VIDE) ---------- */
+.nht-progress-section {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 205px;
+    margin-top: 0;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: visible;
+}
+
+.nht-root.is-progress-collapsed .nht-progress-section {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding-top: 12px;
+    min-height: 0;
+}
+
+.nht-root.is-table-focus .nht-progress-section {
+    flex: 1 1 auto;
+    margin-top: 0;
+    padding-top: 12px;
+    min-height: 190px;
+}
+
+/* Agrandissement automatique propre quand l'utilisateur clique sur Calendar ou Table */
+.nht-root.is-view-calendar .nht-progress-section,
+.nht-root.is-view-table .nht-progress-section {
+    flex: 1 1 auto;
+    margin-top: 0;
+    padding-top: 12px;
+    min-height: 300px;
+}
+
+.nht-progress-top-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nht-progress-titles {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.nht-toggle-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    color: #ebebeb;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 1px 4px;
+    border-radius: 5px;
+    transition: background-color 0.14s ease;
+}
+
+.nht-toggle-heading:hover {
+    background: #232323;
+}
+
+.nht-toggle-tri {
+    font-size: 0.66rem;
+    color: #d8d8d8;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.nht-toggle-heading.is-collapsed .nht-toggle-tri {
+    transform: rotate(-90deg);
+}
+
+.nht-underline-text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+.nht-progress-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 2px;
+    overflow: visible;
+}
+
+.nht-goal-heading {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #f3f3f3;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+}
+
+.nht-goal-heading .nht-underline-text {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    text-decoration-color: rgba(255, 255, 255, 0.68);
+}
+
+.nht-goal-edit-inp {
+    width: 60px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: #242424;
+    border: 1px solid #2383e2;
+    border-radius: 5px;
+    padding: 0 5px;
+    outline: none;
+    text-align: center;
+}
+
+.nht-live-summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 0.73rem;
+    color: #969696;
+}
+
+.nht-live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: #212121;
+    border: 1px solid #2e2e2e;
+    color: #cfcfcf;
+    font-variant-numeric: tabular-nums;
+}
+
+.nht-live-chip strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.nht-live-chip.is-hit {
+    border-color: rgba(78, 168, 109, 0.48);
+    background: rgba(78, 168, 109, 0.12);
+    color: #8ee0a9;
+}
+
+/* View Tabs Bar: Chart | Calendar | Table + Right Toolbar */
+.nht-view-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #292929;
+    padding-bottom: 5px;
+}
+
+.nht-view-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nht-view-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #8c8c8c;
+    font-size: 0.77rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nht-view-tab:hover {
+    background: #242424;
+    color: #dcdcdc;
+}
+
+.nht-view-tab.is-active {
+    color: #f2f2f2;
+    font-weight: 600;
+}
+
+.nht-view-tab.is-active::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: -6px;
+    height: 2px;
+    background: #e6e6e6;
+    border-radius: 2px;
+}
+
+.nht-view-tab svg {
+    width: 13px;
+    height: 13px;
+}
+
+.nht-lock-ico {
+    width: 11px !important;
+    height: 11px !important;
+    color: #7c7c7c;
+    margin-left: 1px;
+}
+
+/* ---------- 5. DYNAMIC LINE CHART (ÉLASTIQUE ENTRE MY HABITS ET LE BAS DE L'ÉCRAN) ---------- */
+.nht-chart-wrap {
+    flex: 1 1 150px;
+    min-height: 150px;
+    height: auto;
+    position: relative;
+    width: 100%;
+    background: #191919;
+    padding: 4px 0 6px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    overflow: visible;
+}
+
+.nht-chart-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.nht-chart-gridline {
+    stroke: #262626;
+    stroke-width: 1;
+}
+
+.nht-chart-axis-line {
+    stroke: #323232;
+    stroke-width: 1;
+}
+
+.nht-chart-goal-line {
+    stroke: rgba(78, 168, 109, 0.42);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
+
+.nht-chart-goal-tag {
+    fill: #5fc281;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.nht-chart-ylabel {
+    fill: #8d8d8d;
+    font-size: 10.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.nht-chart-xlabel {
+    fill: #8d8d8d;
+    font-size: 10.5px;
+    font-weight: 500;
+}
+
+.nht-chart-line {
+    fill: none;
+    stroke: #529cca;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nht-chart-point-label {
+    fill: #d0d7de;
+    font-size: 10px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.nht-chart-dot {
+    fill: #529cca;
+    stroke: #191919;
+    stroke-width: 2;
+    opacity: 0;
+    transition: opacity 0.14s ease;
+    pointer-events: none;
+}
+
+.nht-chart-hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.nht-chart-hit:hover+.nht-chart-dot,
+.nht-chart-dot.is-visible {
+    opacity: 1;
+}
+
+.nht-chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #252525;
+    border: 1px solid #3a3a3a;
+    border-radius: 7px;
+    padding: 6px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    color: #efefef;
+    font-size: 0.74rem;
+    line-height: 1.38;
+    z-index: 25;
+    opacity: 0;
+    transform: translate(-50%, -100%);
+    transition: opacity 0.12s ease;
+    white-space: nowrap;
+}
+
+.nht-chart-tooltip.is-show {
+    opacity: 1;
+}
+
+.nht-chart-tooltip strong {
+    color: #6ab0f3;
+}
+
+/* ---------- 6. CALENDAR SUB-VIEW — PRO NOTION GRID, ZÉRO COUPURE ---------- */
+.nht-cal-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.nht-cal-legend-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.72rem;
+    color: #8f8f8f;
+    padding: 0 2px;
+}
+
+.nht-cal-legend-items {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nht-cal-legend-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nht-cal-legend-dot i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.nht-cal-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    overflow: hidden;
+}
+
+.nht-cal-dow {
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #7d7d7d;
+    padding: 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+}
+
+.nht-cal-cell {
+    min-height: 0;
+    border-radius: 7px;
+    background: #1f1f1f;
+    border: 1px solid #2b2b2b;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.nht-cal-cell:hover {
+    border-color: #464646;
+    background: #252525;
+}
+
+.nht-cal-cell.is-empty {
+    background: rgba(255, 255, 255, 0.012);
+    border-color: #222222;
+    cursor: default;
+}
+
+.nht-cal-cell.is-today {
+    border-color: #2383e2;
+    background: rgba(35, 131, 226, 0.08);
+}
+
+.nht-cal-cell.is-highlighted {
+    border-color: #529cca;
+    box-shadow: inset 0 0 0 1px rgba(82, 156, 202, 0.45);
+}
+
+.nht-cal-cell.is-goal-hit {
+    border-color: rgba(78, 168, 109, 0.36);
+}
+
+.nht-cal-cell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    line-height: 1;
+}
+
+.nht-cal-daynum {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #b5b5b5;
+}
+
+.nht-cal-cell.is-today .nht-cal-daynum {
+    background: #2383e2;
+    color: #ffffff;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+}
+
+.nht-cal-pct {
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.nht-cal-cell-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nht-cal-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.66rem;
+    color: #858585;
+    line-height: 1;
+}
+
+.nht-cal-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: #2c2c2c;
+    overflow: hidden;
+}
+
+.nht-cal-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #529cca;
+    transition: width 0.22s ease;
+}
+
+.nht-cal-bar-fill.is-hit {
+    background: #4ea86d;
+}
+
+/* ---------- 7. TABLE SUB-VIEW — PRO NOTION ANALYTICS TABLE ---------- */
+.nht-tableview-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.nht-tv-kpis {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.nht-tv-kpi {
+    background: #202020;
+    border: 1px solid #2c2c2c;
+    border-radius: 7px;
+    padding: 7px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.nht-tv-kpi-lbl {
+    font-size: 0.7rem;
+    color: #8b8b8b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nht-tv-kpi-val {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #f2f2f2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.nht-tv-kpi-val.is-green {
+    color: #5fc281;
+}
+
+.nht-tv-kpi-val.is-blue {
+    color: #6ab0f3;
+}
+
+.nht-daily-table-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background: #1b1b1b;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #363636 #1b1b1b;
+}
+
+.nht-daily-table-wrap::-webkit-scrollbar {
+    width: 5px;
+}
+
+.nht-daily-table-wrap::-webkit-scrollbar-thumb {
+    background: #363636;
+    border-radius: 999px;
+}
+
+.nht-daily-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+.nht-daily-table thead th {
+    position: sticky;
+    top: 0;
+    background: #202020;
+    text-align: left;
+    padding: 8px 12px;
+    color: #939393;
+    font-weight: 600;
+    font-size: 0.71rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid #2e2e2e;
+    z-index: 2;
+}
+
+.nht-daily-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #242424;
+    color: #e4e4e4;
+    vertical-align: middle;
+}
+
+.nht-daily-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nht-daily-table tbody tr:hover td {
+    background: #222222;
+}
+
+.nht-daily-table tbody tr.is-today-row td {
+    background: rgba(35, 131, 226, 0.08);
+}
+
+.nht-tv-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nht-tv-bar-track {
+    position: relative;
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: #2b2b2b;
+    overflow: hidden;
+    min-width: 90px;
+}
+
+.nht-tv-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #529cca;
+}
+
+.nht-tv-bar-fill.is-hit {
+    background: #4ea86d;
+}
+
+.nht-tv-goal-tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.nht-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nht-status-badge.is-hit {
+    background: rgba(78, 168, 109, 0.16);
+    border: 1px solid rgba(78, 168, 109, 0.35);
+    color: #6ee097;
+}
+
+.nht-status-badge.is-mid {
+    background: rgba(82, 156, 202, 0.15);
+    border: 1px solid rgba(82, 156, 202, 0.32);
+    color: #7cc0f5;
+}
+
+.nht-status-badge.is-zero {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #2d2d2d;
+    color: #7e7e7e;
+}
+
+/* ---------- 8. NOTION SIDE-PEEK DRAWER ("OPEN" BUTTON) ---------- */
+.nht-peek-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9990;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nht-peek-panel {
+    width: 430px;
+    max-width: 94vw;
+    height: 100%;
+    background: #202020;
+    border-left: 1px solid #323232;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: nhtPeekIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nhtPeekIn {
+    from {
+        transform: translateX(28px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.nht-peek-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #2d2d2d;
+    color: #9b9b9b;
+    font-size: 0.78rem;
+}
+
+.nht-peek-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: #9b9b9b;
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+.nht-peek-close:hover {
+    background: #2f2f2f;
+    color: #ffffff;
+}
+
+.nht-peek-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.nht-peek-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nht-peek-emoji-inp {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid #353535;
+    background: #191919;
+    color: #ffffff;
+    font-size: 1.4rem;
+    text-align: center;
+    outline: none;
+}
+
+.nht-peek-name-inp {
+    flex: 1;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    padding: 0 8px;
+    outline: none;
+}
+
+.nht-peek-name-inp:hover,
+.nht-peek-name-inp:focus {
+    background: #191919;
+    border-color: #363636;
+}
+
+.nht-emoji-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.nht-emoji-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid #303030;
+    background: #191919;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nht-emoji-chip:hover {
+    background: #2d2d2d;
+    border-color: #529cca;
+}
+
+.nht-peek-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.nht-peek-stat {
+    background: #191919;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nht-peek-stat span {
+    font-size: 0.7rem;
+    color: #8b8b8b;
+}
+
+.nht-peek-stat strong {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.nht-peek-mini-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.nht-peek-day-btn {
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid #323232;
+    background: #191919;
+    color: #b0b0b0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.nht-peek-day-btn:hover {
+    border-color: #529cca;
+    color: #ffffff;
+}
+
+.nht-peek-day-btn.is-checked {
+    background: #2383e2;
+    border-color: #2383e2;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.nht-peek-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #8f8f8f;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.nht-peek-notes {
+    width: 100%;
+    min-height: 110px;
+    border-radius: 8px;
+    border: 1px solid #323232;
+    background: #191919;
+    color: #e6e6e6;
+    font-family: inherit;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    padding: 10px 12px;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.nht-peek-notes:focus {
+    border-color: #2383e2;
+}
+
+.nht-peek-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #2d2d2d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nht-peek-del-btn {
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.1);
+    color: #f87171;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nht-peek-del-btn:hover {
+    background: rgba(248, 113, 113, 0.2);
+}
+
+.nht-peek-done-btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: none;
+    background: #2383e2;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nht-peek-done-btn:hover {
+    background: #1a73cc;
+}
+
+@media (max-width: 1380px) {
+
+    .nht-cg-habit,
+    .nht-col-habit {
+        width: 215px;
+    }
+
+    .nht-cg-progress,
+    .nht-col-progress {
+        width: 64px;
+    }
+}
+
+@media (max-width: 1180px) {
+    .nht-day-head-inner svg {
+        display: none;
+    }
+
+    .nht-day-head-inner {
+        font-size: 0.54rem;
+    }
+
+    .nht-cg-habit,
+    .nht-col-habit {
+        width: 195px;
+    }
+
+    .nht-cg-progress,
+    .nht-col-progress {
+        width: 60px;
+    }
+
+    .nht-tv-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
